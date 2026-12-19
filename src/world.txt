@@ -255,7 +255,7 @@ idea: lock; rfid
 = Smart blind stick | Help and protect | hard
 who: Nuratiqah Shamsuddin and Muhammad Mahadi Abdul Jamil
 where: Universiti Tun Hussein Onn Malaysia, 2021
-link: https://doi.org/10.30880/eeee.2021.02.02.022
+link: https://periodical.uthm.edu.my/index.php/eeee/article/view/3629
 what: A walking stick that warns of obstacles with sound and can report where its owner is.
 extra: GPS and phone-network modules. A copy made at home is not a safety device
 parts: hc-sr04; active-buzzer
