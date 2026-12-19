@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water level sensor: what it is and how to use it</title>
+<meta name="description" content="A striped board whose signal rises as more of it gets wet.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, sensors</p>
+<h1 class="page">Water level sensor</h1>
+<p class="ask">A striped board whose signal rises as more of it gets wet.</p>
+<div class="portrait"><svg viewBox="-12 -24 274 134" style="max-width:274px" role="img" aria-label="Drawing of the Water level sensor"><rect width="250" height="86" rx="7" fill="#c2452d" stroke="#15264b" stroke-width="2"/><path d="M70 14H238M70 24H238M70 34H238M70 44H238M70 54H238M70 64H238M70 74H238" stroke="#f3d98b" stroke-width="4"/><text x="9.0" y="25.4" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >S</text><circle cx="0" cy="21.4" r="4" fill="#e8c24a" stroke="#15264b"/><text x="9.0" y="47.0" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >+</text><circle cx="0" cy="43.0" r="4" fill="#e8c24a" stroke="#15264b"/><text x="9.0" y="68.6" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >−</text><circle cx="0" cy="64.6" r="4" fill="#e8c24a" stroke="#15264b"/></svg></div>
+<p>It gives a rough idea of depth. It&#x27;s good for &quot;is there water?&quot; and &quot;more or less?&quot;, and poor for exact millimeters.</p>
+<h2>How to recognize it</h2>
+<p>A red board with long parallel metal stripes and three <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>.</p>
+<h2>What's inside</h2>
+<p>The stripes form two sets that don&#x27;t touch. Water joins them, because ordinary water has dissolved salts that carry <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a>. The more stripe is covered, the more current. A <a class="term" href="../dictionary.html#transistor" data-note="An electronic switch or amplifier. A small signal controls a larger current." data-more="../concepts/motor-drivers.html" data-part="../components/transistor.html">transistor</a> on the board strengthens the signal.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>S</td><td>Signal, to an analog pin</td></tr><tr><td>+</td><td>5V, or better a digital pin you switch on only to read</td></tr><tr><td>−</td><td>Ground</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Supply</td><td>3 to 5 V</td></tr><tr><td>Current</td><td>under 20 mA</td></tr><tr><td>Useful depth</td><td>about 40 mm</td></tr><tr><td>Pure water</td><td>almost no signal</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Signal to A0. To slow the corrosion, power + from a <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html" data-part="">digital</a> pin: switch it on, wait 10 ms, read, switch it off.</p>
+<h2>Code to start with</h2><pre><code>void setup() { Serial.begin(9600); pinMode(7, OUTPUT); }
+void loop() {
+  digitalWrite(7, HIGH); delay(10);      // + is on pin 7
+  int wet = analogRead(A0);
+  digitalWrite(7, LOW);
+  Serial.println(wet);
+  delay(1000);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Dry, it reads close to 0. Touch the stripes with a damp finger and the number jumps.</p>
+<h2>Common mistakes</h2>
+<ul><li>Getting the top of the board wet.</li><li>Leaving it powered in water, which eats the stripes.</li><li>Using a straight line for <a class="term" href="../dictionary.html#calibration" data-note="Comparing a sensor with something you trust, then correcting it." data-more="../concepts/measurement-error.html" data-part="">calibration</a>. Measure several depths.</li></ul>
+<h2>In the real world</h2>
+<p>Better water <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensors</a> use sound, pressure or a float. Many washing machines measure air pressure in a tube.</p>
+<h2>Try this</h2>
+<p>Compare tap water, salty water and filtered water at the same depth. You&#x27;re really measuring how well the water conducts.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/water.html">How deep is the water?</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/resistive-sensors.html">Sensors that change resistance</a>: Light, heat and water can all become a voltage you can read.</li><li><a href="../concepts/analog-to-digital.html">Turning voltage into numbers</a>: The UNO measures a voltage by placing it on a ladder with 1024 rungs.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<nav class="pager"><a href="thermistor.html">Previous: Thermistor</a><a href="sound-sensor.html">Next: Sound sensor</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

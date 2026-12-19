@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active buzzer: what it is and how to use it</title>
+<meta name="description" content="A buzzer that makes its own tone as soon as it gets power.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, things that make sound</p>
+<h1 class="page">Active buzzer</h1>
+<p class="ask">A buzzer that makes its own tone as soon as it gets power.</p>
+<div class="portrait"><svg viewBox="-12 -24 120 161" style="max-width:120px" role="img" aria-label="Drawing of the Active buzzer"><svg width="96.4" height="113.4" viewBox="0 0 17 20"  overflow="visible">
+      <path d="m7.23 16.5v3.5" fill="none" stroke="#000" stroke-width=".5"/>
+      <path d="m9.77 16.5v3.5" fill="#f00" stroke="#f00" stroke-width=".5"/>
+      <g stroke="#000">
+        <g>
+          <ellipse cx="8.5" cy="8.5" rx="8.15" ry="8.15" fill="#1a1a1a" stroke-width=".7"/>
+          <circle cx="8.5" cy="8.5" r="6.3472" fill="none" stroke-width=".3" style="paint-order:normal"/>
+          <circle cx="8.5" cy="8.5" r="4.3488" fill="none" stroke-width=".3" style="paint-order:normal"/>
+        </g>
+        <circle cx="8.5" cy="8.5" r="1.3744" fill="#ccc" stroke-width=".25"/>
+      </g>
+    </svg></svg></div>
+<p>You switch it on and off like a light. It always plays the same note.</p>
+<h2>How to recognize it</h2>
+<p>A black cylinder. Seen from below, it&#x27;s sealed with black plastic, and a sticker often covers the top. The <a class="term" href="../dictionary.html#passive-buzzer" data-note="A buzzer that needs a changing signal, so it can play different notes." data-more="../concepts/sound-and-frequency.html" data-part="../components/passive-buzzer.html">passive buzzer</a> shows a green circuit board below. The long leg or a + mark shows the plus side.</p>
+<h2>What's inside</h2>
+<p>A tiny <a class="term" href="../dictionary.html#oscillator" data-note="A circuit that repeats the same signal over and over." data-more="../concepts/sound-and-frequency.html" data-part="">oscillator</a> circuit turns the steady <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> into fast pulses. The pulses pull a thin metal disc back and forth, and the disc pushes the air.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Long leg, marked +</td><td>A digital pin</td></tr><tr><td>Short leg</td><td>Ground</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage</td><td>5 V</td></tr><tr><td>Current</td><td>up to about 30 mA. Check yours, because some need more than a pin should give</td></tr><tr><td>Tone</td><td>around 2 to 3 kHz</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Plus to a <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html" data-part="">digital</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>, minus to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>. If you measure more than 20 <a class="term" href="../dictionary.html#ampere" data-note="The unit of current. A milliamp (mA) is a thousandth of an amp." data-more="../concepts/ohms-law.html" data-part="">mA</a>, drive it through a <a class="term" href="../dictionary.html#transistor" data-note="An electronic switch or amplifier. A small signal controls a larger current." data-more="../concepts/motor-drivers.html" data-part="../components/transistor.html">transistor</a>.</p>
+<h2>Code to start with</h2><pre><code>void setup() { pinMode(12, OUTPUT); }
+void loop() {
+  digitalWrite(12, HIGH); delay(100);
+  digitalWrite(12, LOW);  delay(900);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Touch it to 5V and ground for a moment. An active buzzer sings. A passive one only clicks.</p>
+<h2>Common mistakes</h2>
+<ul><li>Mixing it up with the passive buzzer.</li><li>Expecting tone() to play tunes on it.</li><li>In backwards.</li></ul>
+<h2>In the real world</h2>
+<p>Microwave ovens, smoke alarms, reversing lorries and washing machines.</p>
+<h2>Try this</h2>
+<p>Put a finger over the hole. What happens to the loudness, and to the pitch?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/active-buzzer.html">The buzzer that only needs power</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/sound-and-frequency.html">Sound and frequency</a>: A note is a push repeated many times a second.</li></ul>
+<nav class="pager"><a href="keypad.html">Previous: Membrane keypad</a><a href="passive-buzzer.html">Next: Passive buzzer</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,938 @@
+# One block per component: = id | title | group | picture (a kind from tools/picture.py, or empty)
+# names: words that link to this page. Lists use ";". Table rows use ">". Indented lines are code.
+# The numbers are typical values. The datasheet of the exact part always wins.
+
+= uno | UNO R3 board | Brain and power | uno
+names: UNO; UNO R3
+one: A small computer that reads its pins, makes decisions, and switches other pins on and off.
+what: The UNO runs one program, over and over, for as long as it has power. It has no screen and no keyboard. It senses the world as voltages on its pins and acts on the world by setting voltages on its pins. | Everything else in the kit is either an input, which turns something in the world into a voltage, or an output, which turns a voltage into light, sound or movement. The UNO sits in the middle.
+spot: The blue board with the square silver USB socket, the round black power socket and two long rows of black holes along its edges. The holes are labelled in white.
+inside: The long black chip is the ATmega328P. It holds your program in flash memory, which survives without power, and its working numbers in a much smaller memory that forgets when power goes. | A 16 MHz crystal gives it 16 million ticks a second, and most simple instructions take one tick or two. | A second chip near the USB socket translates between USB and the serial signals that the main chip understands. | A regulator turns the 7 to 12 volts from the round socket into a steady 5 volts.
+pins: 0 and 1 > Serial. Leave them free, because uploading a program uses them; 2 to 13 > Digital pins. Each can be an input or an output; 3, 5, 6, 9, 10, 11 > Marked ~. These can also do PWM; A0 to A5 > Analog inputs. They measure 0 to 5 V as a number from 0 to 1023; A4 and A5 > Also SDA and SCL, for I2C; 10 to 13 > Also the SPI pins; 5V and 3.3V > Power for small parts; GND > The 0 V reference. All three GND pins are the same point; VIN > The voltage from the round socket; RESET > Restarts the program
+numbers: Working voltage > 5 V; Clock > 16 MHz; Program memory > 32 KB; Working memory > 2 KB; Memory that survives power loss > 1 KB; Current from one pin > 20 mA recommended, 40 mA is the limit that damages it; Analog steps > 1024, about 4.9 mV each; Round socket input > 7 to 12 V
+wire: Change wires with the USB cable unplugged. Connect GND first, then power, then signals. When two boards or supplies work together, join their grounds, or their voltages have no shared meaning.
+code:
+    void setup() {
+      pinMode(13, OUTPUT);      // pin 13 also drives the small light marked L
+    }
+    void loop() {
+      digitalWrite(13, HIGH);   // on
+      delay(500);
+      digitalWrite(13, LOW);    // off
+      delay(500);
+    }
+check: Plug it in. The light marked ON should glow. Upload the Blink example and the light marked L should blink. If the upload fails, check the board and port in the Tools menu, then anything wired to pins 0 and 1.
+mistakes: Driving a motor straight from a pin. Motors need far more than 20 mA; Connecting 5V to GND with a wire. That's a short circuit; Putting more than 5 V on a pin; Forgetting a shared ground between two supplies
+world: The same family of chips runs toys, thermostats, keyboards and sensors. Engineers use boards like this to test an idea in an afternoon before designing their own.
+try: Print millis() every second for ten minutes and compare it with your phone. How far off is the UNO's clock?
+concepts: digital-inputs; analog-to-digital; pwm; serial
+
+= breadboard | Breadboard | Brain and power |
+names: breadboard
+one: A board full of holes that joins parts together without solder.
+what: Push two wires into holes that are connected inside, and they touch. Pull them out, and the circuit is gone. It lets you be wrong quickly and cheaply.
+spot: The white plastic board with a groove down the middle, and red and blue lines along the edges.
+inside: Under the holes are metal clips. On each side of the groove, every short row of five holes is one clip, so anything in those five holes is connected. | The long lines by the red and blue stripes are the rails. They run along the board so that power and ground are always close. | The groove separates the two sides. A chip sits across it so that its left legs don't touch its right legs.
+pins: Five holes in a short row > One connected point; Red line > Use it for +5V; Blue line > Use it for ground; The groove > Nothing crosses it unless you add a wire
+numbers: Hole spacing > 2.54 mm, or a tenth of an inch; Holes on a full-size board > 830; Sensible current > under 1 A
+wire: Run 5V to a red rail and GND to a blue rail before anything else. Keep colors honest: red for power, black for ground.
+check: Set a multimeter to continuity, the mode that beeps. Touch two holes in the same row of five, then two in different rows. Check the rails from end to end, because on some boards they are cut in the middle.
+mistakes: Putting both legs of a part in the same row of five, which shorts it; Assuming the rails connect all the way along; A leg that bends under instead of going into its hole; Forgetting to join the rails on the two long edges
+world: Nearly every electronic product starts on one of these. The name comes from the 1920s, when people screwed radio parts to real wooden bread boards.
+try: Map your board. Draw it, then use the beep mode to mark which holes are connected.
+concepts: ohms-law; digital-inputs
+
+= jumper-wires | Jumper wires | Brain and power |
+names: jumper wires; jumper wire; female-to-male wires; female-to-male; male-to-male wires
+one: Ready-made wires that carry electricity from one hole or pin to another.
+what: A jumper wire makes two points behave as one. An ideal wire has no resistance. A real one has a little, and a loose one has a lot.
+spot: Flexible colored wires. Male ends have a metal pin for breadboards and the UNO. Female ends have a hole that slides over a module's pins.
+inside: Thin copper strands inside a plastic coat. The metal end is squeezed onto the strands, and that joint is where old wires fail.
+pins: Male to male > Breadboard to UNO; Female to male > Module to UNO
+numbers: Resistance of one short wire > usually under 0.1 Ω; Sensible current > a few hundred mA
+wire: Use a color code and keep to it: red for power, black for ground, other colors for signals. Keep wires short, so that you can see the circuit.
+check: Beep test it with a multimeter while you wiggle the ends. If the beep stutters, throw the wire away.
+mistakes: Trusting a wire because it looks fine; Pulling on the wire and not on the plastic end; Using one color for everything
+world: Cars hold kilometers of wire in bundles called harnesses. Color codes are how anyone can repair them.
+try: Measure the resistance of one wire, then ten in a chain. Does it grow the way you expect?
+concepts: ohms-law; measurement-error
+
+= resistor | Resistor | Basic parts | r220
+names: resistor; resistors
+one: A part that limits current, like a narrow piece of pipe.
+what: A resistor turns some electrical energy into heat, and in doing so it decides how much current flows. The rule is Ohm's law: current is voltage divided by resistance. | In this kit it has three jobs. It protects LEDs, it makes voltage dividers, and it holds an input pin at a known level.
+spot: A small tube with colored stripes and a leg at each end. It has no right or wrong way round.
+inside: A ceramic stick covered in a thin film of metal or carbon. A spiral groove is cut through the film. The longer and thinner the remaining path, the more resistance. | The stripes are a code. On a four-stripe resistor, two stripes are digits, the third says how many zeros follow, and the last is the tolerance. On a five-stripe one, three stripes are digits.
+pins: Either leg > It works both ways round
+numbers: 220 Ω > red, red, brown (or red, red, black, black); 1 kΩ > brown, black, red (or brown, black, black, brown); 10 kΩ > brown, black, orange (or brown, black, black, red); Tolerance > gold is 5%, brown is 1%; Heat it can take > usually 1/4 W
+wire: Put it in series with the part it protects. Before or after an LED makes no difference, because the same current flows through both.
+check: Take it out of the circuit, set the multimeter to Ω, and read it. Your fingers add a path too, so don't hold both legs.
+mistakes: Reading red and orange stripes wrongly in poor light. Measure it instead; Measuring it while it's still in a circuit; Using 220 Ω where 10 kΩ was meant
+world: Resistors are among the most common parts in any device. A phone has hundreds, each smaller than a grain of sand.
+try: Measure ten resistors with the same stripes. Plot how far each is from its label.
+concepts: ohms-law; voltage-divider; measurement-error
+
+= led | LED | Basic parts | led-red
+names: LED; LEDs
+one: A light that only lets current through in one direction.
+what: LED stands for light-emitting diode. When current flows the right way, it glows. The wrong way round, it stays dark. | It doesn't follow Ohm's law. Below about 2 volts almost nothing flows. A little above that, the current shoots up. That's why it always needs a resistor.
+spot: A small plastic dome with two legs. The long leg is the plus side, called the anode. The short leg and the flat edge of the dome mark the minus side, the cathode.
+inside: The tiny chip in the middle joins two kinds of semiconductor. When an electron crosses the join, it drops to a lower energy and gives off the difference as light. | The size of that drop sets the color. Blue needs a bigger drop than red, so a blue LED needs more voltage.
+pins: Long leg (anode) > Toward plus, through a resistor; Short leg (cathode) > Toward ground
+numbers: Voltage it keeps, red > about 2 V; Voltage it keeps, blue or white > about 3 V; Normal current > 5 to 15 mA; Most it should ever get > 20 mA; Reverse voltage it survives > about 5 V
+wire: Pin, resistor, long leg, short leg, ground. To choose the resistor, take 5 V minus the LED's voltage and divide by the current you want. For red at 13 mA: 3 V ÷ 0.013 A is about 230 Ω, so 220 Ω fits.
+code:
+    void setup() { pinMode(9, OUTPUT); }
+    void loop() {
+      analogWrite(9, 40);    // dim: on 16% of the time
+      delay(1000);
+      analogWrite(9, 255);   // full
+      delay(1000);
+    }
+check: Use the multimeter's diode mode. Red probe on the long leg: it shows about 1.8 V and the LED glows faintly. Swap the probes and nothing happens.
+mistakes: No resistor, which can burn out the LED and hurt the pin; In backwards. Turn it round, because at 5 V it usually survives; Cutting the legs to the same length and losing track of which is which
+world: Room lights, screens, traffic lights and car headlights. A white LED is really a blue one under a yellow coating.
+try: Find the smallest current at which you can still see the light in a dark room. It's surprisingly small.
+concepts: ohms-law; pwm
+
+= rgb-led | RGB LED | Basic parts | rgb
+names: RGB LED
+one: Three LEDs, red, green and blue, inside one dome.
+what: Your eye has three kinds of color sensors. By mixing three lights in different amounts, you can make it see almost any color. Every screen works this way.
+spot: A clear or milky dome with four legs. The longest leg is shared by all three lights.
+inside: Three tiny LED chips sit side by side. In a common cathode type, the three minus sides are joined to the longest leg, which goes to ground. In a common anode type, the plus sides are joined, and everything is reversed.
+pins: Longest leg > Ground, for common cathode; The leg alone on one side > Red; The two on the other side > Green, then blue
+numbers: Red needs > about 2 V; Green and blue need > about 3 V; Current for each color > up to 20 mA; Colors with 8-bit PWM > 256 × 256 × 256, about 16.7 million
+wire: One 220 Ω resistor for each color, each to a PWM pin. One resistor on the shared leg isn't enough, because the colors would then steal current from each other.
+code:
+    void color(int r, int g, int b) {
+      analogWrite(6, r);
+      analogWrite(5, g);
+      analogWrite(3, b);
+    }
+    void setup() { color(255, 60, 0); }   // orange
+    void loop() {}
+check: Light one color at a time. If every color is inverted, so 0 is full brightness, you have the common anode type.
+mistakes: One shared resistor; Expecting equal numbers to look white. Green looks brighter to us, so white needs tuning; Using pins that can't do PWM
+world: Screens, stage lights, keyboards and status lights.
+try: Find the three numbers that make the best white. Compare them with a friend's, because eyes and LEDs both differ.
+concepts: pwm; ohms-law
+
+= push-button | Push button | Inputs you press | button
+names: push button; push buttons
+one: A switch that connects only while you press it.
+what: Pressing it joins two pieces of metal. Letting go separates them. The UNO finds out by looking at the voltage on a pin.
+spot: A small square with a round cap and four legs.
+inside: A springy metal dome sits over the contacts. Press, and it snaps flat and bridges them. | The four legs are really two pairs. The legs of a pair are always connected, so you only need one leg from each pair. | When the metal lands, it bounces. For a few thousandths of a second it makes and breaks contact many times, and a fast program counts each one.
+pins: Leg 1 and its twin > One side of the switch; Leg 2 and its twin > The other side; Safe choice > Two legs diagonally across from each other
+numbers: Bounce time > usually 1 to 10 ms; Pull-up resistor inside the UNO > 20 to 50 kΩ; Pin reads when pressed, with a pull-up > LOW
+wire: One leg to a digital pin, the diagonal leg to ground. Switch on the pull-up in the code. No outside resistor is needed.
+code:
+    void setup() {
+      pinMode(9, INPUT_PULLUP);
+      Serial.begin(9600);
+    }
+    void loop() {
+      if (digitalRead(9) == LOW) Serial.println("pressed");
+      delay(20);               // also waits out the bounce
+    }
+check: In continuity mode, two legs beep all the time and other pairs beep only while you press. That tells you the pairs.
+mistakes: Using two legs that are always connected, so it looks permanently pressed; INPUT without a pull-up, so the pin floats; Counting one press as five because of bounce
+world: Keyboards, lifts, game controllers and doorbells. Safety buttons on machines often use two contacts, in case one fails.
+try: Count presses with no debouncing. Press 50 times and see what number the UNO got.
+concepts: digital-inputs
+
+= tilt-switch | Tilt ball switch | Inputs you press | tilt
+names: tilt ball switch; tilt switch
+one: A switch that gravity presses.
+what: It tells you whether something is upright or tipped. It gives only yes or no, never the angle.
+spot: A small metal can with two legs. Shake it gently and you can hear the ball.
+inside: A metal ball, usually gold-plated or copper-coated, rolls in the can. When the can stands on its legs, the ball sits on two contacts and joins them. Tip it far enough and the ball rolls away.
+pins: Either leg > It works both ways round
+numbers: Angle where it switches > varies a lot, so measure yours; Current > keep it to a few mA; Sideways or upside down > open
+wire: Wire it exactly like a push button: one leg to a pin set to INPUT_PULLUP, the other to ground.
+code:
+    void setup() {
+      pinMode(2, INPUT_PULLUP);
+      pinMode(13, OUTPUT);
+    }
+    void loop() {
+      bool upright = digitalRead(2) == LOW;
+      digitalWrite(13, upright);
+    }
+check: Continuity mode beeps when it stands up and stops when you tip it.
+mistakes: Expecting an angle; Using it on something that shakes, because the ball bounces; INPUT without a pull-up
+world: Old versions used a drop of mercury. Space heaters use tilt switches to turn off if they fall over.
+try: Wait until the switch has been tipped for two full seconds before you believe it.
+concepts: digital-inputs; measurement-error
+
+= active-buzzer | Active buzzer | Things that make sound | buzzer
+names: active buzzer
+one: A buzzer that makes its own tone as soon as it gets power.
+what: You switch it on and off like a light. It always plays the same note.
+spot: A black cylinder. Seen from below, it's sealed with black plastic, and a sticker often covers the top. The passive buzzer shows a green circuit board below. The long leg or a + mark shows the plus side.
+inside: A tiny oscillator circuit turns the steady voltage into fast pulses. The pulses pull a thin metal disc back and forth, and the disc pushes the air.
+pins: Long leg, marked + > A digital pin; Short leg > Ground
+numbers: Voltage > 5 V; Current > up to about 30 mA. Check yours, because some need more than a pin should give; Tone > around 2 to 3 kHz
+wire: Plus to a digital pin, minus to ground. If you measure more than 20 mA, drive it through a transistor.
+code:
+    void setup() { pinMode(12, OUTPUT); }
+    void loop() {
+      digitalWrite(12, HIGH); delay(100);
+      digitalWrite(12, LOW);  delay(900);
+    }
+check: Touch it to 5V and ground for a moment. An active buzzer sings. A passive one only clicks.
+mistakes: Mixing it up with the passive buzzer; Expecting tone() to play tunes on it; In backwards
+world: Microwave ovens, smoke alarms, reversing lorries and washing machines.
+try: Put a finger over the hole. What happens to the loudness, and to the pitch?
+concepts: sound-and-frequency
+
+= passive-buzzer | Passive buzzer | Things that make sound | buzzer
+names: passive buzzer
+one: A tiny speaker that plays whatever frequency you send it.
+what: It has no oscillator, so it stays silent on a steady voltage. Switch the pin fast and it plays that frequency, so you can make tunes.
+spot: Like the active buzzer, but from below you can see a green circuit board.
+inside: A coil, a magnet and a thin metal disc. Each change in the voltage moves the disc once. Do that 440 times a second and you hear the note A.
+pins: Either leg > A digital pin; The other leg > Ground
+numbers: Resistance > often only about 16 Ω, so a resistor is wise; Loudest range > roughly 2 to 5 kHz; The note A > 440 Hz; One octave up > double the frequency
+wire: One leg to a digital pin through about 100 Ω, the other to ground. The resistor keeps the current inside what a pin can give.
+code:
+    void setup() {
+      tone(8, 262, 400); delay(450);   // C
+      tone(8, 330, 400); delay(450);   // E
+      tone(8, 392, 400);               // G
+    }
+    void loop() {}
+check: On 5 V it clicks once. With tone() it sings.
+mistakes: Wondering why digitalWrite(HIGH) is silent; Wiring it with no resistor; Using tone() and PWM on pins 3 or 11 at once, because they share a timer
+world: Musical cards, toys and the beeps on a car's dashboard.
+try: Sweep slowly from 100 Hz to 10 kHz. Where is it loudest? That's its resonance.
+concepts: sound-and-frequency
+
+= potentiometer | Potentiometer | Inputs you press | pot
+names: potentiometer; potentiometers
+one: A knob that divides a voltage.
+what: Turn it, and the middle leg slides from 0 V to 5 V. It's a voltage divider that you adjust by hand.
+spot: A small block or disc with a knob or a screw slot, and three legs.
+inside: A curved track of resistive material runs between the outer legs. A metal finger, the wiper, touches the track somewhere along it. Turning moves the finger, which makes one side shorter and the other longer.
+pins: One outer leg > 5V; The other outer leg > Ground; Middle leg (wiper) > An analog pin, or the LCD's contrast pin
+numbers: Total resistance > 10 kΩ; Turn > about 270°; Current at 5 V > 0.5 mA
+wire: Outer legs to 5V and ground, middle leg to the signal. If it works backwards, swap the outer legs.
+code:
+    void setup() { Serial.begin(9600); }
+    void loop() {
+      Serial.println(analogRead(A0));   // 0 to 1023
+      delay(100);
+    }
+check: Out of the circuit, measure the outer legs: about 10 kΩ, always. Measure the middle and one outer leg: it changes as you turn.
+mistakes: Using the middle leg for power. At one end of its travel that can be a short circuit; Expecting exactly 0 and 1023 at the ends
+world: Volume knobs, light dimmers, and the sensor inside a servo.
+try: Mark the knob every 30° and plot the readings. Is it a straight line?
+concepts: voltage-divider; analog-to-digital
+
+= photoresistor | Photoresistor | Sensors | ldr
+names: photoresistor; photocell
+one: A resistor whose value falls when light hits it.
+what: In the dark it resists a lot. In bright light it resists little. Put it in a voltage divider and the UNO can read the light.
+spot: A small flat disc with a wavy orange or brown line on its face, and two legs.
+inside: The wavy line is cadmium sulfide. Light knocks electrons loose in it, and loose electrons can carry current. More light, more carriers, less resistance.
+pins: Either leg > It works both ways round
+numbers: In bright light > hundreds of Ω to a few kΩ; In the dark > many tens of kΩ, up to 1 MΩ or more; Time to react > tens of milliseconds, and slower going dark; Most sensitive to > green light, like your eye
+wire: 5V, photoresistor, then a meeting point, then a fixed resistor to ground. The meeting point goes to A0. Choose the fixed resistor near the photoresistor's value in the light you care about.
+code:
+    void setup() { Serial.begin(9600); }
+    void loop() {
+      int light = analogRead(A0);   // higher means brighter in this wiring
+      Serial.println(light);
+      delay(200);
+    }
+check: Measure its resistance in your hand, then cover it. It should jump.
+mistakes: No fixed resistor, so the reading never changes; Using it as an exact light meter. Two from the same bag can differ by half
+world: Street lights and night lights. Newer designs use photodiodes, because cadmium is poisonous.
+try: Point it at a lamp, then graph 200 fast readings. Some lamps flicker 100 or 120 times a second.
+concepts: resistive-sensors; voltage-divider; analog-to-digital
+
+= thermistor | Thermistor | Sensors | ntc
+names: thermistor
+one: A resistor whose value changes strongly with temperature.
+what: This one is an NTC type: as it warms up, its resistance falls. From the resistance you can calculate the temperature.
+spot: A small black or green bead on two thin legs.
+inside: A bead of metal oxides. Heat frees more charge carriers, so current flows more easily. | The change isn't a straight line. An equation with a logarithm, called the Steinhart–Hart equation, turns resistance into temperature. A simpler version uses one number called B.
+pins: Either leg > It works both ways round
+numbers: Resistance at 25 °C > 10 kΩ; Resistance at 0 °C > roughly 30 kΩ; Resistance at 50 °C > roughly 4 kΩ; B value > often about 3950 K. Find the one for yours; Change near room temperature > about 4% for each °C
+wire: 5V, thermistor, meeting point, 10 kΩ, ground. The meeting point goes to A0. This way hotter gives a higher number.
+code:
+    void setup() { Serial.begin(9600); }
+    void loop() {
+      float n = analogRead(A0);
+      float r = 10000.0 * (1023.0 / n - 1.0);          // thermistor, in ohms
+      float k = 1.0 / (1.0 / 298.15 + log(r / 10000.0) / 3950.0);
+      Serial.println(k - 273.15);                       // °C
+      delay(1000);
+    }
+check: Measure it in the room, then pinch it. The resistance should drop within seconds.
+mistakes: Swapping the thermistor and the resistor but keeping the same formula; Placing it beside a warm chip; Believing two decimal places when the part itself is only good to about a degree
+world: Car engines, 3D printers, fridges, ovens and battery packs. Phones stop charging when theirs reads too hot.
+try: Calibrate it at two points: melting ice, with the legs kept dry in a bag, and your hand. How far off is the formula?
+concepts: resistive-sensors; voltage-divider; measurement-error
+
+= capacitor | Capacitor | Basic parts | cap
+names: capacitor; capacitors
+one: A part that stores a little electric charge and gives it back.
+what: Think of a bucket for electricity. It fills through a resistor, quickly at first and then slower. The time it takes tells you its size, which is how your Mystery Part Meter can measure one.
+spot: Two kinds are in the kit. Ceramic ones are small flat discs, often marked 104 or 22. Electrolytic ones are little cans with a stripe.
+inside: Two metal surfaces, very close, with an insulator between them. Charge can't cross, so it piles up on one side and leaves the other. | Electrolytic ones use an extremely thin oxide layer, so they hold much more. But that layer only survives voltage in one direction.
+pins: Ceramic > Either way round; Electrolytic, long leg > Plus; Electrolytic, striped side > Minus
+numbers: Marked 104 > 10 followed by four zeros, in pF: 100 nF; Marked 22 > 22 pF; Time constant > resistance × capacitance; After one time constant > 63% full; After five > over 99% full
+wire: Put a 100 nF ceramic one across the power pins of a chip to smooth quick dips. Put a larger electrolytic one across the supply of a motor or servo.
+code:
+    // Time how long a capacitor on A0 takes to charge through 10 kΩ from pin 8
+    void setup() {
+      Serial.begin(9600);
+      pinMode(8, OUTPUT);
+      digitalWrite(8, LOW); delay(2000);      // empty it
+      unsigned long t = micros();
+      digitalWrite(8, HIGH);
+      while (analogRead(A0) < 647) {}         // 63% of 1023
+      Serial.println(micros() - t);           // microseconds
+    }
+    void loop() {}
+check: Many multimeters have a capacitance mode. Without one, use resistance mode: the reading climbs as the capacitor fills.
+mistakes: An electrolytic one in backwards. It can get hot and burst; Reading 104 as 104 of something; Touching the legs of a large one that was just charged. The ones in this kit are small, but build the habit
+world: Every circuit board has them. Camera flashes fill one slowly and empty it in a thousandth of a second.
+try: Measure a 100 µF one by timing it. Electrolytic ones are often 20% away from their label.
+concepts: rc-time
+
+= diode | Diode | Basic parts |
+names: diode; flyback diode
+one: A one-way street for current.
+what: Current passes in one direction and is blocked in the other. An LED is a diode that also glows. | The most useful one in this kit protects circuits from coils. When you switch off a motor or a relay, its magnetic field collapses and makes a spike of high voltage. A diode gives that spike a safe path.
+spot: A small black cylinder with a silver band, often printed 1N4007.
+inside: Two kinds of silicon touch. At the join a barrier forms. Voltage one way shrinks it and current flows. Voltage the other way widens it and nothing flows.
+pins: Plain end (anode) > Current goes in; Banded end (cathode) > Current comes out
+numbers: Voltage it keeps > about 0.7 V at small currents, up to 1.1 V at 1 A; Most current, 1N4007 > 1 A; Reverse voltage it blocks > 1000 V
+wire: Across a motor or relay coil, with the band toward plus. It does nothing in normal use and only works at the moment you switch off. The L293D and the ULN2003 already have these inside.
+check: Diode mode shows about 0.6 one way and nothing the other way.
+mistakes: Across a motor the wrong way round, which shorts the supply; Forgetting its 0.7 V drop
+world: Phone chargers use them to turn alternating current into direct current. Solar panels use them so the battery doesn't drain back at night.
+try: Put one in series with an LED and a resistor. By how much does the current fall? Does 0.7 V explain it?
+concepts: motor-drivers; ohms-law
+
+= transistor | Transistor | Basic parts |
+names: transistor
+one: A switch with no moving parts, worked by a small current.
+what: A small current into one leg controls a much larger current through the other two. That lets a 20 mA pin control something that needs hundreds of mA.
+spot: A small black half-cylinder with a flat face and three legs, often printed PN2222 or S8050.
+inside: Three layers of silicon. A little current into the middle layer, the base, opens the way from the collector to the emitter. | Billions of a related kind, called MOSFETs, make up the chip in your phone.
+pins: Base > From a pin, through about 1 kΩ; Collector > The minus side of the thing you control; Emitter > Ground; Which leg is which > It differs between makers. Look up the exact part number
+numbers: Voltage between base and emitter when on > about 0.7 V; How much it multiplies current > often 100 to 300; Most current, PN2222 > around 600 mA. Stay well below it
+wire: Pin, 1 kΩ, base. Emitter to ground. The motor or buzzer goes between plus and the collector. Add a diode across anything with a coil.
+code:
+    void setup() { pinMode(5, OUTPUT); }
+    void loop() {
+      digitalWrite(5, HIGH); delay(1000);   // a small current in, a big current through
+      digitalWrite(5, LOW);  delay(1000);
+    }
+check: In diode mode, the base to each of the other legs looks like a diode.
+mistakes: No base resistor; Wrong leg order; No diode across a motor
+world: Arguably the most important invention of the last century. Amplifiers, computers and chargers are all made from them.
+try: Measure the base current and the collector current. Divide them to find your transistor's own multiplying number.
+concepts: motor-drivers; ohms-law
+
+= 74hc595 | 74HC595 shift register | Chips | 74hc595
+names: 74HC595; shift register
+one: A chip that turns three pins into eight outputs.
+what: You feed it eight bits, one after another, through a single wire. When all eight are in, you tell it to show them all at once. Chain two chips and three pins control sixteen outputs.
+spot: A black chip with 16 legs and 74HC595 printed on it. A notch marks the end where pin 1 is.
+inside: There are two rows of eight memory cells. In the first row, each clock pulse moves every bit along by one and lets a new one in. The second row, the latch, copies the first row when you pulse the latch pin. That's why the lights don't flicker while the bits move.
+pins: 14, DS > Data, one bit at a time; 11, SHCP > Clock. Each pulse moves the bits; 12, STCP > Latch. A pulse shows the new byte; 15, then 1 to 7 > Outputs Q0, then Q1 to Q7; 9, Q7' > Data out to the next chip; 13, OE > Outputs on when LOW. Wire it to ground; 10, MR > Clears when LOW. Wire it to 5V; 16 and 8 > 5V and ground
+numbers: Working voltage > 2 to 6 V; Total current through the chip > 70 mA at most, so about 8 mA for each of eight LEDs; Speed > millions of bits a second
+wire: Put the chip across the breadboard's groove. Tie OE to ground and MR to 5V, or it will seem dead. Give every LED its own resistor. With 220 Ω and all eight LEDs on you go over the 70 mA limit a little, so 470 Ω or 1 kΩ is kinder.
+code:
+    int data = 12, clock = 9, latch = 11;
+    void setup() {
+      pinMode(data, OUTPUT); pinMode(clock, OUTPUT); pinMode(latch, OUTPUT);
+    }
+    void loop() {
+      for (int n = 0; n < 256; n++) {       // count in binary
+        digitalWrite(latch, LOW);
+        shiftOut(data, clock, MSBFIRST, n);
+        digitalWrite(latch, HIGH);
+        delay(200);
+      }
+    }
+check: Send B10101010 and measure the outputs. They should alternate between about 5 V and 0 V.
+mistakes: In backwards. Find the notch first; Forgetting OE and MR; Swapping clock and latch; Mixing up MSBFIRST and LSBFIRST, which mirrors the pattern
+world: LED signs, printers and any gadget that needs more outputs than its chip has pins.
+try: Chain a second chip from Q7' and drive sixteen lights with the same three pins.
+concepts: binary-and-shift-registers; multiplexing
+
+= l293d | L293D motor driver | Chips | l293d
+names: L293D; H-bridge; motor driver
+one: A chip that lets small signals run motors forward, backward and at any speed.
+what: The UNO's pins are too weak for a motor and can't reverse one. The L293D takes instructions from the pins and switches the motor's own supply.
+spot: A black chip with 16 legs, printed L293D. The four middle legs are all ground.
+inside: Four strong outputs, used in pairs. Each pair forms an H-bridge: two switches on the plus side, two on the minus side, with the motor in the middle like the bar of an H. Closing one diagonal pair drives the motor one way, the other pair drives it back. | The D means it has diodes inside, to catch the motor's voltage spikes.
+pins: 1, EN1 > Turns outputs 1 and 2 on. Use PWM here for speed; 2 and 7, IN1 and IN2 > Direction; 3 and 6, OUT1 and OUT2 > The motor; 8, VS > The motor's supply; 16, VSS > 5V for the chip itself; 4, 5, 12, 13 > Ground, and they carry heat away; 9 to 15 > The same again, for a second motor
+numbers: Current for each motor > 600 mA steady, 1.2 A for an instant; Motor supply > 4.5 to 36 V; Voltage lost inside > about 2 to 3 V in total
+wire: Power the motor from the power module and join its ground to the UNO's. Connect pin 16 to 5V. The kit's drawing leaves pin 16 out, but the datasheet says the chip needs it.
+code:
+    void motor(int speed) {                 // -255 to 255
+      digitalWrite(4, speed > 0);
+      digitalWrite(3, speed < 0);
+      analogWrite(5, abs(speed));
+    }
+    void setup() { pinMode(3, OUTPUT); pinMode(4, OUTPUT); pinMode(5, OUTPUT); }
+    void loop() { motor(200); delay(2000); motor(0); delay(500); motor(-200); delay(2000); motor(0); delay(500); }
+check: With the motor off, measure across OUT1 and OUT2 while you change direction. The sign should flip.
+mistakes: Forgetting to share the ground; Powering the motor from the UNO; Expecting the full 5 V at the motor. The chip keeps a few volts; Touching it after a long run. It gets hot
+world: Robot wheels, car windows and camera lenses use H-bridges. Modern ones waste much less energy.
+try: Find the lowest PWM value at which the motor starts, and the lowest at which it keeps turning. They differ. Why?
+concepts: motor-drivers; pwm
+
+= uln2003 | ULN2003 driver board | Chips | uln2003
+names: ULN2003; ULN2003 driver board
+one: Seven strong switches on a board, made for small stepper motors.
+what: Each input switches one output to ground. It can't reverse anything, but the 28BYJ-48 motor doesn't need that. It only needs its four coils switched on in order.
+spot: A small green board with a white socket for the motor, four lights and a row of input pins.
+inside: Each switch is a Darlington pair: one transistor drives a second one, so a tiny input current controls hundreds of mA. Diodes inside catch the coils' voltage spikes. The four lights show which coil is on.
+pins: IN1 to IN4 > Four UNO pins; White socket > The motor's plug. It fits one way; − and + > The motor's supply, 5 V; The small jumper > Connects power to the motor. Leave it on
+numbers: Most current for each switch > 500 mA; Voltage lost inside > about 1 V; Supply for the kit's motor > 5 V
+wire: Inputs to pins 11, 10, 9 and 8. Power from the power module, with the grounds joined.
+check: While the motor turns, the four lights should run in order. If two are always dark, check those wires.
+mistakes: Wrong coil order, which makes the motor buzz and stay still. In the code the pin order is 11, 9, 10, 8; Powering it from the UNO's 5V pin
+world: The same chip switches relays, lamps and valves in vending machines and air conditioners.
+try: Slow the steps down to one a second and follow the lights. Write down the pattern.
+concepts: stepper-motors; motor-drivers
+
+= seven-segment | 1-digit 7-segment display | Displays | seg1
+names: 1-digit 7-segment display; 7-segment display
+one: Seven bars of light that can draw any digit.
+what: Light the right bars and you have a number. An eighth light makes the decimal point.
+spot: A black block about 2 cm tall with a figure 8 on its face, and five legs along the top and the bottom.
+inside: Eight LEDs with their minus sides joined, in the common cathode type. Each bar is one LED behind a plastic light guide. | The bars have names. A is the top. B and C go down the right side, D is the bottom, E and F go up the left side, and G is the middle.
+pins: 7, 6, 4, 2, 1, 9, 10 > Bars A, B, C, D, E, F, G; 5 > The dot; 3 and 8 > Common. Ground, for common cathode; How to count > Pin 1 is bottom left when the dot is at the bottom right
+numbers: Voltage each bar keeps > about 2 V for red; Current for each bar > 5 to 15 mA; Bars lit for 8 > 7; Bars lit for 1 > 2
+wire: One resistor for each bar. One resistor on the common pin would make a 1 brighter than an 8.
+code:
+    //              ABCDEFG.
+    byte digit[] = {B11111100, B01100000, B11011010, B11110010, B01100110,
+                    B10110110, B10111110, B11100000, B11111110, B11110110};
+    void setup() { pinMode(8, OUTPUT); pinMode(9, OUTPUT); pinMode(10, OUTPUT); }
+    void loop() {
+      for (int n = 0; n < 10; n++) {
+        digitalWrite(9, LOW); shiftOut(8, 10, LSBFIRST, digit[n]); digitalWrite(9, HIGH);
+        delay(1000);
+      }
+    }
+check: In diode mode, put the black probe on the common pin and touch each other leg with the red one. Each bar glows faintly and tells you its name.
+mistakes: Following the kit's drawing for pins 2, 3 and 4. The program uses 8, 9 and 10; One shared resistor; Treating a common anode one as common cathode, which inverts everything
+world: Clocks, ovens, scales and petrol pumps.
+try: Design the letters A to F, and count in hexadecimal.
+concepts: binary-and-shift-registers; ohms-law
+
+= four-digit-display | 4-digit 7-segment display | Displays | seg4
+names: 4-digit 7-segment display
+one: Four digits that share their wires and take turns so fast that you don't notice.
+what: Four separate digits would need over 30 wires. This one needs 12. All the A bars share a leg, all the B bars share a leg, and so on. Four more legs choose which digit is listening.
+spot: A long black block with four figure 8s and 12 legs.
+inside: Each digit has its own common leg. Pull one common leg LOW and only that digit lights, with whatever bars you've set. Then move to the next. This is multiplexing.
+pins: 11, 7, 4, 2, 1, 10, 5 > Bars A, B, C, D, E, F, G; 3 > The dots; 12, 9, 8, 6 > Digits 1, 2, 3, 4; How to count > Pin 1 is bottom left, and pin 12 is top left
+numbers: Rounds a second for a steady look > 50 or more, and 100 is better; Time for each digit at 100 rounds > 2.5 ms; Brightness > each digit is on only a quarter of the time
+wire: In the kit's circuit the bars come from a 74HC595, and each digit leg goes to ground through 220 Ω, so all four show the same thing. To show different digits, move the digit legs to UNO pins, keep the resistors, and switch them in turn.
+code:
+    // The heart of multiplexing. Digit legs on pins 2 to 5, LOW means on.
+    void showDigit(int place, byte bars) {
+      for (int p = 2; p <= 5; p++) digitalWrite(p, HIGH);   // all off first
+      digitalWrite(9, LOW); shiftOut(8, 10, LSBFIRST, bars); digitalWrite(9, HIGH);
+      digitalWrite(2 + place, LOW);
+      delay(2);
+    }
+check: Ground one digit leg at a time and see which digit lights.
+mistakes: Not switching the old digit off first, which leaves ghost numbers; Using delay() elsewhere in the loop, so the display freezes on one digit; Expecting an 8 to be as bright as a 1 when they share one resistor
+world: Microwave ovens, alarm clocks and lab instruments.
+try: Wave your head quickly, or film it in slow motion. You can catch the digits taking turns.
+concepts: multiplexing; binary-and-shift-registers
+
+= lcd1602 | LCD1602 display | Displays | lcd
+names: LCD1602; LCD1602 display; LCD
+one: A screen with two lines of sixteen letters.
+what: You send it letters and it remembers them, so your program can get on with other work. It's the easiest way to make a project work without a computer.
+spot: A wide screen on a green board with a row of 16 pins.
+inside: Liquid crystal twists light. A voltage untwists it, and that spot goes dark. The crystal makes no light itself, so a lamp sits behind it. | A controller chip, usually an HD44780 or a copy, holds the shape of every letter as a grid 5 dots wide and 8 tall. You send a letter's code, and the chip draws it.
+pins: VSS, VDD > Ground, 5V; VO > Contrast, from the potentiometer; RS > LOW for a command, HIGH for a letter; RW > Ground, because we only write; E > A pulse says "read this now"; D4 to D7 > The data, four bits at a time; D0 to D3 > Not used in 4-bit mode; A, K > The backlight's plus and minus
+numbers: Letters > 16 × 2; Voltage > 5 V; Your own characters > 8 at a time; Most commands take > about 40 µs; Clearing takes > about 1.5 ms
+wire: Wire the power, backlight and contrast first. You should see a row of solid blocks when the knob is right. Only then add the six signal wires. Check whether your module already has a backlight resistor, and add 220 Ω if it doesn't.
+code:
+    #include <LiquidCrystal.h>
+    LiquidCrystal lcd(7, 8, 9, 10, 11, 12);   // RS, E, D4, D5, D6, D7
+    void setup() {
+      lcd.begin(16, 2);
+      lcd.print("Hello");
+    }
+    void loop() {
+      lcd.setCursor(0, 1);        // first column, second line
+      lcd.print(millis() / 1000);
+    }
+check: Backlight on and blocks on the top line: power and contrast are right, but the program isn't reaching it. Nothing at all: turn the knob.
+mistakes: Blaming the code for a contrast problem; Calling lcd.clear() in every loop, which flickers; Leaving old digits behind when 100 becomes 99. Print spaces after the number
+world: Coffee machines, 3D printers and older photocopiers.
+try: Design your own character, such as a thermometer or a battery, with lcd.createChar.
+concepts: binary-and-shift-registers; voltage-divider
+
+= led-matrix | MAX7219 LED matrix | Displays | matrix
+names: MAX7219 LED matrix module; MAX7219; LED matrix
+one: Sixty-four lights in a square, run by a chip that needs three signal wires.
+what: You send eight bytes, one for each row, and the chip keeps the picture lit by itself.
+spot: A square of 8 × 8 dots on a small board with five pins at one end and five at the other.
+inside: The lights sit where 8 rows cross 8 columns. The MAX7219 lights one row at a time and repeats hundreds of times a second. It also limits the current, so you don't need 64 resistors.
+pins: VCC, GND > 5V, ground; DIN > Data in; CS > Chip select, also called LOAD; CLK > Clock; The far end > The same signals, for the next module
+numbers: Round speed > about 800 times a second; Brightness steps > 16; Current with everything bright > up to about 330 mA; One message > 16 bits: which row, then which dots
+wire: Use the end marked DIN, not DOUT. One dim module can run from the UNO. For several, or for full brightness, use the power module.
+code:
+    #include "LedControl.h"
+    LedControl lc(12, 10, 11, 1);            // DIN, CLK, CS, one module
+    byte smile[8] = {B00111100, B01000010, B10100101, B10000001,
+                     B10100101, B10011001, B01000010, B00111100};
+    void setup() {
+      lc.shutdown(0, false);                 // wake it up
+      lc.setIntensity(0, 4);
+      for (int r = 0; r < 8; r++) lc.setRow(0, r, smile[r]);
+    }
+    void loop() {}
+check: If it stays dark, the chip is probably asleep. It starts that way until you call shutdown(0, false).
+mistakes: Wiring to the output end; Forgetting to wake it; Setting full brightness on USB power; Surprise at a rotated picture. Turn the module or the data
+world: Shop signs, bus displays and scoreboards.
+try: Make a two-frame animation. Then write a letter by hand on squared paper and turn it into eight bytes.
+concepts: multiplexing; binary-and-shift-registers; chips-talking
+
+= water-sensor | Water level sensor | Sensors | water
+names: water level sensor
+one: A striped board whose signal rises as more of it gets wet.
+what: It gives a rough idea of depth. It's good for "is there water?" and "more or less?", and poor for exact millimeters.
+spot: A red board with long parallel metal stripes and three pins.
+inside: The stripes form two sets that don't touch. Water joins them, because ordinary water has dissolved salts that carry current. The more stripe is covered, the more current. A transistor on the board strengthens the signal.
+pins: S > Signal, to an analog pin; + > 5V, or better a digital pin you switch on only to read; − > Ground
+numbers: Supply > 3 to 5 V; Current > under 20 mA; Useful depth > about 40 mm; Pure water > almost no signal
+wire: Signal to A0. To slow the corrosion, power + from a digital pin: switch it on, wait 10 ms, read, switch it off.
+code:
+    void setup() { Serial.begin(9600); pinMode(7, OUTPUT); }
+    void loop() {
+      digitalWrite(7, HIGH); delay(10);      // + is on pin 7
+      int wet = analogRead(A0);
+      digitalWrite(7, LOW);
+      Serial.println(wet);
+      delay(1000);
+    }
+check: Dry, it reads close to 0. Touch the stripes with a damp finger and the number jumps.
+mistakes: Getting the top of the board wet; Leaving it powered in water, which eats the stripes; Using a straight line for calibration. Measure several depths
+world: Better water sensors use sound, pressure or a float. Many washing machines measure air pressure in a tube.
+try: Compare tap water, salty water and filtered water at the same depth. You're really measuring how well the water conducts.
+concepts: resistive-sensors; analog-to-digital; measurement-error
+
+= sound-sensor | Sound sensor | Sensors | mic
+names: sound sensor; sound sensor module
+one: A microphone with one output for how loud and one for too loud.
+what: The analog pin follows the sound wave itself. The digital pin only says whether the sound passed a level that you set with a screw.
+spot: A small red board with a round silver microphone, a blue block with a brass screw, and four pins.
+inside: In the microphone, a thin charged film moves with the air. Its movement changes a tiny voltage. | A comparator chip compares that voltage with the level from the screw, and switches DO.
+pins: AO > The wave, to an analog pin; DO > Louder than the level or not, to a digital pin; + > 5V; G > Ground
+numbers: Supply > 5 V; AO when quiet > a steady middle value; How fast to read > thousands of times a second to see a wave. analogRead takes about 0.1 ms
+wire: AO to A0, DO to 3. Turn the brass screw slowly until the module's light is just off in a quiet room.
+code:
+    void setup() { Serial.begin(9600); }
+    void loop() {
+      int low = 1023, high = 0;
+      unsigned long start = millis();
+      while (millis() - start < 50) {         // listen for 50 ms
+        int v = analogRead(A0);
+        low = min(low, v); high = max(high, v);
+      }
+      Serial.println(high - low);             // the swing is the loudness
+    }
+check: Open the Serial Plotter and clap.
+mistakes: Taking one reading and calling it loudness. Sound is a wave, so you need the swing; Expecting decibels without calibrating; Turning the screw with power tools. It's delicate
+world: Clap switches, phones and hearing aids. Cities use networks of them to map noise.
+try: Clap at 1, 2 and 4 meters. How does the swing change with distance?
+concepts: sound-and-frequency; analog-to-digital; measurement-error
+
+= joystick | Joystick module | Inputs you press | joystick
+names: joystick module; joystick
+one: Two knobs and a button under one stick.
+what: Moving the stick turns one potentiometer for left and right and another for up and down. Pressing it down closes a button.
+spot: A black stick on a small board with five pins, like the one on a game controller.
+inside: Two 10 kΩ potentiometers sit at right angles. Springs bring the stick back to the middle, but never to exactly the same place.
+pins: GND > Ground; +5V > 5V; VRx > Left and right, to an analog pin; VRy > Up and down, to an analog pin; SW > The button, to a digital pin with a pull-up
+numbers: Range > 0 to 1023; At rest > near 512, often 10 to 30 away from it; Button reads when pressed > LOW
+wire: VRx to A0, VRy to A1, SW to 2. Set pin 2 to INPUT_PULLUP, because the module has no resistor for it.
+code:
+    void setup() { pinMode(2, INPUT_PULLUP); Serial.begin(9600); }
+    void loop() {
+      int x = analogRead(A0) - 512;
+      if (abs(x) < 40) x = 0;                 // dead zone
+      Serial.print(x); Serial.print(" ");
+      Serial.println(digitalRead(2) == LOW ? "pressed" : "");
+      delay(50);
+    }
+check: Watch both numbers while you draw a slow circle with the stick.
+mistakes: Assuming the middle is exactly 512; No dead zone, so things creep by themselves; The button floating without a pull-up
+world: Game controllers, wheelchairs, cranes and drones. Newer ones use magnets, so nothing rubs and wears out.
+try: Plot x against y while you push the stick round its edge. Is it a circle or a square?
+concepts: voltage-divider; analog-to-digital; digital-inputs
+
+= hc-sr501 | HC-SR501 motion sensor | Sensors | pir
+names: HC-SR501 PIR sensor; HC-SR501; PIR
+one: A sensor that notices something warm moving.
+what: PIR stands for passive infrared. It sends nothing out. It watches the heat that people and animals give off, and reports a change. Sit still and it loses you.
+spot: A white dome like half a golf ball on a green board, with two orange knobs and three pins.
+inside: Under the dome are two heat-sensitive patches, wired to cancel each other. If the whole room warms, both change and nothing happens. If you walk past, you cross one and then the other, and the difference gives a signal. | The dome is many small lenses. They cut the room into zones, so any movement crosses an edge.
+pins: VCC > 5V; OUT > HIGH while it sees movement; GND > Ground; The order > Differs between boards. Lift the dome and read the labels
+numbers: Supply > 5 to 20 V; OUT when HIGH > 3.3 V, which the UNO accepts; Range > up to about 7 m; Width of view > about 110°; Warm-up > about a minute; Time OUT stays HIGH > a few seconds to a few minutes, set by a knob
+wire: OUT to a digital pin. One knob sets how far it looks, the other how long OUT stays HIGH. Turn the time knob to its shortest for experiments.
+code:
+    void setup() {
+      pinMode(6, INPUT); pinMode(2, OUTPUT);
+      delay(60000);                           // let it settle
+    }
+    void loop() { digitalWrite(2, digitalRead(6)); }
+check: After a minute, leave the room or sit very still until OUT goes LOW. Then wave.
+mistakes: Testing it in the first minute; Pointing it at a heater, a window or a fan; Expecting it to see through glass. Glass blocks this kind of infrared
+world: Automatic lights, burglar alarms and wildlife cameras.
+try: Walk toward it, then across in front of it, at the same distance. Which does it see first, and why?
+concepts: digital-inputs; measurement-error
+
+= hc-sr04 | HC-SR04 distance sensor | Sensors | sonar
+names: HC-SR04 ultrasonic sensor; HC-SR04 sensor; HC-SR04
+one: A sensor that measures distance by timing an echo.
+what: It shouts a sound too high for you to hear and listens for it to come back. Sound takes about 29 µs for each centimeter, so the time tells you the distance.
+spot: A blue board with two silver cylinders like eyes, and four pins.
+inside: One eye is a speaker, marked T. The other is a microphone, marked R. A 10 µs pulse on Trig makes it send eight waves at 40 kHz. Echo then goes HIGH, and stays HIGH until the sound returns.
+pins: VCC > 5V; Trig > A 10 µs pulse from the UNO starts it; Echo > HIGH for as long as the sound travelled; GND > Ground
+numbers: Range > 2 to about 400 cm; Sound frequency > 40 kHz. You hear up to about 20 kHz; Cone of view > about 15°; Best step > about 3 mm; Wait between shouts > 60 ms
+wire: Straight to the UNO with four wires. Keep the space around the eyes clear.
+code:
+    void setup() { pinMode(11, OUTPUT); pinMode(12, INPUT); Serial.begin(9600); }
+    void loop() {
+      digitalWrite(11, LOW);  delayMicroseconds(2);
+      digitalWrite(11, HIGH); delayMicroseconds(10);
+      digitalWrite(11, LOW);
+      long t = pulseIn(12, HIGH, 30000);      // give up after 30 ms
+      Serial.println(t * 0.0343 / 2);         // cm, there and back
+      delay(60);
+    }
+check: Point it at a wall with a ruler beside it. At 20 cm you should read within a centimeter.
+mistakes: Forgetting to halve the time; Pointing it at a curtain, which swallows the sound, or at a slanted surface, which sends it elsewhere; Reading too often and hearing the previous echo; Treating 0 as "very close". It means no echo
+world: Parking sensors in cars. Bats and dolphins worked it out long before us.
+try: Take 100 readings of the same wall. Plot them. How wide is the spread?
+concepts: time-of-flight; measurement-error
+
+= dht11 | DHT11 temperature and humidity sensor | Sensors | dht
+names: DHT11 temperature and humidity module; DHT11 module; DHT11
+one: A small blue box that reports temperature and humidity as finished numbers.
+what: Other sensors give you a voltage to interpret. This one has its own chip that measures, calculates and sends the answer.
+spot: A blue plastic box full of holes, on a small board with three pins.
+inside: For humidity, a moisture-holding layer sits between two electrodes. Damp air makes it conduct better. For temperature there's a thermistor. A small chip reads both. | It answers with 40 pulses on one wire. A short pulse is a 0 and a long one is a 1. The last eight bits are a checksum, so your program can notice a broken message.
+pins: data, or S > A digital pin; + > 5V; − > Ground; The order > Differs between modules, so read the labels
+numbers: Temperature > 0 to 50 °C, within 2 °C; Humidity > 20 to 90%, within 5%; How often > at most once a second; A 0 pulse > about 27 µs; A 1 pulse > about 70 µs
+wire: Data to pin 2. The module has the pull-up resistor that a bare sensor needs.
+code:
+    #include "dht_nonblocking.h"     // keep the kit's two dht files beside your sketch
+    DHT_nonblocking sensor(2, DHT_TYPE_11);
+    void setup() { Serial.begin(9600); }
+    void loop() {
+      float t, h;
+      if (sensor.measure(&t, &h)) {
+        Serial.print(t); Serial.print(" C, ");
+        Serial.print(h); Serial.println(" %");
+      }
+    }
+check: Breathe on it. Humidity should climb within seconds and fall back slowly.
+mistakes: Reading it too often; Trusting the decimals, when it's only good to 2 °C; Putting it beside something warm, including the UNO
+world: Greenhouses, museums and air conditioners. Professional ones are far more exact.
+try: Find out how long it takes to settle after you move it from a warm room to a cool one.
+concepts: measurement-error; resistive-sensors
+
+= ds1307 | DS1307 clock module | Chips | rtc
+names: DS1307 clock module; DS1307
+one: A clock that keeps counting when everything else is off.
+what: The UNO forgets the time whenever it loses power. This chip has its own battery and counts seconds, minutes, days and years, leap years included.
+spot: A small blue board with a coin battery and a tiny silver can.
+inside: The silver can holds a quartz crystal that vibrates 32,768 times a second. That number is 2 multiplied by itself 15 times, so fifteen halvings make exactly one tick a second. | The UNO asks for the time over two wires, with a system called I2C. Every chip on those wires has an address. This one answers to 0x68.
+pins: SDA > A4, the data; SCL > A5, the clock; VCC > 5V; GND > Ground; SQ > An optional steady square wave; DS > For an extra sensor. Not used here
+numbers: Address > 0x68; Crystal > 32.768 kHz; Drift > often a few seconds a day, and more in heat or cold; Knows leap years until > 2100
+wire: Four wires. The motion sensor also uses 0x68, so the two clash on the same pins.
+code:
+    #include <Wire.h>
+    #include "RTClib.h"
+    RTC_DS1307 rtc;
+    void setup() {
+      Serial.begin(9600); rtc.begin();
+      // Upload once with the next line switched on, then switch it off again:
+      // rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+    }
+    void loop() {
+      DateTime now = rtc.now();
+      Serial.print(now.hour()); Serial.print(":"); Serial.println(now.minute());
+      delay(1000);
+    }
+check: Set it, unplug the UNO for ten minutes, and plug it in again. The time should be right.
+mistakes: Leaving rtc.adjust in, so the clock jumps back at every restart; Fitting an ordinary CR2032 in a board that has a charging circuit. Those boards need a rechargeable LIR2032; Leaving coin batteries where small children can reach them. Swallowing one is an emergency
+world: Computers, ovens and security cameras. Yours has one on its main board, with a battery too.
+try: Compare it with your phone every day for a week. Is the drift steady enough to correct in code?
+concepts: chips-talking; measurement-error
+
+= ir-receiver | Infrared receiver | Sensors | ir
+names: IR receiver module; IR receiver
+one: An eye for the invisible flashes of a remote control.
+what: A remote talks with infrared light, flashed in a code. The receiver ignores sunlight and lamps, picks out the code and passes it to the UNO.
+spot: A small black part with a dome on its face, on a board with three pins.
+inside: A light sensor, an amplifier and a filter tuned to 38 kHz. Remotes flicker their light 38,000 times a second, and the filter throws away everything that doesn't. | The output works upside down: it rests HIGH and goes LOW while it sees the flicker.
+pins: S, Y or DAT > Signal, to a digital pin; Middle, R or VCC > 5V; −, G or GND > Ground; The labels > Differ between boards
+numbers: Tuned to > 38 kHz; Light > about 940 nm, beyond the red you can see; Range > several meters; One message in the NEC code > 32 bits in under 70 ms
+wire: Signal to pin 2. Point the dome at the remote, not at a window.
+code:
+    #include <IRremote.hpp>                   // IRremote version 3 or later
+    void setup() { Serial.begin(9600); IrReceiver.begin(2); }
+    void loop() {
+      if (IrReceiver.decode()) {
+        Serial.println(IrReceiver.decodedIRData.command, HEX);
+        IrReceiver.resume();
+      }
+    }
+check: The light on the module flickers when you press a button.
+mistakes: Copying code for an older version of the library. The kit's copy works differently, so use one or the other; Testing in direct sun; Believing a repeat message is a new button. Holding a button sends a short repeat code
+world: Televisions, air conditioners and projectors.
+try: Try your TV remote. Can the UNO tell its buttons apart?
+concepts: infrared-remotes
+
+= remote-control | Remote control | Inputs you press | remote
+names: remote control
+one: A card of buttons that flashes a different code for each one.
+what: Press a button and it sends 32 bits of invisible light. It has no idea whether anyone is listening.
+spot: A thin white card with 21 buttons and a clear window at one end.
+inside: Under the buttons is a grid like the keypad's. A tiny chip finds the key, looks up its code and flashes an infrared LED. | In the common NEC code, a 0 and a 1 have the same flash but a different gap after it. The address and the command are sent twice, the second time inverted, so errors show up.
+pins: None > It only sends light
+numbers: Battery > one coin cell; Flicker > 38 kHz; Start signal > 9 ms of light, then a 4.5 ms gap; Gap for a 0 > about 0.56 ms; Gap for a 1 > about 1.69 ms
+wire: Nothing to wire. Pull out the plastic tab at the battery first.
+check: Point it at a phone's front camera and press a button. Many cameras see the infrared as a faint purple light.
+mistakes: Forgetting the plastic tab; Aiming at the wrong end of the circuit; Leaving the battery where a small child could find it. A swallowed coin cell is an emergency
+world: The first TV remotes used sound, then light. Bluetooth ones use radio, so they work without pointing.
+try: Bounce the signal off a wall or a mirror. What reflects it well, and what soaks it up?
+concepts: infrared-remotes
+
+= mpu-6500 | MPU-6500 motion sensor | Sensors | mpu
+names: MPU-6500 motion sensor module; MPU-6500 module; MPU-6500; accelerometer; gyroscope
+one: A chip that feels tilt and turning in three directions.
+what: It's two sensors in one. The accelerometer feels pushes, including gravity, so it knows which way is down. The gyroscope feels how fast it's turning. | Each has a weakness. The accelerometer is shaky, and the gyroscope slowly drifts. Together they're good.
+spot: A tiny blue board with eight pins and one small square chip.
+inside: The chip holds silicon parts thinner than a hair. In the accelerometer, a tiny weight on springs shifts when pushed. In the gyroscope, a vibrating piece is nudged sideways when it turns. Both movements change a capacitance, and the chip turns that into numbers.
+pins: VCC > 5V, if your module has a regulator. Check, because the chip itself needs about 3.3 V; GND > Ground; SDA > A4; SCL > A5; AD0 > Changes the address from 0x68 to 0x69; INT > Can tell the UNO that new data is ready; The others > Not used here
+numbers: Address > 0x68; At rest, flat > 0, 0 and 1 g; Finest acceleration range > ±2 g, at 16,384 counts for each g; Finest turning range > ±250° a second, at 131 counts for each degree a second; Temperature > counts ÷ 333.87 + 21 °C. The formula in the kit's program is for the MPU-6050
+wire: Four wires. Fix the module firmly, because a wobbling sensor measures its own wobble.
+code:
+    #include <Wire.h>
+    void setup() {
+      Serial.begin(9600); Wire.begin();
+      Wire.beginTransmission(0x68); Wire.write(0x6B); Wire.write(0); Wire.endTransmission();   // wake up
+    }
+    int16_t two() { int hi = Wire.read(); return (hi << 8) | Wire.read(); }
+    void loop() {
+      Wire.beginTransmission(0x68); Wire.write(0x3B); Wire.endTransmission(false);
+      Wire.requestFrom(0x68, 6);
+      float x = two() / 16384.0, y = two() / 16384.0, z = two() / 16384.0;
+      Serial.print(x); Serial.print(" "); Serial.print(y); Serial.print(" "); Serial.println(z);
+      delay(100);
+    }
+check: Flat on the table, z should read close to 1. On its side, another direction takes over.
+mistakes: Forgetting to wake it; Using a formula or ID check from the MPU-6050; Adding up gyroscope readings without first subtracting the value at rest
+world: Phones turning their screens, drones staying level, and cars noticing a crash.
+try: Leave it still for ten minutes and add up the gyroscope. How many degrees does it think it turned?
+concepts: motion-sensing; chips-talking; feedback
+
+= rc522 | RC522 card reader | Sensors | rc522
+names: RC522 RFID reader; RC522; RFID
+one: A reader that powers a card through the air and asks for its number.
+what: The card has no battery. The reader's magnetic field gives it just enough energy to wake up and answer.
+spot: A blue board with a large printed rectangle of copper loops and eight pins, plus a white card and a blue key tag.
+inside: The copper loops are a coil carrying a signal at 13.56 MHz. The card has a coil too, so energy crosses as it does between the halves of a transformer. | The card answers without transmitting. It loads its own coil on and off, and the reader feels the tiny change.
+pins: SDA (SS) > 10, chip select; SCK > 13; MOSI > 11, from UNO to reader; MISO > 12, from reader to UNO; IRQ > Not used; GND > Ground; RST > 9; 3.3V > 3.3V, never 5V
+numbers: Radio frequency > 13.56 MHz; Range > a few centimeters; Memory on the card > 1 KB in 16 sectors; ID length > usually 4 bytes
+wire: Seven wires. The power must be 3.3V. The UNO's signals are 5 V, which is more than the chip is designed for. The kit connects them directly and it usually works, but a careful design adds a level shifter.
+code:
+    #include <SPI.h>
+    #include <MFRC522.h>
+    MFRC522 reader(10, 9);                    // SS, RST
+    void setup() { Serial.begin(9600); SPI.begin(); reader.PCD_Init(); }
+    void loop() {
+      if (!reader.PICC_IsNewCardPresent() || !reader.PICC_ReadCardSerial()) return;
+      for (byte i = 0; i < reader.uid.size; i++) { Serial.print(reader.uid.uidByte[i], HEX); Serial.print(" "); }
+      Serial.println();
+      reader.PICC_HaltA();
+    }
+check: The library has an example called DumpInfo. It prints the reader's version, and FF or 00 means a wiring problem.
+mistakes: Powering it from 5V; Running the kit's program as it is. It tries to overwrite the card's ID; Thinking an ID is a secret. Anyone with a reader can read it; Testing on cards that aren't yours
+world: Library books, door cards and contactless payments. Payment cards add strong secret codes that this simple card doesn't have.
+try: Measure the range through paper, a book, your hand and foil. What blocks it, and why?
+concepts: wireless-power; chips-talking
+
+= keypad | Membrane keypad | Inputs you press | keypad
+names: membrane keypad; keypad
+one: Sixteen buttons that need only eight wires.
+what: The keys sit where four row wires cross four column wires. Pressing a key joins one row to one column, so the pair of wires names the key.
+spot: A thin flat pad with 16 keys, a ribbon cable and an 8-hole connector.
+inside: Two plastic sheets with printed silver lines, held apart by a third sheet with holes. Pressing pushes one line onto the other. | The UNO pulls one row LOW at a time and looks at the columns. It scans all the rows many times a second.
+pins: First four from the left > Rows, to 9, 8, 7, 6; Last four > Columns, to 5, 4, 3, 2
+numbers: Keys > 16; Wires > 4 rows + 4 columns; Wires for a computer keyboard's 100 or so keys > around 25
+wire: Eight wires in order. If the keys come out mixed up, the connector is the other way round.
+code:
+    #include <Keypad.h>
+    char keys[4][4] = {{'1','2','3','A'}, {'4','5','6','B'}, {'7','8','9','C'}, {'*','0','#','D'}};
+    byte rows[4] = {9, 8, 7, 6}, cols[4] = {5, 4, 3, 2};
+    Keypad pad = Keypad(makeKeymap(keys), rows, cols, 4, 4);
+    void setup() { Serial.begin(9600); }
+    void loop() { char k = pad.getKey(); if (k) Serial.println(k); }
+check: In continuity mode, hold key 1. Only the first row wire and the first column wire should beep.
+mistakes: Pressing three keys at once and seeing a fourth that nobody pressed, called ghosting; Folding the ribbon sharply
+world: Door codes, safes and older phones. Your computer's keyboard is the same idea, only bigger.
+try: Find a set of three keys that makes a ghost. Can you predict which fourth key appears?
+concepts: multiplexing; digital-inputs
+
+= servo | SG90 servo | Motors and movement | servo
+names: SG90 servo; SG90; servo
+one: A motor that turns to the angle you ask for and holds it.
+what: An ordinary motor just spins. A servo knows where it is, compares that with where you want it, and corrects itself.
+spot: A small blue box with a white shaft, a bag of plastic arms and a three-color cable.
+inside: A tiny DC motor, a stack of gears, a potentiometer joined to the output shaft, and a control circuit. The potentiometer reports the angle, the circuit finds the error, and the motor shrinks it. That's feedback. | You give the angle as the length of a pulse, repeated 50 times a second.
+pins: Orange > Signal, to pin 9; Red > 5V; Brown > Ground
+numbers: Turn > about 180°; Pulse for one end > about 0.5 ms; Pulse for the other end > about 2.4 ms; Force > about 1.8 kg at 1 cm from the shaft; Speed > about 0.1 s for 60°; Current when stuck > several hundred mA
+wire: For light tests, use the UNO's 5V. For real work, use the power module and join the grounds, because a servo's sudden pull can restart the UNO.
+code:
+    #include <Servo.h>
+    Servo arm;
+    void setup() { arm.attach(9); }
+    void loop() {
+      arm.write(30);  delay(1000);
+      arm.write(150); delay(1000);
+    }
+check: With write(90) it should go to the middle and resist a gentle push.
+mistakes: Forcing the shaft by hand, which strips the gears; Powering it from 3.3V; Asking for 0° or 180° when yours can't reach it, so it buzzes and heats up; Using PWM on pins 9 or 10, which the Servo library takes over
+world: Model planes, robot arms and camera mounts.
+try: Ask for the same angle from below and from above. Does it stop in the same place? The gap is called backlash.
+concepts: servo-control; feedback; pwm
+
+= dc-motor | DC motor | Motors and movement | motor
+names: DC motor; 3–6 V motor and fan blade; motor and fan blade; motor and fan
+one: A motor that spins for as long as it has power.
+what: More voltage makes it faster. Swapping the two wires reverses it. It has no idea where it is or how far it has turned.
+spot: A silver can with a shaft at one end and two metal tabs at the other, plus a plastic fan blade.
+inside: Coils on the shaft sit between fixed magnets. Current makes the coils magnetic, and they're pushed round. As they turn, sliding contacts called brushes reverse the current at just the right moment, so the push never stops. | A spinning motor is also a generator. It makes a voltage that opposes yours, which is why a free-running motor draws little current and a stuck one draws a lot.
+pins: Either tab > OUT1 of the L293D; The other tab > OUT2. Swap them to reverse
+numbers: Voltage > 3 to 6 V; Current running free > tens of mA up to about 200 mA; Current when starting or stuck > several times more; What a UNO pin can give > 20 mA
+wire: Always through a driver and its own supply. Share the ground with the UNO.
+code:
+    // Through the L293D: pin 5 is speed, pins 4 and 3 are direction
+    void setup() {
+      pinMode(5, OUTPUT); pinMode(4, OUTPUT); pinMode(3, OUTPUT);
+      digitalWrite(4, HIGH); digitalWrite(3, LOW);
+      analogWrite(5, 255); delay(50);         // a kick to get it moving
+      analogWrite(5, 120);
+    }
+    void loop() {}
+check: Connect it to the power module for a moment. If it spins there, the motor is fine and the problem is elsewhere.
+mistakes: Wiring it to a UNO pin; No diode, or a driver without one; Expecting low PWM values to start it; Fingers, hair or sleeves near the blade
+world: Toys, hair dryers, car windows and electric toothbrushes. Better ones have no brushes and last much longer.
+try: Connect only a multimeter, set to volts, and spin the shaft by hand. You've made a generator.
+concepts: motor-drivers; pwm
+
+= stepper | 28BYJ-48 stepper motor | Motors and movement | stepper
+names: 28BYJ-48 stepper motor; 28BYJ-48; stepper motor; stepper
+one: A motor that moves in tiny equal steps, so you can count your way to a position.
+what: Switch its coils on in the right order and it moves one step each time. Count the steps and you know the angle, with no sensor.
+spot: A round silver can with an off-center shaft, a blue cap and five colored wires in a white plug.
+inside: Four coils surround a magnet with many poles. Each coil pulls the magnet a little further round. A train of gears then slows it by about 64 times, which makes it weak but precise. | It never checks its position. If something blocks it, it loses steps and doesn't know.
+pins: Five-wire plug > Into the ULN2003 board; Red wire > Shared by all the coils, to plus; Blue, pink, yellow, orange > One coil each
+numbers: Steps for one turn > 2048 in most code. The real gears give about 2038, so it ends up about 2° too far; Voltage > 5 V; Current > up to about 200 mA; Best top speed > about 15 turns a minute
+wire: Plug it into the ULN2003 board. Power the board from the power module.
+code:
+    #include <Stepper.h>
+    Stepper motor(2048, 11, 9, 10, 8);        // note the order: IN1, IN3, IN2, IN4
+    void setup() { motor.setSpeed(10); }      // turns a minute
+    void loop() {
+      motor.step(2048);  delay(500);          // once round
+      motor.step(-2048); delay(500);          // and back
+    }
+check: Put tape on the shaft and ask for one full turn. Does the tape come back?
+mistakes: Wrong pin order, so it buzzes without turning; Too fast, so it hums and slips; Leaving it on when still. It stays warm and wastes power
+world: 3D printers, scanners and the vents of air conditioners, which is what this very motor was made for.
+try: Ask for ten turns and measure the error in degrees. From that, work out the true number of steps.
+concepts: stepper-motors; motor-drivers
+
+= relay | Relay | Motors and movement | relay
+names: 5 V relay; relay
+one: A switch that is pulled by a magnet.
+what: A small current in a coil moves a metal contact. The coil's circuit and the contact's circuit never touch, so one can control the other safely.
+spot: A blue plastic cube with five legs, printed SRD-05VDC-SL-C.
+inside: The coil becomes a magnet and pulls a small iron arm. The arm carries a contact from one position to the other, with a click. Switch off, and a spring pulls it back.
+pins: Two coil legs > From the driver; COM > The moving contact; NC > Joined to COM when the coil is off; NO > Joined to COM when the coil is on; Finding them > COM sits between the two coil legs. Use the beep mode to tell NO from NC
+numbers: Coil voltage > 5 V; Coil resistance > about 70 Ω, so about 70 mA. Too much for a pin; Time to switch > under 10 ms; Printed limit > 10 A, but only for professional, insulated installations
+wire: Drive the coil through the L293D or a transistor with a diode. Use the contacts only for the kit's 5 V motor.
+code:
+    // The L293D drives the coil: EN on 5, IN1 on 4, IN2 on 3
+    void setup() {
+      pinMode(5, OUTPUT); pinMode(4, OUTPUT); pinMode(3, OUTPUT);
+      digitalWrite(4, HIGH); digitalWrite(3, LOW);
+    }
+    void loop() {
+      digitalWrite(5, HIGH); delay(2000);     // click: on
+      digitalWrite(5, LOW);  delay(2000);     // click: off
+    }
+check: Beep mode between COM and NC with no power: it beeps. Power the coil: it stops, and COM to NO beeps.
+mistakes: Never connect this relay to a wall outlet. A breadboard is not safe for that; Driving the coil straight from a pin; Using PWM on a relay. It wears out fast
+world: Cars click one every time the indicator flashes, or play a recording of the sound. Early computers were built from thousands.
+try: Listen closely and switch it faster and faster. At what speed does it stop keeping up?
+concepts: motor-drivers; digital-inputs
+
+= power-module | Power supply module | Brain and power | power
+names: power supply module; power module
+one: A small board that feeds the breadboard's rails with steady 5 V or 3.3 V.
+what: Motors and servos pull more current than the UNO should supply, and they make its voltage dip. This module gives them a supply of their own.
+spot: A board that plugs across the end of the breadboard, with a round socket, a USB socket, a white button and two yellow jumpers.
+inside: Two regulators. Each takes the higher input voltage and holds its output steady, turning the rest into heat. From 9 V to 5 V, almost half the energy becomes heat.
+pins: Round socket > The 9 V adapter; Jumper on each side > Chooses 5V, 3.3V or off for that rail; White button > On and off; Extra pins > 5V, 3.3V and ground
+numbers: Input > 6.5 to 12 V; Output > 5 V or 3.3 V for each rail; Most current > about 700 mA in total, and less if it gets hot
+wire: Line its + and − up with the breadboard's red and blue lines. Set the jumpers before you switch on. Join its ground to the UNO's ground.
+check: Measure both rails with the multimeter before you connect anything.
+mistakes: Plugged in the wrong way round, so plus and minus are swapped; A jumper on 5V with a 3.3V part on that rail; No shared ground with the UNO; Joining its 5V to the UNO's 5V
+world: Every device has a power section like this. Modern ones switch on and off very fast, so they waste far less heat.
+try: Measure the rail with the motor off, running, and held still. How far does it dip?
+concepts: motor-drivers; ohms-law
+
+= adapter | 9 V adapter | Brain and power |
+names: 9 V adapter; adapter
+one: The plug that turns wall power into a safe 9 volts.
+what: The wall gives alternating current at a dangerous voltage. The adapter turns it into a low, steady one and keeps the two apart.
+spot: A black wall plug on a cable with a round barrel at the end.
+inside: A transformer passes energy through a magnetic field, so no metal path joins the wall to your circuit. Electronics then smooth and regulate it.
+pins: Inside of the barrel > Plus; Outside of the barrel > Ground
+numbers: Output > 9 V; Most current > printed on the label, often 1 A; Barrel size > 5.5 × 2.1 mm
+wire: Into the power module, or into the UNO's round socket.
+check: Read the label. The symbol should show plus in the center.
+mistakes: Using a different adapter because the plug fits. Check the voltage and the center-plus symbol; Opening it. There is nothing to repair, and it holds dangerous voltages
+world: Every charger you own.
+try: Read the labels on five adapters at home. Multiply volts by amps to get the watts of each.
+concepts: ohms-law
+
+= multimeter | Multimeter | Tools |
+names: multimeter
+one: The tool that lets you see electricity.
+what: It measures voltage, current and resistance, and beeps when two points are connected. It isn't in the kit, but it's the first tool worth buying.
+spot: A handheld box with a dial, a screen and two probes, one red and one black.
+inside: At heart it's a careful voltmeter. To measure current, it sends it through a tiny known resistor and measures the voltage there. To measure resistance, it sends a small known current and measures the voltage.
+pins: Black probe > COM, always; Red probe > VΩ for volts, ohms and the beep; Red probe, moved > mA or A, for current only
+numbers: Error of a cheap one > about 0.5 to 1% for volts; Resistance when measuring volts > about 10 MΩ, so it hardly disturbs the circuit; Resistance when measuring current > close to 0 Ω
+wire: Voltage: touch the probes across the part, with the circuit on. Current: break the circuit and put the meter in the gap. Resistance: take the part out, with the power off.
+check: Touch the probes together on the Ω setting. It should read near 0. Subtract that from small measurements.
+mistakes: Measuring voltage with the red probe still in the mA socket. That's a short circuit and it blows the fuse; Measuring resistance in a live circuit; Using a hobby setup on wall power. Don't
+world: Electricians, mechanics and engineers use one every day.
+try: Measure your UNO's 5V pin. If it's 4.9 V, every analogRead calculation that assumes 5.0 V is 2% off.
+concepts: measurement-error; ohms-law

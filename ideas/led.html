@@ -9,7 +9,7 @@
 </head>
 <body data-root="..">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Ideas</a>, number 1 of 36</p>
@@ -17,15 +17,272 @@
 <p class="ask">How much does a resistor change the brightness of an LED?</p>
 <div class="result" data-result="led" hidden></div>
 <h2>How it works</h2>
-<p>The <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistor</a> and the <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html">LED</a> share the 5 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">volts</a>. The LED keeps about 2 volts and the resistor gets the rest, so the resistor&#x27;s value sets the <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html">current</a>. There is no code here: the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a> only supplies power.</p>
+<p>The <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a> and the <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LED</a> share the 5 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">volts</a>. The LED keeps about 2 volts and the resistor gets the rest, so the resistor&#x27;s value sets the <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a>. There is no code here: the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> only supplies power.</p>
 <h2>What you need</h2>
-<ul><li>red LED</li><li>220 Ω, 1 kΩ and 10 kΩ resistors</li><li><a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="">breadboard</a></li><li>2 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<ul><li><a href="../components/led.html">red LED</a></li><li>220 Ω, 1 kΩ and 10 kΩ <a href="../components/resistor.html">resistors</a></li><li><a href="../components/breadboard.html">breadboard</a></li><li>2 <a href="../components/jumper-wires.html">jumper wires</a></li></ul>
 <h2>Wiring</h2>
+</div>
+<div class="lab" data-bench="led"><div class="view"><svg class="picture" xmlns="http://www.w3.org/2000/svg" viewBox="-16 -25 801 378" role="img" aria-label="Picture of the wiring. The same connections are listed below."><g class="parts"><g class="part" data-part="uno" data-kind="uno"><g transform="translate(-1.6 0.9)"><g class="art"><svg width="411.5" height="302.4" viewBox="-4 0 72.58 53.34"  overflow="visible">
+        <defs>
+          <g id="uno-led-body" fill="#eee">
+            <rect x="0" y="0" height="1.2" width="2.6" fill="#c6c6c6"/>
+            <rect x="0.6" y="-0.1" width="1.35" height="1.4" stroke="#aaa" stroke-width="0.05"/>
+          </g>
+        </defs>
+
+        <filter id="uno-ledFilter" x="-0.8" y="-0.8" height="2.2" width="2.8">
+          <feGaussianBlur stdDeviation="0.5"/>
+        </filter>
+
+        
+  <pattern id="uno-pins-female" width="2.54" height="2.54" patternUnits="userSpaceOnUse">
+    <rect x="0" y="0" width="2.54" height="2.54" fill="#333"/>
+    <rect x="1.079" y="0.896" width="0.762" height="0.762" style="fill: #191919"/>
+    <path transform="translate(1.079, 1.658) rotate(180 0 0)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.25"/>
+    <path transform="translate(1.841, 1.658) rotate(90 0 0)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.3; fill: #fff"/>
+    <path transform="translate(1.841, 0.896)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.15; fill: #fff"/>
+    <path transform="translate(1.079, 0.896) rotate(270 0 0)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.35"/>
+  </pattern>
+
+
+        <pattern id="uno-pin-male" width="2.54" height="4.80" patternUnits="userSpaceOnUse">
+          <rect ry="0.3" rx="0.3" width="2.12" height="4.80" fill="#565656"/>
+          <ellipse cx="1" cy="1.13" rx="0.5" ry="0.5" fill="#aaa"/>
+          <ellipse cx="1" cy="3.67" rx="0.5" ry="0.5" fill="#aaa"/>
+        </pattern>
+
+        <pattern id="uno-mcu-leads" width="2.54" height="0.508" patternUnits="userSpaceOnUse">
+          <path d="M 0.254,0 C 0.114,0 0,0.114 0,0.254 v 0 c 0,0.139 0,0.253 0,0.253 h 1.523 c 0,0 0,-0.114 0,-0.253 v 0 C 1.523,0.114 1.409,0 1.269,0 Z" fill="#ddd"/>
+        </pattern>
+
+        
+        <path d="m0.999 0a1 1 0 0 0-0.999 0.999v51.34a1 1 0 0 0 0.999 0.999h64.04a1 1 0 0 0 0.999-0.999v-1.54l2.539-2.539v-32.766l-2.539-2.539v-11.43l-1.524-1.523zm14.078 0.835h0.325l0.212 0.041h0l0.105 0.021 0.300 0.124 0.270 0.180 0.229 0.229 0.180 0.270 0.017 0.042 0.097 0.234 0.01 0.023 0.050 0.252 0.013 0.066v0.325l-0.063 0.318-0.040 0.097-0.083 0.202-0 0.001-0.180 0.270-0.229 0.229-0.270 0.180-0.300 0.124-0.106 0.020-0.212 0.042h-0.325l-0.212-0.042-0.106-0.020-0.300-0.124-0.270-0.180-0.229-0.229-0.180-0.270-0 -0.001-0.083-0.202-0.040-0.097-0.063-0.318v-0.325l0.013-0.066 0.050-0.252 0.01-0.023 0.097-0.234 0.017-0.042 0.180-0.270 0.229-0.229 0.270-0.180 0.300-0.124 0.105-0.021zm50.799 15.239h0.325l0.212 0.042 0.105 0.021 0.300 0.124 0.270 0.180 0.229 0.229 0.180 0.270 0.014 0.035 0.110 0.264 0.01 0.051 0.053 0.267v0.325l-0.03 0.152-0.033 0.166-0.037 0.089-0.079 0.191-0 0.020-0.180 0.270-0.229 0.229-0.270 0.180-0.071 0.029-0.228 0.094-0.106 0.021-0.212 0.042h-0.325l-0.212-0.042-0.106-0.021-0.228-0.094-0.071-0.029-0.270-0.180-0.229-0.229-0.180-0.270-0 -0.020-0.079-0.191-0.036-0.089-0.033-0.166-0.030-0.152v-0.325l0.053-0.267 0.010-0.051 0.109-0.264 0.014-0.035 0.180-0.270 0.229-0.229 0.270-0.180 0.300-0.124 0.105-0.021zm0 27.94h0.325l0.180 0.036 0.138 0.027 0.212 0.087 0.058 0.024 0.029 0.012 0.270 0.180 0.229 0.229 0.180 0.270 0.124 0.300 0.063 0.319v0.325l-0.063 0.318-0.124 0.300-0.180 0.270-0.229 0.229-0.270 0.180-0.300 0.124-0.106 0.021-0.212 0.042h-0.325l-0.212-0.042-0.105-0.021-0.300-0.124-0.270-0.180-0.229-0.229-0.180-0.270-0.124-0.300-0.063-0.318v-0.325l0.063-0.319 0.124-0.300 0.180-0.270 0.229-0.229 0.270-0.180 0.029-0.012 0.058-0.024 0.212-0.087 0.137-0.027zm-52.07 5.080h0.325l0.212 0.041 0.106 0.021 0.300 0.124 0.270 0.180 0.229 0.229 0.121 0.182 0.058 0.087h0l0.114 0.275 0.01 0.023 0.063 0.318v0.325l-0.035 0.179-0.027 0.139-0.01 0.023-0.114 0.275h-0l-0.180 0.270-0.229 0.229-0.270 0.180-0.300 0.124-0.106 0.020-0.212 0.042h-0.325l-0.212-0.042-0.105-0.020-0.300-0.124-0.270-0.180-0.229-0.229-0.180-0.270-0.114-0.275-0.01-0.023-0.027-0.139-0.036-0.179v-0.325l0.063-0.318 0.01-0.023 0.114-0.275 0.058-0.087 0.121-0.182 0.229-0.229 0.270-0.180 0.300-0.124 0.105-0.021z" fill="#2b6b99"/>
+
+        
+        <rect x="3.816" y="1.4125" width="6.2151" height="6.0268" fill="#9b9b9b"/>
+        <g fill="#e6e6e6">
+          <rect x="2.1368" y="1.954" width="1.695" height=".84994"/>
+          <rect x="2.121" y="3.8362" width="1.695" height=".84994"/>
+          <rect x="2.0974" y="5.8608" width="1.695" height=".84994"/>
+          <rect x="10.031" y="6.0256" width="1.695" height=".84994"/>
+          <rect x="10.008" y="1.9528" width="1.695" height=".84994"/>
+        </g>
+        <circle id="uno-reset-button" cx="6.9619" cy="4.5279" r="1.5405" fill="#960000" stroke="#777" stroke-width="0.15"/>
+
+        
+        <g style="fill:#b3b2b2;stroke:#b3b2b2;stroke-width:0.010">
+          <ellipse cx="3.84" cy="9.56" rx="1.12" ry="1.03"/>
+          <ellipse cx="3.84" cy="21.04" rx="1.12" ry="1.03"/>
+          <g fill="#000">
+            <rect width="11" height="11.93" x="-0.05" y="9.72" rx="0.2" ry="0.2" opacity="0.24"/>
+          </g>
+          <rect x="-4" y="9.37" height="11.85" width="14.46"/>
+          <rect x="-4" y="9.61" height="11.37" width="14.05" fill="#706f6f"/>
+          <rect x="-4" y="9.71" height="11.17" width="13.95" fill="#9d9d9c"/>
+        </g>
+
+        
+        <g stroke-width=".254" fill="black">
+          <path d="m-2.58 48.53v2.289c0 0.279 0.228 0.508 0.508 0.508h1.722c0.279 0 0.508-0.228 0.508-0.508v-2.289z" fill="#252728" opacity=".3"/>
+          <path d="m11.334 42.946c0-0.558-0.509-1.016-1.132-1.016h-10.043v9.652h10.043c0.622 0 1.132-0.457 1.132-1.016z" opacity=".3"/>
+          <path d="m-2.072 40.914c-0.279 0-0.507 0.204-0.507 0.454v8.435c0 0.279 0.228 0.507 0.507 0.507h1.722c0.279 0 0.507-0.228 0.507-0.507v-8.435c0-0.249-0.228-0.454-0.507-0.454z"/>
+          <path d="m-2.58 48.784v1.019c0 0.279 0.228 0.508 0.508 0.508h1.722c0.279 0 0.508-0.228 0.508-0.508v-1.019z" opacity=".3"/>
+          <path d="m11.334 43.327c0.139 0 0.254 0.114 0.254 0.254v4.064c0 0.139-0.114 0.254-0.254 0.254"/>
+          <path d="m11.334 42.438c0-0.558-0.457-1.016-1.016-1.016h-10.16v8.382h10.16c0.558 0 1.016-0.457 1.016-1.016z"/>
+          <path d="m10.064 49.804h-9.906v-8.382h1.880c-1.107 0-1.363 1.825-1.363 3.826 0 1.765 1.147 3.496 3.014 3.496h6.374z" opacity=".3"/>
+          <rect x="10.064" y="41.422" width=".254" height="8.382" fill="#ffffff" opacity=".2"/>
+          <path d="m10.318 48.744v1.059c0.558 0 1.016-0.457 1.016-1.016v-0.364c0 0.313-1.016 0.320-1.016 0.320z" opacity=".3"/>
+        </g>
+
+        
+        <g transform="translate(17.497 1.27)">
+          <rect height="2.54" fill="url(#uno-pins-female)" width="25.779999999999998"/>
+        </g>
+        <g transform="translate(44.421 1.27)">
+          <rect height="2.54" fill="url(#uno-pins-female)" width="20.7"/>
+        </g>
+        <g transform="translate(26.641 49.53)">
+          <rect height="2.54" fill="url(#uno-pins-female)" width="20.7"/>
+        </g>
+        <g transform="translate(49.501 49.53)">
+          <rect height="2.54" fill="url(#uno-pins-female)" width="15.620000000000001"/>
+        </g>
+
+        
+        <g>
+          <path d="m64.932 41.627h-36.72c-0.209 0-0.379-0.170-0.379-0.379v-8.545c0-0.209 0.170-0.379 0.379-0.379h36.72c0.209 0 0.379 0.170 0.379 0.379v8.545c0 0.209-0.169 0.379-0.379 0.379z" fill="#292c2d"/>
+          <path d="m65.019 40.397c0 0.279-0.228 0.508-0.508 0.508h-35.879c-0.279 0-0.507 0.025-0.507-0.254v-6.338c0-0.279 0.228-0.508 0.507-0.508h35.879c0.279 0 0.508 0.228 0.508 0.508z" opacity=".3"/>
+          <path d="m65.019 40.016c0 0.279-0.228 0.508-0.508 0.508h-35.879c-0.279 0-0.507 0.448-0.507-0.508v-6.084c0-0.279 0.228-0.508 0.507-0.508h35.879c0.279 0 0.508 0.228 0.508 0.508z" fill="#3c4042"/>
+          <rect transform="translate(29.205, 32.778)" fill="url(#uno-mcu-leads)" height="0.508" width="35.56"/>
+          <rect transform="translate(29.205, 41.159) scale(1 -1)" fill="url(#uno-mcu-leads)" height="0.508" width="35.56"/>
+          <g fill="#252728">
+            <circle cx="33.269" cy="36.847" r="1"/>
+            <circle cx="59.939" cy="36.847" r="1"/>
+            <path d="M65 38.05a1.13 1.13 0 010-2.26v2.27z"/>
+          </g>
+        </g>
+
+        
+        <g transform="translate(14.1 4.4)">
+          <rect width="7" height="4.80" fill="url(#uno-pin-male)"/>
+        </g>
+
+        <g transform="translate(63 27.2) rotate(270 0 0)">
+          <rect width="7" height="4.80" fill="url(#uno-pin-male)"/>
+        </g>
+
+        
+        <g transform="translate(57.3, 16.21)">
+          <use xlink:href="#uno-led-body"/>
+          false
+        </g>
+
+        <text style="font-size:2px;font-family:monospace" fill="#fff">
+          <tspan x="60.88" y="17.5">ON</tspan>
+        </text>
+
+        <g transform="translate(26.87,11.69)">
+          <use xlink:href="#uno-led-body"/>
+          false
+        </g>
+
+        <g transform="translate(26.9, 16.2)">
+          <use xlink:href="#uno-led-body"/>
+          false
+        </g>
+
+        <g transform="translate(26.9, 18.5)">
+          <use xlink:href="#uno-led-body"/>
+          false
+        </g>
+
+        <text style="font-size:2px;font-family:monospace" fill="#fff" style="text-anchor: end">
+          <tspan x="26.5" y="13">L</tspan>
+          <tspan x="26.5" y="17.5">TX</tspan>
+          <tspan x="26.5" y="19.8">RX</tspan>
+          <tspan x="26.5" y="20"> </tspan>
+        </text>
+
+        
+        <rect x="28.27" y="10.34" width="36.5" height="0.16" fill="#fff"/>
+        <text style="font-size:2px;font-family:monospace" fill="#fff" style="font-weight: 900">
+          <tspan x="40.84" y="9.48">DIGITAL (PWM ~)</tspan>
+        </text>
+        <text style="font-size:2px;font-family:monospace" transform="translate(22.6 4) rotate(270 0 0)" fill="#fff" style="font-size: 2px; text-anchor: end; font-family: monospace">
+          <tspan x="0" dy="2.54">AREF</tspan>
+          <tspan x="0" dy="2.54">GND</tspan>
+          <tspan x="0" dy="2.54">13</tspan>
+          <tspan x="0" dy="2.54">12</tspan>
+          <tspan x="0" dy="2.54">~11</tspan>
+          <tspan x="0" dy="2.54">~10</tspan>
+          <tspan x="0" dy="2.54">~9</tspan>
+          <tspan x="0" dy="2.54">8</tspan>
+          <tspan x="0" dy="4.08">7</tspan>
+          <tspan x="0" dy="2.54">~6</tspan>
+          <tspan x="0" dy="2.54">~5</tspan>
+          <tspan x="0" dy="2.54">4</tspan>
+          <tspan x="0" dy="2.54">~3</tspan>
+          <tspan x="0" dy="2.54">2</tspan>
+          <tspan x="0" dy="2.54">TX→1</tspan>
+          <tspan x="0" dy="2.54">RX←0</tspan>
+          <tspan x="0" dy="2.54"> </tspan>
+        </text>
+
+        <rect x="33.90" y="42.76" width="12.84" height="0.16" fill="#fff"/>
+        <rect x="49.48" y="42.76" width="14.37" height="0.16" fill="#fff"/>
+        <text style="font-size:2px;font-family:monospace" fill="#fff" style="font-weight: 900">
+          <tspan x="41" y="44.96">POWER</tspan>
+          <tspan x="53.5" y="44.96">ANALOG IN</tspan>
+        </text>
+        <text style="font-size:2px;font-family:monospace" transform="translate(29.19 49) rotate(270 0 0)" fill="#fff" style="font-weight: 700">
+          <tspan x="0" dy="2.54">IOREF</tspan>
+          <tspan x="0" dy="2.54">RESET</tspan>
+          <tspan x="0" dy="2.54">3.3V</tspan>
+          <tspan x="0" dy="2.54">5V</tspan>
+          <tspan x="0" dy="2.54">GND</tspan>
+          <tspan x="0" dy="2.54">GND</tspan>
+          <tspan x="0" dy="2.54">Vin</tspan>
+          <tspan x="0" dy="4.54">A0</tspan>
+          <tspan x="0" dy="2.54">A1</tspan>
+          <tspan x="0" dy="2.54">A2</tspan>
+          <tspan x="0" dy="2.54">A3</tspan>
+          <tspan x="0" dy="2.54">A4</tspan>
+          <tspan x="0" dy="2.54">A5</tspan>
+        </text>
+
+        
+        <path style="fill:none;stroke:#fff;stroke-width:1.03" d="m 34.21393,12.01079 c -1.66494,-0.13263 -3.06393,1.83547 -2.37559,3.36182 0.66469,1.65332 3.16984,2.10396 4.36378,0.77797 1.15382,-1.13053 1.59956,-2.86476 3.00399,-3.75901 1.43669,-0.9801 3.75169,-0.0547 4.02384,1.68886 0.27358,1.66961 -1.52477,3.29596 -3.15725,2.80101 -1.20337,-0.27199 -2.06928,-1.29866 -2.56193,-2.37788 -0.6046,-1.0328 -1.39499,-2.13327 -2.62797,-2.42367 -0.2191,-0.0497 -0.44434,-0.0693 -0.66887,-0.0691 z"/>
+        <path style="fill:none;stroke:#fff;stroke-width:0.56" d="m 39.67829,14.37519 h 1.75141 m -0.89321,-0.8757 v 1.7514 m -7.30334,-0.8757 h 2.10166"/>
+        <text style="font-size:2px;font-family:monospace" x="31" y="20.2" style="font-size:2.8px;font-weight:bold;line-height:1.25;fill:#fff">
+          ARDUINO
+        </text>
+
+        <rect style="fill:none;stroke:#fff;stroke-width:0.1;stroke-dasharray:0.1, 0.1" width="11" height="5.45" x="45.19" y="11.83" rx="1" ry="1"/>
+
+        <text style="font-size:2px;font-family:monospace" x="46.5" y="16" style="font-size:5px; line-height:1.25" fill="#fff">UNO</text>
+      </svg></g></g></g><g class="part" data-part="resistor" data-kind="r220"><g transform="translate(561.6 193.0)"><g class="art"><svg width="88.7" height="17.0" viewBox="0 0 15.645 3"  overflow="visible">
+        <defs>
+          <linearGradient id="r220-a" x2="0" y1="22.332" y2="38.348" gradientTransform="matrix(.14479 0 0 .14479 -23.155 -4.0573)" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+            <stop stop-color="#323232" offset="0"/>
+            <stop stop-color="#fff" stop-opacity=".42268" offset="1"/>
+          </linearGradient>
+        </defs>
+        <rect y="1.1759" width="15.558" height=".63826" fill="#aaa"/>
+        <g stroke-width=".14479" fill="#d5b597">
+          <path id="r220-body" d="m4.6918 0c-1.0586 0-1.9185 0.67468-1.9185 1.5022 0 0.82756 0.85995 1.4978 1.9185 1.4978 0.4241 0 0.81356-0.11167 1.1312-0.29411h4.0949c0.31802 0.18313 0.71075 0.29411 1.1357 0.29411 1.0586 0 1.9185-0.67015 1.9185-1.4978 0-0.8276-0.85995-1.5022-1.9185-1.5022-0.42499 0-0.81773 0.11098-1.1357 0.29411h-4.0949c-0.31765-0.18244-0.7071-0.29411-1.1312-0.29411z"/>
+          <use xlink:href="#r220-body" fill="url(#r220-a)" opacity=".44886"/>
+          <rect x="4" y="0" width="1" height="3" clip-path="url(#r220-g)" fill="#FB0000"/>
+
+          <path d="m6 0.29411v2.4117h0.96v-2.4117z" fill="#FB0000"/>
+          <path d="m7.8 0.29411v2.4117h0.96v-2.4117z" fill="#8F4814"/>
+
+          <rect x="10.69" y="0" width="1" height="3" fill="#F1D863" clip-path="url(#r220-g)"/>
+          <clipPath id="r220-g">
+            <use xlink:href="#r220-body"/>
+          </clipPath>
+        </g>
+      </svg></g></g></g><g class="part" data-part="LED" data-kind="led-red"><g transform="translate(711.3 88.2)"><g class="art"><svg width="60.0" height="75.0" viewBox="-10 -5 35.456 39.618"  overflow="visible">
+      <filter id="led-red-light1" x="-0.8" y="-0.8" height="2.2" width="2.8">
+        <feGaussianBlur stdDeviation="2"/>
+      </filter>
+      <filter id="led-red-light2" x="-0.8" y="-0.8" height="2.2" width="2.8">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+      <rect x="2.5099" y="20.382" width="2.1514" height="9.8273" fill="#8c8c8c"/>
+      <path d="m12.977 30.269c0-1.1736-0.86844-2.5132-1.8916-3.4024-0.41616-0.3672-1.1995-1.0015-1.1995-1.4249v-5.4706h-2.1614v5.7802c0 1.0584 0.94752 1.8785 1.9462 2.7482 0.44424 0.37584 1.3486 1.2496 1.3486 1.7694" fill="#8c8c8c"/>
+
+      <path d="m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z" opacity=".3"/>
+      <path d="m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z" fill="#e6e6e6" opacity=".5"/>
+      <path d="m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v4.6296c1.4738 1.6517 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586l-4e-5 -1.5235c-7e-4 -1.1419-0.4744-2.2032-1.283-3.1054z" fill="#d1d1d1" opacity=".9"/>
+      <g>
+        <path d="m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v4.6296c1.4738 1.6517 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586l-4e-5 -1.5235c-7e-4 -1.1419-0.4744-2.2032-1.283-3.1054z" opacity=".7"/>
+        <path d="m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v3.1054c1.4738 1.6502 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586-7.4e-4 -1.1412-0.47444-2.2025-1.283-3.1047z" opacity=".25"/>
+        <ellipse cx="7.0877" cy="16.106" rx="7.087" ry="4.9608" opacity=".25"/>
+      </g>
+      <polygon points="2.2032 16.107 3.1961 16.107 3.1961 13.095 6.0156 13.095 10.012 8.8049 3.407 8.8049 2.2032 9.648" fill="#666666"/>
+      <polygon points="11.215 9.0338 7.4117 13.095 11.06 13.095 11.06 16.107 11.974 16.107 11.974 8.5241 10.778 8.5241" fill="#666666"/>
+      <path d="m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z" opacity=".65" fill="red"/>
+      <g fill="#ffffff">
+        <path d="m10.388 3.7541 1.4364-0.2736c-0.84168-1.1318-2.0822-1.9577-3.5417-2.2385l0.25416 1.0807c0.76388 0.27072 1.4068 0.78048 1.8511 1.4314z" opacity=".5"/>
+        <path d="m0.76824 19.926v1.5199c0.64872 0.5292 1.4335 0.97632 2.3076 1.3169v-1.525c-0.8784-0.33624-1.6567-0.78194-2.3076-1.3118z" opacity=".5"/>
+        <path d="m11.073 20.21c-0.2556 0.1224-0.52992 0.22968-0.80568 0.32976-0.05832 0.01944-0.11736 0.04032-0.17784 0.05832-0.56376 0.17928-1.1614 0.31896-1.795 0.39456-0.07488 0.0094-0.1512 0.01872-0.22464 0.01944-0.3204 0.03024-0.64368 0.05832-0.97056 0.05832-0.14832 0-0.30744-0.01512-0.4716-0.02376-1.2002-0.05688-2.3306-0.31464-3.2976-0.73944l-2e-5 -8.3895v-4.8254c0-1.471 0.84816-2.7295 2.0736-3.3494l-0.02232-0.05328-1.2478-1.512c-1.6697 1.003-2.79 2.8224-2.79 4.9118v11.905c-0.04968-0.04968-0.30816-0.30888-0.48024-0.52992l-0.30744 0.6876c1.4011 1.4818 3.8088 2.4617 6.5426 2.4617 1.6798 0 3.2371-0.37368 4.5115-1.0022l-0.52704-0.40896-0.01006 0.0072z" opacity=".5"/>
+      </g>
+      <g class="light" style="display: none">
+        <ellipse cx="8" cy="10" rx="10" ry="10" filter="url(#led-red-light2)" fill="#ff8080" style="opacity: 1"/>
+        <ellipse cx="8" cy="10" rx="2" ry="2" fill="white" filter="url(#led-red-light1)"/>
+        <ellipse cx="8" cy="10" rx="3" ry="3" fill="white" filter="url(#led-red-light1)" style="opacity: 1"/>
+      </g>
+    </svg></g></g></g></g><g class="wires" fill="none" stroke-linejoin="round" stroke-linecap="round"><g class="w" data-a="uno.5V" data-b="resistor.1"><path d="M238.4 288.1L237.6 316.8L237.6 324.0L554.4 324.0L554.4 201.6L561.6 201.6" stroke="#fff" stroke-width="8"/><path d="M238.4 288.1L237.6 316.8L237.6 324.0L554.4 324.0L554.4 201.6L561.6 201.6" stroke="#d92b21" stroke-width="4"/><circle cx="238.4" cy="288.1" r="4.5" fill="#d92b21"/><circle cx="561.6" cy="201.6" r="4.5" fill="#d92b21"/></g><g class="w" data-a="resistor.2" data-b="LED.A"><path d="M649.8 201.6L748.8 201.6L748.8 151.2" stroke="#fff" stroke-width="8"/><path d="M649.8 201.6L748.8 201.6L748.8 151.2" stroke="#e8731a" stroke-width="4"/><circle cx="649.8" cy="201.6" r="4.5" fill="#e8731a"/><circle cx="748.8" cy="151.2" r="4.5" fill="#e8731a"/></g><g class="w" data-a="LED.C" data-b="uno.GND.3"><path d="M733.8 151.2L734.4 172.8L734.4 338.4L266.4 338.4L266.4 316.8L266.9 288.1" stroke="#fff" stroke-width="8"/><path d="M733.8 151.2L734.4 172.8L734.4 338.4L266.4 338.4L266.4 316.8L266.9 288.1" stroke="#15264b" stroke-width="4"/><circle cx="733.8" cy="151.2" r="4.5" fill="#15264b"/><circle cx="266.9" cy="288.1" r="4.5" fill="#15264b"/></g></g><g class="pins"><circle class="pin" data-pin="LED.A" cx="748.8" cy="151.2" r="6"/><circle class="pin" data-pin="LED.C" cx="733.8" cy="151.2" r="6"/><circle class="pin" data-pin="resistor.1" cx="561.6" cy="201.6" r="6"/><circle class="pin" data-pin="resistor.2" cx="649.8" cy="201.6" r="6"/><circle class="pin" data-pin="uno.5V" cx="238.4" cy="288.1" r="6"/><circle class="pin" data-pin="uno.GND.3" cx="266.9" cy="288.1" r="6"/></g></svg></div>
+<details><summary>All 3 wires, in order</summary><ol class="steps"><li><button type="button" data-wire="0">UNO 5V to resistor, leg 1</button></li><li><button type="button" data-wire="1">resistor, leg 2 to LED long leg</button></li><li><button type="button" data-wire="2">LED short leg to UNO GND</button></li></ol></details>
+<script type="application/json">{"wires": ["UNO 5V to resistor, leg 1", "resistor, leg 2 to LED long leg", "LED short leg to UNO GND"], "parts": {"uno": {"title": "UNO R3 board", "about": "A small computer that reads its pins, makes decisions, and switches other pins on and off.", "page": "uno"}, "resistor": {"title": "220 Ω resistor", "about": "A part that limits current, like a narrow piece of pipe.", "page": "resistor"}, "LED": {"title": "LED", "about": "A light that only lets current through in one direction.", "page": "led"}}, "pins": {"uno.5V": "UNO 5V", "resistor.1": "resistor, leg 1", "resistor.2": "resistor, leg 2", "LED.A": "LED long leg", "LED.C": "LED short leg", "uno.GND.3": "UNO GND"}}</script></div>
+<h2>The schematic</h2><p>The same circuit as engineers draw it. Every ground symbol is the same point, and so is every +5V.</p><div class="paper"><svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="-4.6 -8.11 349.4000000000001 120.71000000000001" width="402" role="img" aria-label="Schematic of the same circuit"><path d="M 0.0,108.0 L 0,4.5 L 93.6,4.5 L 93.6,108 L 0,108" style="stroke:#1f5fa8;fill:#f1f6fc;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><polygon points="265.5,22.5 278.1,31.5 265.5,40.5 " style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.20000000000005,31.5 L 331.2,45.9 L 322.2,45.9 L 340.2,45.9 M 324.9,50.22 L 337.5,50.22 M 329.4,54.54 L 333,54.54" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,31.5 L 135,31.5 L 138,22.5 L 144,40.5 L 150,22.5 L 156,40.5 L 162,22.5 L 168,40.5 L 171,31.5 L 212.4,31.5" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 212.4,31.5 L 265.5,31.5 M 278.1,22.5 L 278.1,40.5 M 278.1,31.5 L 331.2,31.5" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 274.50000000000006,18.0 L 279.928,8.501" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 282.508 3.986 L 282.428 9.93 L 277.427 7.072 Z" style="stroke:#15264b;fill:#15264b;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 266.40000000000003,18.0 L 271.828,8.501" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 274.408 3.986 L 274.328 9.93 L 269.327 7.072 Z" style="stroke:#15264b;fill:#15264b;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 140.4,81.0 L 140.4,95.4 L 131.4,95.4 L 149.4,95.4 M 134.1,99.72 L 146.7,99.72 M 138.6,104.04 L 142.2,104.04" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,81.0 L 117,81 L 140.4,81" style="stroke:#15264b;fill:none;stroke-width:2;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="38.52" y="43.05" dominant-baseline="central" fill="#1f5fa8" font-size="15" font-family="Atkinson Hyperlegible, Verdana, sans-serif" text-anchor="middle"><tspan x="38.52" dy="15">UNO</tspan></text><text x="91.80000000000001" y="20.58" dominant-baseline="central" fill="#15264b" font-size="12" font-family="Atkinson Hyperlegible, Verdana, sans-serif" text-anchor="end"><tspan x="91.80000000000001" dy="12">5V</tspan></text><text x="91.80000000000001" y="70.08" dominant-baseline="central" fill="#15264b" font-size="12" font-family="Atkinson Hyperlegible, Verdana, sans-serif" text-anchor="end"><tspan x="91.80000000000001" dy="12">GND</tspan></text><text x="153.0" y="6.900000000000002" dominant-baseline="ideographic" fill="#15264b" font-size="12" font-family="Atkinson Hyperlegible, Verdana, sans-serif" text-anchor="middle"><tspan x="153.0" dy="12">220 Ω</tspan></text><text x="271.8" y="32.1" dominant-baseline="hanging" fill="#15264b" font-size="12" font-family="Atkinson Hyperlegible, Verdana, sans-serif" text-anchor="middle"><tspan x="271.8" dy="12">red</tspan></text></svg></div>
+<div class="text">
+<h2>Pins used</h2>
 <table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>5V</td><td>one end of the resistor</td></tr><tr><td>GND</td><td>the LED&#x27;s short leg</td></tr></tbody></table>
-<p>The wiring diagram and program are in lesson 2.1 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+<p>The example program is in lesson 2.1 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
 <p class="safe">Never connect an LED to 5V without a resistor.</p>
 <h2>Do the experiment</h2>
-<dl class="steps"><dt>Predict</dt><dd>The current with each resistor, using <a class="term" href="../dictionary.html#ohm-s-law" data-note="For a resistor, voltage = current × resistance." data-more="../concepts/ohms-law.html">Ohm&#x27;s law</a>.</dd><dt>Build and measure</dt><dd>The voltage across each resistor. Divide it by the <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html">resistance</a> to get the current.</dd><dt>You're done when</dt><dd>Your three measured currents are within 10% of your predictions, or you can explain why not.</dd><dt>Go further</dt><dd>Put the resistor on the other side of the LED. Does anything change?</dd></dl>
+<dl class="steps"><dt>Predict</dt><dd>The current with each resistor, using <a class="term" href="../dictionary.html#ohm-s-law" data-note="For a resistor, voltage = current × resistance." data-more="../concepts/ohms-law.html" data-part="">Ohm&#x27;s law</a>.</dd><dt>Build and measure</dt><dd>The voltage across each resistor. Divide it by the <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html" data-part="">resistance</a> to get the current.</dd><dt>You're done when</dt><dd>Your three measured currents are within 10% of your predictions, or you can explain why not.</dd><dt>Go further</dt><dd>Put the resistor on the other side of the LED. Does anything change?</dd></dl>
 <p><a href="../learn/led-resistor.html">Open the full lab page</a></p>
 <h2>Ideas behind it</h2>
 <ul><li><a href="../concepts/ohms-law.html">Ohm&#x27;s law</a>: Voltage pushes, resistance holds back, and current is what you get.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
@@ -36,5 +293,7 @@
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/sims.js"></script>
+<script src="../assets/bench.js"></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC motor: what it is and how to use it</title>
+<meta name="description" content="A motor that spins for as long as it has power.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, motors and movement</p>
+<h1 class="page">DC motor</h1>
+<p class="ask">A motor that spins for as long as it has power.</p>
+<div class="portrait"><svg viewBox="-12 -24 144 192" style="max-width:144px" role="img" aria-label="Drawing of the DC motor"><g transform="translate(60 46)"><g class="fan" fill="#ffc928" stroke="#15264b" stroke-width="2"><ellipse cy="-26" rx="13" ry="24"/><ellipse cy="-26" rx="13" ry="24" transform="rotate(120)"/><ellipse cy="-26" rx="13" ry="24" transform="rotate(240)"/></g><circle r="10" fill="#f08a24" stroke="#15264b" stroke-width="2"/></g><rect x="30" y="84" width="60" height="50" rx="6" fill="#9aa3b2" stroke="#15264b" stroke-width="2"/><text x="60.0" y="114.0" font-size="13" fill="#15264b" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >motor</text><path d="M45.6 134v10M74.4 134v10" stroke="#8d95a3" stroke-width="4"/></svg></div>
+<p>More <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> makes it faster. Swapping the two wires reverses it. It has no idea where it is or how far it has turned.</p>
+<h2>How to recognize it</h2>
+<p>A silver can with a shaft at one end and two metal tabs at the other, plus a plastic fan blade.</p>
+<h2>What's inside</h2>
+<p><a class="term" href="../dictionary.html#coil" data-note="Wire wound in loops. Current through it makes a magnetic field." data-more="../concepts/motor-drivers.html" data-part="">Coils</a> on the shaft sit between fixed magnets. <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">Current</a> makes the coils magnetic, and they&#x27;re pushed round. As they turn, sliding contacts called brushes reverse the current at just the right moment, so the push never stops.</p><p>A spinning motor is also a generator. It makes a voltage that opposes yours, which is why a free-running motor draws little current and a stuck one draws a lot.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either tab</td><td>OUT1 of the L293D</td></tr><tr><td>The other tab</td><td>OUT2. Swap them to reverse</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage</td><td>3 to 6 V</td></tr><tr><td>Current running free</td><td>tens of mA up to about 200 mA</td></tr><tr><td>Current when starting or stuck</td><td>several times more</td></tr><tr><td>What a UNO pin can give</td><td>20 mA</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Always through a driver and its own supply. Share the <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a> with the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>.</p>
+<h2>Code to start with</h2><pre><code>// Through the L293D: pin 5 is speed, pins 4 and 3 are direction
+void setup() {
+  pinMode(5, OUTPUT); pinMode(4, OUTPUT); pinMode(3, OUTPUT);
+  digitalWrite(4, HIGH); digitalWrite(3, LOW);
+  analogWrite(5, 255); delay(50);         // a kick to get it moving
+  analogWrite(5, 120);
+}
+void loop() {}</code></pre>
+<h2>Is it working?</h2>
+<p>Connect it to the <a class="term" href="../dictionary.html#power-supply-module" data-note="The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V." data-more="../concepts/motor-drivers.html" data-part="../components/power-module.html">power module</a> for a moment. If it spins there, the motor is fine and the problem is elsewhere.</p>
+<h2>Common mistakes</h2>
+<ul><li>Wiring it to a UNO <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>.</li><li>No <a class="term" href="../dictionary.html#diode" data-note="A one-way street for current." data-more="" data-part="../components/diode.html">diode</a>, or a driver without one.</li><li>Expecting low <a class="term" href="../dictionary.html#pwm" data-note="Pulse-width modulation: switching quickly on and off to control the average power." data-more="../concepts/pwm.html" data-part="">PWM</a> values to start it.</li><li>Fingers, hair or sleeves near the blade.</li></ul>
+<h2>In the real world</h2>
+<p>Toys, hair dryers, car windows and electric toothbrushes. Better ones have no brushes and last much longer.</p>
+<h2>Try this</h2>
+<p>Connect only a <a class="term" href="../dictionary.html#multimeter" data-note="A tool that measures voltage, resistance and current." data-more="../concepts/measurement-error.html" data-part="../components/multimeter.html">multimeter</a>, set to volts, and spin the shaft by hand. You&#x27;ve made a generator.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/motor.html">Spin a fan both ways</a></li><li><a href="../ideas/relay.html">A switch that clicks by itself</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/motor-drivers.html">Driving motors safely</a>: The UNO gives the orders. Something stronger does the work.</li><li><a href="../concepts/pwm.html">PWM: dimming by blinking</a>: Switch something on and off fast enough and it looks half on.</li></ul>
+<nav class="pager"><a href="servo.html">Previous: SG90 servo</a><a href="stepper.html">Next: 28BYJ-48 stepper motor</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimeter: what it is and how to use it</title>
+<meta name="description" content="The tool that lets you see electricity.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, tools</p>
+<h1 class="page">Multimeter</h1>
+<p class="ask">The tool that lets you see electricity.</p>
+
+<p>It measures <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a>, <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> and <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html" data-part="">resistance</a>, and beeps when two points are connected. It isn&#x27;t in the kit, but it&#x27;s the first tool worth buying.</p>
+<h2>How to recognize it</h2>
+<p>A handheld box with a dial, a screen and two probes, one red and one black.</p>
+<h2>What's inside</h2>
+<p>At heart it&#x27;s a careful voltmeter. To measure current, it sends it through a tiny known <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a> and measures the voltage there. To measure resistance, it sends a small known current and measures the voltage.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Black probe</td><td>COM, always</td></tr><tr><td>Red probe</td><td>VΩ for volts, ohms and the beep</td></tr><tr><td>Red probe, moved</td><td>mA or A, for current only</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Error of a cheap one</td><td>about 0.5 to 1% for volts</td></tr><tr><td>Resistance when measuring volts</td><td>about 10 MΩ, so it hardly disturbs the circuit</td></tr><tr><td>Resistance when measuring current</td><td>close to 0 Ω</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Voltage: touch the probes across the part, with the circuit on. Current: break the circuit and put the meter in the gap. Resistance: take the part out, with the power off.</p>
+
+<h2>Is it working?</h2>
+<p>Touch the probes together on the Ω setting. It should read near 0. Subtract that from small measurements.</p>
+<h2>Common mistakes</h2>
+<ul><li>Measuring voltage with the red probe still in the <a class="term" href="../dictionary.html#ampere" data-note="The unit of current. A milliamp (mA) is a thousandth of an amp." data-more="../concepts/ohms-law.html" data-part="">mA</a> socket. That&#x27;s a short circuit and it blows the fuse.</li><li>Measuring resistance in a live circuit.</li><li>Using a hobby setup on wall power. Don&#x27;t.</li></ul>
+<h2>In the real world</h2>
+<p>Electricians, mechanics and engineers use one every day.</p>
+<h2>Try this</h2>
+<p>Measure your <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>&#x27;s 5V <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>. If it&#x27;s 4.9 V, every <a class="term" href="../dictionary.html#analogread" data-note="The command that measures the voltage on an analog pin and returns 0 to 1023." data-more="../concepts/analog-to-digital.html" data-part="">analogRead</a> calculation that assumes 5.0 V is 2% off.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li><li><a href="../concepts/ohms-law.html">Ohm&#x27;s law</a>: Voltage pushes, resistance holds back, and current is what you get.</li></ul>
+<nav class="pager"><a href="relay.html">Previous: Relay</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

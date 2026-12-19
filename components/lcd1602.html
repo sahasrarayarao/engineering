@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCD1602 display: what it is and how to use it</title>
+<meta name="description" content="A screen with two lines of sixteen letters.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, displays</p>
+<h1 class="page">LCD1602 display</h1>
+<p class="ask">A screen with two lines of sixteen letters.</p>
+<div class="portrait"><svg viewBox="-12 -24 478 252" style="max-width:420px" role="img" aria-label="Drawing of the LCD1602 display"><svg width="453.5" height="204.1" viewBox="0 0 80 36" style="font-size: 1.5px; font-family: monospace" overflow="visible">
+        <defs>
+          <pattern id="lcd-characters" width="3.55" height="5.95" patternUnits="userSpaceOnUse" x="12.45" y="12.55">
+            <rect width="2.95" height="5.55" fill-opacity="0.05"/>
+          </pattern>
+          <pattern id="lcd-pins" width="2.54" height="3.255" patternUnits="userSpaceOnUse" y="1.1">
+            <path fill="#92926d" d="M0,0.55c0,0 0.21,-0.52 0.87,-0.52 0.67,0 0.81,0.51 0.81,0.51v1.81h-1.869z"/>
+            <circle r="0.45" cx="0.827" cy="0.9" color="black"/>
+          </pattern>
+        </defs>
+        <rect fill="#087f45" width="80" height="36"/>
+        <rect x="4.95" y="5.7" width="71.2" height="25.2"/>
+        <rect x="7.55" y="10.3" rx="1.5" ry="1.5" width="66" height="16" fill="#6cb201"/>
+        <rect x="7.55" y="10.3" rx="1.5" ry="1.5" width="66" height="16" opacity="0"/>
+        
+        
+      <g transform="translate(0, 32.6)">
+        <rect x="7.55" y="1" height="2.5" width="40.64" fill="url(#lcd-pins)"/>
+        <text fill="white" font-size="1.5px" font-family="monospace">
+          <tspan x="6" y="2.7">1</tspan>
+          <tspan x="7.2" y="0.7">VSS</tspan>
+          <tspan x="9.9" y="0.7">VDD</tspan>
+          <tspan x="12.7" y="0.7">V0</tspan>
+          <tspan x="15.2" y="0.7">RS</tspan>
+          <tspan x="17.8" y="0.7">RW</tspan>
+          <tspan x="20.8" y="0.7">E</tspan>
+          <tspan x="22.7" y="0.7">D0</tspan>
+          <tspan x="25.3" y="0.7">D1</tspan>
+          <tspan x="27.9" y="0.7">D2</tspan>
+          <tspan x="30.4" y="0.7">D3</tspan>
+          <tspan x="33" y="0.7">D4</tspan>
+          <tspan x="35.6" y="0.7">D5</tspan>
+          <tspan x="38.2" y="0.7">D6</tspan>
+          <tspan x="40.8" y="0.7">D7</tspan>
+          <tspan x="43.6" y="0.7">A</tspan>
+          <tspan x="46.2" y="0.7">K</tspan>
+          <tspan x="48" y="2.7">16</tspan>
+        </text>
+      </g>
+    
+        <rect fill="url(#lcd-characters)" x="12.45" y="12.55" width="56.2" height="11.5"/>
+        <path d="M 0.00 0.00h0.55v0.65h-0.55Z M 2.40 0.00h0.55v0.65h-0.55Z M 0.00 0.70h0.55v0.65h-0.55Z M 2.40 0.70h0.55v0.65h-0.55Z M 0.00 1.40h0.55v0.65h-0.55Z M 2.40 1.40h0.55v0.65h-0.55Z M 0.00 2.10h0.55v0.65h-0.55Z M 0.60 2.10h0.55v0.65h-0.55Z M 1.20 2.10h0.55v0.65h-0.55Z M 1.80 2.10h0.55v0.65h-0.55Z M 2.40 2.10h0.55v0.65h-0.55Z M 0.00 2.80h0.55v0.65h-0.55Z M 2.40 2.80h0.55v0.65h-0.55Z M 0.00 3.50h0.55v0.65h-0.55Z M 2.40 3.50h0.55v0.65h-0.55Z M 0.00 4.20h0.55v0.65h-0.55Z M 2.40 4.20h0.55v0.65h-0.55Z M 4.15 1.40h0.55v0.65h-0.55Z M 4.75 1.40h0.55v0.65h-0.55Z M 5.35 1.40h0.55v0.65h-0.55Z M 3.55 2.10h0.55v0.65h-0.55Z M 5.95 2.10h0.55v0.65h-0.55Z M 3.55 2.80h0.55v0.65h-0.55Z M 4.15 2.80h0.55v0.65h-0.55Z M 4.75 2.80h0.55v0.65h-0.55Z M 5.35 2.80h0.55v0.65h-0.55Z M 5.95 2.80h0.55v0.65h-0.55Z M 3.55 3.50h0.55v0.65h-0.55Z M 4.15 4.20h0.55v0.65h-0.55Z M 4.75 4.20h0.55v0.65h-0.55Z M 5.35 4.20h0.55v0.65h-0.55Z M 7.70 0.00h0.55v0.65h-0.55Z M 8.30 0.00h0.55v0.65h-0.55Z M 8.30 0.70h0.55v0.65h-0.55Z M 8.30 1.40h0.55v0.65h-0.55Z M 8.30 2.10h0.55v0.65h-0.55Z M 8.30 2.80h0.55v0.65h-0.55Z M 8.30 3.50h0.55v0.65h-0.55Z M 7.70 4.20h0.55v0.65h-0.55Z M 8.30 4.20h0.55v0.65h-0.55Z M 8.90 4.20h0.55v0.65h-0.55Z M 11.25 0.00h0.55v0.65h-0.55Z M 11.85 0.00h0.55v0.65h-0.55Z M 11.85 0.70h0.55v0.65h-0.55Z M 11.85 1.40h0.55v0.65h-0.55Z M 11.85 2.10h0.55v0.65h-0.55Z M 11.85 2.80h0.55v0.65h-0.55Z M 11.85 3.50h0.55v0.65h-0.55Z M 11.25 4.20h0.55v0.65h-0.55Z M 11.85 4.20h0.55v0.65h-0.55Z M 12.45 4.20h0.55v0.65h-0.55Z M 14.80 1.40h0.55v0.65h-0.55Z M 15.40 1.40h0.55v0.65h-0.55Z M 16.00 1.40h0.55v0.65h-0.55Z M 14.20 2.10h0.55v0.65h-0.55Z M 16.60 2.10h0.55v0.65h-0.55Z M 14.20 2.80h0.55v0.65h-0.55Z M 16.60 2.80h0.55v0.65h-0.55Z M 14.20 3.50h0.55v0.65h-0.55Z M 16.60 3.50h0.55v0.65h-0.55Z M 14.80 4.20h0.55v0.65h-0.55Z M 15.40 4.20h0.55v0.65h-0.55Z M 16.00 4.20h0.55v0.65h-0.55Z M 18.35 2.80h0.55v0.65h-0.55Z M 18.95 2.80h0.55v0.65h-0.55Z M 18.95 3.50h0.55v0.65h-0.55Z M 18.35 4.20h0.55v0.65h-0.55Z M 25.45 0.00h0.55v0.65h-0.55Z M 26.05 0.00h0.55v0.65h-0.55Z M 26.65 0.00h0.55v0.65h-0.55Z M 27.25 0.00h0.55v0.65h-0.55Z M 24.85 0.70h0.55v0.65h-0.55Z M 24.85 1.40h0.55v0.65h-0.55Z M 25.45 2.10h0.55v0.65h-0.55Z M 26.05 2.10h0.55v0.65h-0.55Z M 26.65 2.10h0.55v0.65h-0.55Z M 27.25 2.80h0.55v0.65h-0.55Z M 27.25 3.50h0.55v0.65h-0.55Z M 24.85 4.20h0.55v0.65h-0.55Z M 25.45 4.20h0.55v0.65h-0.55Z M 26.05 4.20h0.55v0.65h-0.55Z M 26.65 4.20h0.55v0.65h-0.55Z M 29.00 1.40h0.55v0.65h-0.55Z M 29.60 1.40h0.55v0.65h-0.55Z M 30.20 1.40h0.55v0.65h-0.55Z M 30.80 2.10h0.55v0.65h-0.55Z M 29.00 2.80h0.55v0.65h-0.55Z M 29.60 2.80h0.55v0.65h-0.55Z M 30.20 2.80h0.55v0.65h-0.55Z M 30.80 2.80h0.55v0.65h-0.55Z M 28.40 3.50h0.55v0.65h-0.55Z M 30.80 3.50h0.55v0.65h-0.55Z M 29.00 4.20h0.55v0.65h-0.55Z M 29.60 4.20h0.55v0.65h-0.55Z M 30.20 4.20h0.55v0.65h-0.55Z M 30.80 4.20h0.55v0.65h-0.55Z M 31.95 0.00h0.55v0.65h-0.55Z M 31.95 0.70h0.55v0.65h-0.55Z M 31.95 1.40h0.55v0.65h-0.55Z M 33.15 1.40h0.55v0.65h-0.55Z M 33.75 1.40h0.55v0.65h-0.55Z M 31.95 2.10h0.55v0.65h-0.55Z M 32.55 2.10h0.55v0.65h-0.55Z M 34.35 2.10h0.55v0.65h-0.55Z M 31.95 2.80h0.55v0.65h-0.55Z M 34.35 2.80h0.55v0.65h-0.55Z M 31.95 3.50h0.55v0.65h-0.55Z M 34.35 3.50h0.55v0.65h-0.55Z M 31.95 4.20h0.55v0.65h-0.55Z M 34.35 4.20h0.55v0.65h-0.55Z M 36.10 1.40h0.55v0.65h-0.55Z M 36.70 1.40h0.55v0.65h-0.55Z M 37.30 1.40h0.55v0.65h-0.55Z M 37.90 2.10h0.55v0.65h-0.55Z M 36.10 2.80h0.55v0.65h-0.55Z M 36.70 2.80h0.55v0.65h-0.55Z M 37.30 2.80h0.55v0.65h-0.55Z M 37.90 2.80h0.55v0.65h-0.55Z M 35.50 3.50h0.55v0.65h-0.55Z M 37.90 3.50h0.55v0.65h-0.55Z M 36.10 4.20h0.55v0.65h-0.55Z M 36.70 4.20h0.55v0.65h-0.55Z M 37.30 4.20h0.55v0.65h-0.55Z M 37.90 4.20h0.55v0.65h-0.55Z M 39.65 1.40h0.55v0.65h-0.55Z M 40.25 1.40h0.55v0.65h-0.55Z M 40.85 1.40h0.55v0.65h-0.55Z M 39.05 2.10h0.55v0.65h-0.55Z M 39.65 2.80h0.55v0.65h-0.55Z M 40.25 2.80h0.55v0.65h-0.55Z M 40.85 2.80h0.55v0.65h-0.55Z M 41.45 3.50h0.55v0.65h-0.55Z M 39.05 4.20h0.55v0.65h-0.55Z M 39.65 4.20h0.55v0.65h-0.55Z M 40.25 4.20h0.55v0.65h-0.55Z M 40.85 4.20h0.55v0.65h-0.55Z M 42.60 1.40h0.55v0.65h-0.55Z M 43.80 1.40h0.55v0.65h-0.55Z M 44.40 1.40h0.55v0.65h-0.55Z M 42.60 2.10h0.55v0.65h-0.55Z M 43.20 2.10h0.55v0.65h-0.55Z M 45.00 2.10h0.55v0.65h-0.55Z M 42.60 2.80h0.55v0.65h-0.55Z M 42.60 3.50h0.55v0.65h-0.55Z M 42.60 4.20h0.55v0.65h-0.55Z M 46.75 1.40h0.55v0.65h-0.55Z M 47.35 1.40h0.55v0.65h-0.55Z M 47.95 1.40h0.55v0.65h-0.55Z M 48.55 2.10h0.55v0.65h-0.55Z M 46.75 2.80h0.55v0.65h-0.55Z M 47.35 2.80h0.55v0.65h-0.55Z M 47.95 2.80h0.55v0.65h-0.55Z M 48.55 2.80h0.55v0.65h-0.55Z M 46.15 3.50h0.55v0.65h-0.55Z M 48.55 3.50h0.55v0.65h-0.55Z M 46.75 4.20h0.55v0.65h-0.55Z M 47.35 4.20h0.55v0.65h-0.55Z M 47.95 4.20h0.55v0.65h-0.55Z M 48.55 4.20h0.55v0.65h-0.55Z M 50.90 0.00h0.55v0.65h-0.55Z M 50.90 0.70h0.55v0.65h-0.55Z M 50.90 1.40h0.55v0.65h-0.55Z M 50.90 2.10h0.55v0.65h-0.55Z M 50.90 4.20h0.55v0.65h-0.55Z" transform="translate(12.45, 12.55)" fill="black"/>
+        
+      </svg></svg></div>
+<p>You send it letters and it remembers them, so your program can get on with other work. It&#x27;s the easiest way to make a project work without a computer.</p>
+<h2>How to recognize it</h2>
+<p>A wide screen on a green board with a row of 16 <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>.</p>
+<h2>What's inside</h2>
+<p>Liquid crystal twists light. A <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> untwists it, and that spot goes dark. The crystal makes no light itself, so a lamp sits behind it.</p><p>A controller chip, usually an HD44780 or a copy, holds the shape of every letter as a grid 5 dots wide and 8 tall. You send a letter&#x27;s code, and the chip draws it.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VSS, VDD</td><td>Ground, 5V</td></tr><tr><td>VO</td><td>Contrast, from the potentiometer</td></tr><tr><td>RS</td><td>LOW for a command, HIGH for a letter</td></tr><tr><td>RW</td><td>Ground, because we only write</td></tr><tr><td>E</td><td>A pulse says &quot;read this now&quot;</td></tr><tr><td>D4 to D7</td><td>The data, four bits at a time</td></tr><tr><td>D0 to D3</td><td>Not used in 4-bit mode</td></tr><tr><td>A, K</td><td>The backlight&#x27;s plus and minus</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Letters</td><td>16 × 2</td></tr><tr><td>Voltage</td><td>5 V</td></tr><tr><td>Your own characters</td><td>8 at a time</td></tr><tr><td>Most commands take</td><td>about 40 µs</td></tr><tr><td>Clearing takes</td><td>about 1.5 ms</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Wire the power, backlight and <a class="term" href="../dictionary.html#contrast" data-note="The difference between the dark and light parts of a display." data-more="" data-part="">contrast</a> first. You should see a row of solid blocks when the knob is right. Only then add the six signal wires. Check whether your module already has a backlight <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a>, and add 220 Ω if it doesn&#x27;t.</p>
+<h2>Code to start with</h2><pre><code>#include &lt;LiquidCrystal.h&gt;
+LiquidCrystal lcd(7, 8, 9, 10, 11, 12);   // RS, E, D4, D5, D6, D7
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print(&quot;Hello&quot;);
+}
+void loop() {
+  lcd.setCursor(0, 1);        // first column, second line
+  lcd.print(millis() / 1000);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Backlight on and blocks on the top line: power and contrast are right, but the program isn&#x27;t reaching it. Nothing at all: turn the knob.</p>
+<h2>Common mistakes</h2>
+<ul><li>Blaming the code for a contrast problem.</li><li>Calling lcd.clear() in every loop, which flickers.</li><li>Leaving old digits behind when 100 becomes 99. Print spaces after the number.</li></ul>
+<h2>In the real world</h2>
+<p>Coffee machines, 3D printers and older photocopiers.</p>
+<h2>Try this</h2>
+<p>Design your own character, such as a thermometer or a battery, with lcd.createChar.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/lcd.html">Put your words on a screen</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li></ul>
+<nav class="pager"><a href="four-digit-display.html">Previous: 4-digit 7-segment display</a><a href="led-matrix.html">Next: MAX7219 LED matrix</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadboard: what it is and how to use it</title>
+<meta name="description" content="A board full of holes that joins parts together without solder.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, brain and power</p>
+<h1 class="page">Breadboard</h1>
+<p class="ask">A board full of holes that joins parts together without solder.</p>
+
+<p>Push two wires into holes that are connected inside, and they touch. Pull them out, and the circuit is gone. It lets you be wrong quickly and cheaply.</p>
+<h2>How to recognize it</h2>
+<p>The white plastic board with a groove down the middle, and red and blue lines along the edges.</p>
+<h2>What's inside</h2>
+<p>Under the holes are metal clips. On each side of the groove, every short row of five holes is one clip, so anything in those five holes is connected.</p><p>The long lines by the red and blue stripes are the rails. They run along the board so that power and <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a> are always close.</p><p>The groove separates the two sides. A chip sits across it so that its left legs don&#x27;t touch its right legs.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Five holes in a short row</td><td>One connected point</td></tr><tr><td>Red line</td><td>Use it for +5V</td></tr><tr><td>Blue line</td><td>Use it for ground</td></tr><tr><td>The groove</td><td>Nothing crosses it unless you add a wire</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Hole spacing</td><td>2.54 mm, or a tenth of an inch</td></tr><tr><td>Holes on a full-size board</td><td>830</td></tr><tr><td>Sensible current</td><td>under 1 A</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Run 5V to a red rail and GND to a blue rail before anything else. Keep colors honest: red for power, black for ground.</p>
+
+<h2>Is it working?</h2>
+<p>Set a <a class="term" href="../dictionary.html#multimeter" data-note="A tool that measures voltage, resistance and current." data-more="../concepts/measurement-error.html" data-part="../components/multimeter.html">multimeter</a> to continuity, the mode that beeps. Touch two holes in the same row of five, then two in different rows. Check the rails from end to end, because on some boards they are cut in the middle.</p>
+<h2>Common mistakes</h2>
+<ul><li>Putting both legs of a part in the same row of five, which shorts it.</li><li>Assuming the rails connect all the way along.</li><li>A leg that bends under instead of going into its hole.</li><li>Forgetting to join the rails on the two long edges.</li></ul>
+<h2>In the real world</h2>
+<p>Nearly every electronic product starts on one of these. The name comes from the 1920s, when people screwed radio parts to real wooden bread boards.</p>
+<h2>Try this</h2>
+<p>Map your board. Draw it, then use the beep mode to mark which holes are connected.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/led.html">Change a light with one resistor</a></li><li><a href="../ideas/buttons.html">One button on, one button off</a></li><li><a href="../ideas/tilt.html">A switch that feels gravity</a></li><li><a href="../ideas/rgb.html">Mix any color from three lights</a></li><li><a href="../ideas/motion.html">Catch someone walking by</a></li><li><a href="../ideas/lcd.html">Put your words on a screen</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/shift.html">Eight lights from three pins</a></li><li><a href="../ideas/serial-lights.html">Control lights by typing</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/seven-segment.html">Draw numbers with seven lines</a></li><li><a href="../ideas/motor.html">Spin a fan both ways</a></li><li><a href="../ideas/relay.html">A switch that clicks by itself</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li><li><a href="../ideas/remote-stepper.html">Move a motor from across the room</a></li><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li><li><a href="../ideas/two-thermometers.html">Which thermometer is lying?</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/ohms-law.html">Ohm&#x27;s law</a>: Voltage pushes, resistance holds back, and current is what you get.</li><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li></ul>
+<nav class="pager"><a href="uno.html">Previous: UNO R3 board</a><a href="jumper-wires.html">Next: Jumper wires</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

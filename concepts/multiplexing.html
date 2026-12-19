@@ -9,20 +9,22 @@
 </head>
 <body data-root="..">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Concepts</a></p>
 <h1 class="page">Multiplexing: sharing wires</h1>
 <p class="ask">Take turns quickly enough and everyone seems to have their own wire.</p>
-<p>One waiter can serve four tables by moving quickly between them. A display lights one digit at a time, then the next, so fast that your eye sees them all.</p><p>A keypad uses the same idea in reverse: it checks one row at a time to find the pressed key.</p>
+<p>One waiter can serve four tables by moving quickly between them. A display lights one digit at a time, then the next, so fast that your eye sees them all.</p><p>A <a class="term" href="../dictionary.html#keypad" data-note="Sixteen buttons that need only eight wires." data-more="../concepts/multiplexing.html" data-part="../components/keypad.html">keypad</a> uses the same idea in reverse: it checks one row at a time to find the pressed key.</p>
 <p class="formula">rounds per second = 1000 ÷ (digits × milliseconds each)</p>
 <h2>Try it</h2>
 <div class="calc" id="calc"></div>
 <h2>Where the comparison breaks down</h2>
 <p>Each digit is off most of the time, so the display is dimmer than if every digit had its own wires.</p>
 <h2>Watch out</h2>
-<p class="safe">One long <a class="term" href="../dictionary.html#delay" data-note="A command that makes the program stop and wait. Nothing else happens meanwhile." data-more="../concepts/multiplexing.html">delay()</a> in your program freezes the display on a single digit.</p>
+<p class="safe">One long <a class="term" href="../dictionary.html#delay" data-note="A command that makes the program stop and wait. Nothing else happens meanwhile." data-more="../concepts/multiplexing.html" data-part="">delay()</a> in your program freezes the display on a single digit.</p>
+<h2>Parts that use it</h2>
+<ul><li><a href="../components/74hc595.html">74HC595 shift register</a></li><li><a href="../components/four-digit-display.html">4-digit 7-segment display</a></li><li><a href="../components/led-matrix.html">MAX7219 LED matrix</a></li><li><a href="../components/keypad.html">Membrane keypad</a></li></ul>
 <h2>See it working</h2>
 <ul><li><a href="../ideas/keypad.html">Read 16 keys with 8 wires</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li><li><a href="../ideas/matrix.html">Draw on 64 lights</a></li></ul>
 </div></div>

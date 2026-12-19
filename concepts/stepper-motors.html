@@ -9,13 +9,13 @@
 </head>
 <body data-root="..">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Concepts</a></p>
 <h1 class="page">Stepper motors</h1>
 <p class="ask">Switch the coils on in order and the shaft follows, one step at a time.</p>
-<p>Picture a compass needle with magnets around it. Switch them on one after another and the needle follows. A <a class="term" href="../dictionary.html#stepper-motor" data-note="A motor that turns in small, equal steps." data-more="../concepts/stepper-motors.html">stepper</a> works like that, with gears to make every step smaller.</p><p>The kit&#x27;s motor takes about 2048 steps for a full turn. You know the angle because you counted the steps.</p>
+<p>Picture a compass needle with magnets around it. Switch them on one after another and the needle follows. A <a class="term" href="../dictionary.html#stepper-motor" data-note="A motor that turns in small, equal steps." data-more="../concepts/stepper-motors.html" data-part="../components/stepper.html">stepper</a> works like that, with gears to make every step smaller.</p><p>The kit&#x27;s motor takes about 2048 steps for a full turn. You know the angle because you counted the steps.</p>
 <p class="formula">angle = steps ÷ 2048 × 360°</p>
 <h2>Try it</h2>
 <div class="calc" id="calc"></div>
@@ -23,6 +23,8 @@
 <p>The motor has no idea whether it really moved. If it&#x27;s blocked, it misses steps and the count is wrong.</p>
 <h2>Watch out</h2>
 <p class="safe">Asking for too much speed makes it buzz and stay still.</p>
+<h2>Parts that use it</h2>
+<ul><li><a href="../components/uln2003.html">ULN2003 driver board</a></li><li><a href="../components/stepper.html">28BYJ-48 stepper motor</a></li></ul>
 <h2>See it working</h2>
 <ul><li><a href="../ideas/stepper.html">Turn exactly one step</a></li><li><a href="../ideas/remote-stepper.html">Move a motor from across the room</a></li></ul>
 </div></div>

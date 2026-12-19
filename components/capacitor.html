@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitor: what it is and how to use it</title>
+<meta name="description" content="A part that stores a little electric charge and gives it back.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, basic parts</p>
+<h1 class="page">Capacitor</h1>
+<p class="ask">A part that stores a little electric charge and gives it back.</p>
+<div class="portrait"><svg viewBox="-12 -24 82 120" style="max-width:82px" role="img" aria-label="Drawing of the Capacitor"><path d="M14.4 44.4V72.4M43.2 44.4V72.4" stroke="#8d95a3" stroke-width="3"/><rect x="9" y="0" width="40" height="50" rx="5" fill="#1d2a4d" stroke="#15264b" stroke-width="2"/><rect x="38" y="2" width="9" height="46" fill="#b9c0cb"/><text x="28.8" y="-7.0" font-size="12" fill="#15264b" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >capacitor</text></svg></div>
+<p>Think of a bucket for electricity. It fills through a <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a>, quickly at first and then slower. The time it takes tells you its size, which is how your Mystery Part Meter can measure one.</p>
+<h2>How to recognize it</h2>
+<p>Two kinds are in the kit. Ceramic ones are small flat discs, often marked 104 or 22. Electrolytic ones are little cans with a stripe.</p>
+<h2>What's inside</h2>
+<p>Two metal surfaces, very close, with an insulator between them. Charge can&#x27;t cross, so it piles up on one side and leaves the other.</p><p>Electrolytic ones use an extremely thin oxide layer, so they hold much more. But that layer only survives <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> in one direction.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Ceramic</td><td>Either way round</td></tr><tr><td>Electrolytic, long leg</td><td>Plus</td></tr><tr><td>Electrolytic, striped side</td><td>Minus</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Marked 104</td><td>10 followed by four zeros, in pF: 100 nF</td></tr><tr><td>Marked 22</td><td>22 pF</td></tr><tr><td>Time constant</td><td>resistance × capacitance</td></tr><tr><td>After one time constant</td><td>63% full</td></tr><tr><td>After five</td><td>over 99% full</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Put a 100 nF ceramic one across the power <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> of a chip to smooth quick dips. Put a larger electrolytic one across the supply of a motor or <a class="term" href="../dictionary.html#servo" data-note="A motor that turns to an angle you ask for and holds it." data-more="../concepts/servo-control.html" data-part="../components/servo.html">servo</a>.</p>
+<h2>Code to start with</h2><pre><code>// Time how long a capacitor on A0 takes to charge through 10 kΩ from pin 8
+void setup() {
+  Serial.begin(9600);
+  pinMode(8, OUTPUT);
+  digitalWrite(8, LOW); delay(2000);      // empty it
+  unsigned long t = micros();
+  digitalWrite(8, HIGH);
+  while (analogRead(A0) &lt; 647) {}         // 63% of 1023
+  Serial.println(micros() - t);           // microseconds
+}
+void loop() {}</code></pre>
+<h2>Is it working?</h2>
+<p>Many multimeters have a capacitance mode. Without one, use <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html" data-part="">resistance</a> mode: the reading climbs as the capacitor fills.</p>
+<h2>Common mistakes</h2>
+<ul><li>An electrolytic one in backwards. It can get hot and burst.</li><li>Reading 104 as 104 of something.</li><li>Touching the legs of a large one that was just charged. The ones in this kit are small, but build the habit.</li></ul>
+<h2>In the real world</h2>
+<p>Every circuit board has them. Camera flashes fill one slowly and empty it in a thousandth of a second.</p>
+<h2>Try this</h2>
+<p>Measure a 100 µF one by timing it. Electrolytic ones are often 20% away from their label.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/rc-time.html">Filling a capacitor</a>: A capacitor fills quickly at first, then ever more slowly.</li></ul>
+<nav class="pager"><a href="rgb-led.html">Previous: RGB LED</a><a href="diode.html">Next: Diode</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

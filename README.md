@@ -15,3 +15,11 @@ Don't change the ids in column A: the site uses them to match rows to pages.
 Then run `python build.py` and commit. To add an idea, also add a row to the sheet with the same id, in the same position.
 
 `learn/` and `projects/mystery-part-meter.html` are lab pages written by hand. `projects/template.html` is a blank one to copy.
+
+## Components and wiring pictures
+
+- `src/components.txt` holds one entry for each part. Run `python build.py` after a change.
+- `tools/circuits.py` holds the wiring of every idea. After a change, run `pip install schemdraw` once, then `python tools/draw.py` and `python build.py`.
+- `assets/bench.js` makes the pictures touchable. `assets/sims.js` holds the "Try it" simulation of each idea.
+
+Credits: part drawings from [wokwi-elements](https://github.com/wokwi/wokwi-elements) (MIT, see `tools/LICENSE-wokwi-elements.txt`). Schematics drawn with [schemdraw](https://github.com/cdelker/schemdraw) (MIT).

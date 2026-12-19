@@ -8,6 +8,7 @@ function openNote(a) {
   const links = [];
   if (a.dataset.more && !location.pathname.endsWith(a.dataset.more.replace("..", "")))
     links.push(Object.assign(document.createElement("a"), { href: a.dataset.more, textContent: "Learn the idea" }));
+  if (a.dataset.part) links.push(Object.assign(document.createElement("a"), { href: a.dataset.part, textContent: "About the part" }));
   links.push(Object.assign(document.createElement("a"), { href: a.href, textContent: "Open in dictionary" }));
   card.replaceChildren(Object.assign(document.createElement("p"), { textContent: a.dataset.note }), ...links);
   card.hidden = false;

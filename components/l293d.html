@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L293D motor driver: what it is and how to use it</title>
+<meta name="description" content="A chip that lets small signals run motors forward, backward and at any speed.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, chips</p>
+<h1 class="page">L293D motor driver</h1>
+<p class="ask">A chip that lets small signals run motors forward, backward and at any speed.</p>
+<div class="portrait"><svg viewBox="-12 -24 312 152" style="max-width:312px" role="img" aria-label="Drawing of the L293D motor driver"><rect y="6" width="288" height="92" rx="4" fill="#2b2f36"/><path d="M0 41.0a11 11 0 0 1 0 22z" fill="#8d95a3"/><text x="144.0" y="58.0" font-size="17" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700">L293D</text><rect x="14.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="18.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >EN1</text><rect x="50.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="54.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >IN1</text><rect x="86.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="90.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >OUT1</text><rect x="122.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="126.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >GND</text><rect x="158.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="162.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >GND</text><rect x="194.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="198.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >OUT2</text><rect x="230.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="234.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >IN2</text><rect x="266.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="270.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >VS</text><rect x="266.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="270.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >EN2</text><rect x="230.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="234.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >IN3</text><rect x="194.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="198.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >OUT3</text><rect x="158.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="162.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >GND</text><rect x="122.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="126.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >GND</text><rect x="86.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="90.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >OUT4</text><rect x="50.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="54.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >IN4</text><rect x="14.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="18.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >VSS</text></svg></div>
+<p>The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>&#x27;s <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> are too weak for a motor and can&#x27;t reverse one. The L293D takes instructions from the pins and switches the motor&#x27;s own supply.</p>
+<h2>How to recognize it</h2>
+<p>A black chip with 16 legs, printed L293D. The four middle legs are all <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>.</p>
+<h2>What's inside</h2>
+<p>Four strong outputs, used in pairs. Each pair forms an H-bridge: two switches on the plus side, two on the minus side, with the motor in the middle like the bar of an H. Closing one diagonal pair drives the motor one way, the other pair drives it back.</p><p>The D means it has diodes inside, to catch the motor&#x27;s <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> spikes.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>1, EN1</td><td>Turns outputs 1 and 2 on. Use PWM here for speed</td></tr><tr><td>2 and 7, IN1 and IN2</td><td>Direction</td></tr><tr><td>3 and 6, OUT1 and OUT2</td><td>The motor</td></tr><tr><td>8, VS</td><td>The motor&#x27;s supply</td></tr><tr><td>16, VSS</td><td>5V for the chip itself</td></tr><tr><td>4, 5, 12, 13</td><td>Ground, and they carry heat away</td></tr><tr><td>9 to 15</td><td>The same again, for a second motor</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Current for each motor</td><td>600 mA steady, 1.2 A for an instant</td></tr><tr><td>Motor supply</td><td>4.5 to 36 V</td></tr><tr><td>Voltage lost inside</td><td>about 2 to 3 V in total</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Power the motor from the <a class="term" href="../dictionary.html#power-supply-module" data-note="The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V." data-more="../concepts/motor-drivers.html" data-part="../components/power-module.html">power module</a> and join its ground to the UNO&#x27;s. Connect pin 16 to 5V. The kit&#x27;s drawing leaves pin 16 out, but the <a class="term" href="../dictionary.html#datasheet" data-note="The maker&#x27;s document that gives a part&#x27;s limits, pins and exact behaviour." data-more="" data-part="">datasheet</a> says the chip needs it.</p>
+<h2>Code to start with</h2><pre><code>void motor(int speed) {                 // -255 to 255
+  digitalWrite(4, speed &gt; 0);
+  digitalWrite(3, speed &lt; 0);
+  analogWrite(5, abs(speed));
+}
+void setup() { pinMode(3, OUTPUT); pinMode(4, OUTPUT); pinMode(5, OUTPUT); }
+void loop() { motor(200); delay(2000); motor(0); delay(500); motor(-200); delay(2000); motor(0); delay(500); }</code></pre>
+<h2>Is it working?</h2>
+<p>With the motor off, measure across OUT1 and OUT2 while you change direction. The sign should flip.</p>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting to share the ground.</li><li>Powering the motor from the UNO.</li><li>Expecting the full 5 V at the motor. The chip keeps a few volts.</li><li>Touching it after a long run. It gets hot.</li></ul>
+<h2>In the real world</h2>
+<p>Robot wheels, car windows and camera lenses use H-bridges. Modern ones waste much less energy.</p>
+<h2>Try this</h2>
+<p>Find the lowest <a class="term" href="../dictionary.html#pwm" data-note="Pulse-width modulation: switching quickly on and off to control the average power." data-more="../concepts/pwm.html" data-part="">PWM</a> value at which the motor starts, and the lowest at which it keeps turning. They differ. Why?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/motor.html">Spin a fan both ways</a></li><li><a href="../ideas/relay.html">A switch that clicks by itself</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/motor-drivers.html">Driving motors safely</a>: The UNO gives the orders. Something stronger does the work.</li><li><a href="../concepts/pwm.html">PWM: dimming by blinking</a>: Switch something on and off fast enough and it looks half on.</li></ul>
+<nav class="pager"><a href="74hc595.html">Previous: 74HC595 shift register</a><a href="uln2003.html">Next: ULN2003 driver board</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

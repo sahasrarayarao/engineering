@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-digit 7-segment display: what it is and how to use it</title>
+<meta name="description" content="Seven bars of light that can draw any digit.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, displays</p>
+<h1 class="page">1-digit 7-segment display</h1>
+<p class="ask">Seven bars of light that can draw any digit.</p>
+<div class="portrait"><svg viewBox="-12 -24 131 235" style="max-width:131px" role="img" aria-label="Drawing of the 1-digit 7-segment display"><svg width="106.7" height="187.1" viewBox="0 0 12.55 22"  overflow="visible">
+        <defs>
+          <pattern id="seg1-pin-pattern" height="2" width="2.54" patternUnits="userSpaceOnUse">
+            <circle cx="1.27" cy="1" r="0.5" fill="#aaa"/>
+          </pattern>
+        </defs>
+        <rect x="0" height="20.5" y="0" width="12.55"/>
+        
+      <g transform="skewX(-8) translate(3.5, 2.4) scale(0.81)">
+        <polygon points="2 0 8 0 9 1 8 2 2 2 1 1" fill="#444"/>
+        <polygon points="10 2 10 8 9 9 8 8 8 2 9 1" fill="red"/>
+        <polygon points="10 10 10 16 9 17 8 16 8 10 9 9" fill="red"/>
+        <polygon points="8 18 2 18 1 17 2 16 8 16 9 17" fill="#444"/>
+        <polygon points="0 16 0 10 1 9 2 10 2 16 1 17" fill="#444"/>
+        <polygon points="0 8 0 2 1 1 2 2 2 8 1 9" fill="red"/>
+        <polygon points="2 8 8 8 9 9 8 10 2 10 1 9" fill="red"/>
+      </g>
+      <circle r="0.89" cx="10.9" cy="16" fill="#444"/>
+    
+        
+        
+      <g fill="url(#seg1-pin-pattern)" transform="translate(-0.07499999999999929, 0)">
+        <rect height="2" width="12.7"/>
+        <rect height="2" width="12.7" transform="translate(0, 18)"/>
+      </g>
+    
+      </svg></svg></div>
+<p>Light the right bars and you have a number. An eighth light makes the decimal point.</p>
+<h2>How to recognize it</h2>
+<p>A black block about 2 cm tall with a figure 8 on its face, and five legs along the top and the bottom.</p>
+<h2>What's inside</h2>
+<p>Eight <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LEDs</a> with their minus sides joined, in the <a class="term" href="../dictionary.html#common-cathode" data-note="A display or RGB LED in which all the minus legs are joined. They go to ground." data-more="" data-part="">common cathode</a> type. Each bar is one LED behind a plastic light guide.</p><p>The bars have names. A is the top. B and C go down the right side, D is the bottom, E and F go up the left side, and G is the middle.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>7, 6, 4, 2, 1, 9, 10</td><td>Bars A, B, C, D, E, F, G</td></tr><tr><td>5</td><td>The dot</td></tr><tr><td>3 and 8</td><td>Common. Ground, for common cathode</td></tr><tr><td>How to count</td><td>Pin 1 is bottom left when the dot is at the bottom right</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage each bar keeps</td><td>about 2 V for red</td></tr><tr><td>Current for each bar</td><td>5 to 15 mA</td></tr><tr><td>Bars lit for 8</td><td>7</td></tr><tr><td>Bars lit for 1</td><td>2</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>One <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a> for each bar. One resistor on the common <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> would make a 1 brighter than an 8.</p>
+<h2>Code to start with</h2><pre><code>//              ABCDEFG.
+byte digit[] = {B11111100, B01100000, B11011010, B11110010, B01100110,
+                B10110110, B10111110, B11100000, B11111110, B11110110};
+void setup() { pinMode(8, OUTPUT); pinMode(9, OUTPUT); pinMode(10, OUTPUT); }
+void loop() {
+  for (int n = 0; n &lt; 10; n++) {
+    digitalWrite(9, LOW); shiftOut(8, 10, LSBFIRST, digit[n]); digitalWrite(9, HIGH);
+    delay(1000);
+  }
+}</code></pre>
+<h2>Is it working?</h2>
+<p>In <a class="term" href="../dictionary.html#diode" data-note="A one-way street for current." data-more="" data-part="../components/diode.html">diode</a> mode, put the black probe on the common pin and touch each other leg with the red one. Each bar glows faintly and tells you its name.</p>
+<h2>Common mistakes</h2>
+<ul><li>Following the kit&#x27;s drawing for pins 2, 3 and 4. The program uses 8, 9 and 10.</li><li>One shared resistor.</li><li>Treating a <a class="term" href="../dictionary.html#common-anode" data-note="A display or RGB LED in which all the plus legs are joined. They go to 5 V." data-more="" data-part="">common anode</a> one as common cathode, which inverts everything.</li></ul>
+<h2>In the real world</h2>
+<p>Clocks, ovens, scales and petrol pumps.</p>
+<h2>Try this</h2>
+<p>Design the letters A to F, and count in <a class="term" href="../dictionary.html#hexadecimal" data-note="Counting in sixteens, with the digits 0 to 9 and then A to F. A short way to write binary." data-more="../concepts/binary-and-shift-registers.html" data-part="">hexadecimal</a>.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/seven-segment.html">Draw numbers with seven lines</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li><li><a href="../concepts/ohms-law.html">Ohm&#x27;s law</a>: Voltage pushes, resistance holds back, and current is what you get.</li></ul>
+<nav class="pager"><a href="ds1307.html">Previous: DS1307 clock module</a><a href="four-digit-display.html">Next: 4-digit 7-segment display</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

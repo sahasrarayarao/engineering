@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistor: what it is and how to use it</title>
+<meta name="description" content="A part that limits current, like a narrow piece of pipe.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, basic parts</p>
+<h1 class="page">Resistor</h1>
+<p class="ask">A part that limits current, like a narrow piece of pipe.</p>
+<div class="portrait"><svg viewBox="-12 -24 113 65" style="max-width:113px" role="img" aria-label="Drawing of the Resistor"><svg width="88.7" height="17.0" viewBox="0 0 15.645 3"  overflow="visible">
+        <defs>
+          <linearGradient id="r220-a" x2="0" y1="22.332" y2="38.348" gradientTransform="matrix(.14479 0 0 .14479 -23.155 -4.0573)" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+            <stop stop-color="#323232" offset="0"/>
+            <stop stop-color="#fff" stop-opacity=".42268" offset="1"/>
+          </linearGradient>
+        </defs>
+        <rect y="1.1759" width="15.558" height=".63826" fill="#aaa"/>
+        <g stroke-width=".14479" fill="#d5b597">
+          <path id="r220-body" d="m4.6918 0c-1.0586 0-1.9185 0.67468-1.9185 1.5022 0 0.82756 0.85995 1.4978 1.9185 1.4978 0.4241 0 0.81356-0.11167 1.1312-0.29411h4.0949c0.31802 0.18313 0.71075 0.29411 1.1357 0.29411 1.0586 0 1.9185-0.67015 1.9185-1.4978 0-0.8276-0.85995-1.5022-1.9185-1.5022-0.42499 0-0.81773 0.11098-1.1357 0.29411h-4.0949c-0.31765-0.18244-0.7071-0.29411-1.1312-0.29411z"/>
+          <use xlink:href="#r220-body" fill="url(#r220-a)" opacity=".44886"/>
+          <rect x="4" y="0" width="1" height="3" clip-path="url(#r220-g)" fill="#FB0000"/>
+
+          <path d="m6 0.29411v2.4117h0.96v-2.4117z" fill="#FB0000"/>
+          <path d="m7.8 0.29411v2.4117h0.96v-2.4117z" fill="#8F4814"/>
+
+          <rect x="10.69" y="0" width="1" height="3" fill="#F1D863" clip-path="url(#r220-g)"/>
+          <clipPath id="r220-g">
+            <use xlink:href="#r220-body"/>
+          </clipPath>
+        </g>
+      </svg></svg></div>
+<p>A resistor turns some electrical energy into heat, and in doing so it decides how much <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> flows. The rule is <a class="term" href="../dictionary.html#ohm-s-law" data-note="For a resistor, voltage = current × resistance." data-more="../concepts/ohms-law.html" data-part="">Ohm&#x27;s law</a>: current is <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> divided by <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html" data-part="">resistance</a>.</p><p>In this kit it has three jobs. It protects <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LEDs</a>, it makes voltage dividers, and it holds an input <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> at a known level.</p>
+<h2>How to recognize it</h2>
+<p>A small tube with colored stripes and a leg at each end. It has no right or wrong way round.</p>
+<h2>What's inside</h2>
+<p>A ceramic stick covered in a thin film of metal or carbon. A spiral groove is cut through the film. The longer and thinner the remaining path, the more resistance.</p><p>The stripes are a code. On a four-stripe resistor, two stripes are digits, the third says how many zeros follow, and the last is the tolerance. On a five-stripe one, three stripes are digits.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either leg</td><td>It works both ways round</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>220 Ω</td><td>red, red, brown (or red, red, black, black)</td></tr><tr><td>1 kΩ</td><td>brown, black, red (or brown, black, black, brown)</td></tr><tr><td>10 kΩ</td><td>brown, black, orange (or brown, black, black, red)</td></tr><tr><td>Tolerance</td><td>gold is 5%, brown is 1%</td></tr><tr><td>Heat it can take</td><td>usually 1/4 W</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Put it in series with the part it protects. Before or after an LED makes no difference, because the same current flows through both.</p>
+
+<h2>Is it working?</h2>
+<p>Take it out of the circuit, set the <a class="term" href="../dictionary.html#multimeter" data-note="A tool that measures voltage, resistance and current." data-more="../concepts/measurement-error.html" data-part="../components/multimeter.html">multimeter</a> to Ω, and read it. Your fingers add a path too, so don&#x27;t hold both legs.</p>
+<h2>Common mistakes</h2>
+<ul><li>Reading red and orange stripes wrongly in poor light. Measure it instead.</li><li>Measuring it while it&#x27;s still in a circuit.</li><li>Using 220 Ω where 10 kΩ was meant.</li></ul>
+<h2>In the real world</h2>
+<p>Resistors are among the most common parts in any device. A phone has hundreds, each smaller than a grain of sand.</p>
+<h2>Try this</h2>
+<p>Measure ten resistors with the same stripes. Plot how far each is from its label.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/led.html">Change a light with one resistor</a></li><li><a href="../ideas/buttons.html">One button on, one button off</a></li><li><a href="../ideas/rgb.html">Mix any color from three lights</a></li><li><a href="../ideas/motion.html">Catch someone walking by</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/shift.html">Eight lights from three pins</a></li><li><a href="../ideas/serial-lights.html">Control lights by typing</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/seven-segment.html">Draw numbers with seven lines</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li><li><a href="../ideas/two-thermometers.html">Which thermometer is lying?</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/ohms-law.html">Ohm&#x27;s law</a>: Voltage pushes, resistance holds back, and current is what you get.</li><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<nav class="pager"><a href="adapter.html">Previous: 9 V adapter</a><a href="led.html">Next: LED</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

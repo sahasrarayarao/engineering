@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay: what it is and how to use it</title>
+<meta name="description" content="A switch that is pulled by a magnet.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, motors and movement</p>
+<h1 class="page">Relay</h1>
+<p class="ask">A switch that is pulled by a magnet.</p>
+<div class="portrait"><svg viewBox="-12 -24 168 160" style="max-width:168px" role="img" aria-label="Drawing of the Relay"><rect y="6" width="144" height="100" rx="5" fill="#2f80ed" stroke="#15264b" stroke-width="2"/><text x="72.0" y="62.0" font-size="16" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700">5 V relay</text><rect x="17.6" y="0" width="8" height="8" fill="#b9c0cb"/><text x="21.6" y="24.0" font-size="11" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >coil 1</text><rect x="68" y="0" width="8" height="8" fill="#b9c0cb"/><text x="72.0" y="24.0" font-size="11" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >COM</text><rect x="118.4" y="0" width="8" height="8" fill="#b9c0cb"/><text x="122.4" y="24.0" font-size="11" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >coil 2</text><rect x="24.8" y="104" width="8" height="8" fill="#b9c0cb"/><text x="28.8" y="96.0" font-size="11" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >NO</text><rect x="111.2" y="104" width="8" height="8" fill="#b9c0cb"/><text x="115.2" y="96.0" font-size="11" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >NC</text></svg></div>
+<p>A small <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> in a <a class="term" href="../dictionary.html#coil" data-note="Wire wound in loops. Current through it makes a magnetic field." data-more="../concepts/motor-drivers.html" data-part="">coil</a> moves a metal contact. The coil&#x27;s circuit and the contact&#x27;s circuit never touch, so one can control the other safely.</p>
+<h2>How to recognize it</h2>
+<p>A blue plastic cube with five legs, printed SRD-05VDC-SL-C.</p>
+<h2>What's inside</h2>
+<p>The coil becomes a <a class="term" href="../dictionary.html#electromagnet" data-note="A magnet made by current in a coil. Switch the current off and the pull stops." data-more="../concepts/motor-drivers.html" data-part="">magnet</a> and pulls a small iron arm. The arm carries a contact from one position to the other, with a click. Switch off, and a spring pulls it back.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Two coil legs</td><td>From the driver</td></tr><tr><td>COM</td><td>The moving contact</td></tr><tr><td>NC</td><td>Joined to COM when the coil is off</td></tr><tr><td>NO</td><td>Joined to COM when the coil is on</td></tr><tr><td>Finding them</td><td>COM sits between the two coil legs. Use the beep mode to tell NO from NC</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Coil voltage</td><td>5 V</td></tr><tr><td>Coil resistance</td><td>about 70 Ω, so about 70 mA. Too much for a pin</td></tr><tr><td>Time to switch</td><td>under 10 ms</td></tr><tr><td>Printed limit</td><td>10 A, but only for professional, insulated installations</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Drive the coil through the <a class="term" href="../dictionary.html#l293d" data-note="The kit&#x27;s motor driver chip. It can run two small motors, both ways." data-more="../concepts/motor-drivers.html" data-part="../components/l293d.html">L293D</a> or a <a class="term" href="../dictionary.html#transistor" data-note="An electronic switch or amplifier. A small signal controls a larger current." data-more="../concepts/motor-drivers.html" data-part="../components/transistor.html">transistor</a> with a <a class="term" href="../dictionary.html#diode" data-note="A one-way street for current." data-more="" data-part="../components/diode.html">diode</a>. Use the contacts only for the kit&#x27;s 5 V motor.</p>
+<h2>Code to start with</h2><pre><code>// The L293D drives the coil: EN on 5, IN1 on 4, IN2 on 3
+void setup() {
+  pinMode(5, OUTPUT); pinMode(4, OUTPUT); pinMode(3, OUTPUT);
+  digitalWrite(4, HIGH); digitalWrite(3, LOW);
+}
+void loop() {
+  digitalWrite(5, HIGH); delay(2000);     // click: on
+  digitalWrite(5, LOW);  delay(2000);     // click: off
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Beep mode between COM and NC with no power: it beeps. Power the coil: it stops, and COM to NO beeps.</p>
+<h2>Common mistakes</h2>
+<ul><li>Never connect this relay to a wall outlet. A <a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="" data-part="../components/breadboard.html">breadboard</a> is not safe for that.</li><li>Driving the coil straight from a <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>.</li><li>Using <a class="term" href="../dictionary.html#pwm" data-note="Pulse-width modulation: switching quickly on and off to control the average power." data-more="../concepts/pwm.html" data-part="">PWM</a> on a relay. It wears out fast.</li></ul>
+<h2>In the real world</h2>
+<p>Cars click one every time the indicator flashes, or play a recording of the sound. Early computers were built from thousands.</p>
+<h2>Try this</h2>
+<p>Listen closely and switch it faster and faster. At what speed does it stop keeping up?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/relay.html">A switch that clicks by itself</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/motor-drivers.html">Driving motors safely</a>: The UNO gives the orders. Something stronger does the work.</li><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li></ul>
+<nav class="pager"><a href="stepper.html">Previous: 28BYJ-48 stepper motor</a><a href="multimeter.html">Next: Multimeter</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

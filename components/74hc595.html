@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74HC595 shift register: what it is and how to use it</title>
+<meta name="description" content="A chip that turns three pins into eight outputs.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, chips</p>
+<h1 class="page">74HC595 shift register</h1>
+<p class="ask">A chip that turns three pins into eight outputs.</p>
+<div class="portrait"><svg viewBox="-12 -24 312 152" style="max-width:312px" role="img" aria-label="Drawing of the 74HC595 shift register"><rect y="6" width="288" height="92" rx="4" fill="#2b2f36"/><path d="M0 41.0a11 11 0 0 1 0 22z" fill="#8d95a3"/><text x="144.0" y="58.0" font-size="17" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700">74HC595</text><rect x="14.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="18.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q1</text><rect x="50.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="54.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q2</text><rect x="86.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="90.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q3</text><rect x="122.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="126.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q4</text><rect x="158.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="162.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q5</text><rect x="194.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="198.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q6</text><rect x="230.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="234.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q7</text><rect x="266.0" y="96" width="8" height="8" fill="#b9c0cb"/><text x="270.0" y="90.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >GND</text><rect x="266.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="270.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q7&#x27;</text><rect x="230.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="234.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >MR</text><rect x="194.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="198.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >SHCP</text><rect x="158.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="162.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >STCP</text><rect x="122.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="126.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >OE</text><rect x="86.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="90.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >DS</text><rect x="50.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="54.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >Q0</text><rect x="14.0" y="0" width="8" height="8" fill="#b9c0cb"/><text x="18.0" y="22.0" font-size="10.5" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >VCC</text></svg></div>
+<p>You feed it eight <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html" data-part="">bits</a>, one after another, through a single wire. When all eight are in, you tell it to show them all at once. Chain two chips and three <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> control sixteen outputs.</p>
+<h2>How to recognize it</h2>
+<p>A black chip with 16 legs and 74HC595 printed on it. A notch marks the end where pin 1 is.</p>
+<h2>What's inside</h2>
+<p>There are two rows of eight memory cells. In the first row, each <a class="term" href="../dictionary.html#clock-pulse" data-note="A steady tick on a wire that tells a chip when to read the next bit." data-more="../concepts/binary-and-shift-registers.html" data-part="">clock pulse</a> moves every bit along by one and lets a new one in. The second row, the <a class="term" href="../dictionary.html#latch" data-note="The signal that makes a shift register show all its bits at once." data-more="../concepts/binary-and-shift-registers.html" data-part="">latch</a>, copies the first row when you <a class="term" href="../dictionary.html#pulse" data-note="A signal that goes on for a short time and then off." data-more="../concepts/servo-control.html" data-part="">pulse</a> the latch pin. That&#x27;s why the lights don&#x27;t flicker while the bits move.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>14, DS</td><td>Data, one bit at a time</td></tr><tr><td>11, SHCP</td><td>Clock. Each pulse moves the bits</td></tr><tr><td>12, STCP</td><td>Latch. A pulse shows the new byte</td></tr><tr><td>15, then 1 to 7</td><td>Outputs Q0, then Q1 to Q7</td></tr><tr><td>9, Q7&#x27;</td><td>Data out to the next chip</td></tr><tr><td>13, OE</td><td>Outputs on when LOW. Wire it to ground</td></tr><tr><td>10, MR</td><td>Clears when LOW. Wire it to 5V</td></tr><tr><td>16 and 8</td><td>5V and ground</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Working voltage</td><td>2 to 6 V</td></tr><tr><td>Total current through the chip</td><td>70 mA at most, so about 8 mA for each of eight LEDs</td></tr><tr><td>Speed</td><td>millions of bits a second</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Put the chip across the <a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="" data-part="../components/breadboard.html">breadboard</a>&#x27;s groove. Tie OE to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a> and MR to 5V, or it will seem dead. Give every <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LED</a> its own <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a>. With 220 Ω and all eight LEDs on you go over the 70 <a class="term" href="../dictionary.html#ampere" data-note="The unit of current. A milliamp (mA) is a thousandth of an amp." data-more="../concepts/ohms-law.html" data-part="">mA</a> limit a little, so 470 Ω or 1 kΩ is kinder.</p>
+<h2>Code to start with</h2><pre><code>int data = 12, clock = 9, latch = 11;
+void setup() {
+  pinMode(data, OUTPUT); pinMode(clock, OUTPUT); pinMode(latch, OUTPUT);
+}
+void loop() {
+  for (int n = 0; n &lt; 256; n++) {       // count in binary
+    digitalWrite(latch, LOW);
+    shiftOut(data, clock, MSBFIRST, n);
+    digitalWrite(latch, HIGH);
+    delay(200);
+  }
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Send B10101010 and measure the outputs. They should alternate between about 5 V and 0 V.</p>
+<h2>Common mistakes</h2>
+<ul><li>In backwards. Find the notch first.</li><li>Forgetting OE and MR.</li><li>Swapping clock and latch.</li><li>Mixing up <a class="term" href="../dictionary.html#msbfirst" data-note="Which end of the byte to send first: the biggest bit (MSB) or the smallest (LSB)." data-more="../concepts/binary-and-shift-registers.html" data-part="">MSBFIRST</a> and LSBFIRST, which mirrors the pattern.</li></ul>
+<h2>In the real world</h2>
+<p>LED signs, printers and any gadget that needs more outputs than its chip has pins.</p>
+<h2>Try this</h2>
+<p>Chain a second chip from Q7&#x27; and drive sixteen lights with the same three pins.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/shift.html">Eight lights from three pins</a></li><li><a href="../ideas/serial-lights.html">Control lights by typing</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/seven-segment.html">Draw numbers with seven lines</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li><li><a href="../concepts/multiplexing.html">Multiplexing: sharing wires</a>: Take turns quickly enough and everyone seems to have their own wire.</li></ul>
+<nav class="pager"><a href="rc522.html">Previous: RC522 card reader</a><a href="l293d.html">Next: L293D motor driver</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

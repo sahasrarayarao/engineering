@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membrane keypad: what it is and how to use it</title>
+<meta name="description" content="Sixteen buttons that need only eight wires.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
+<h1 class="page">Membrane keypad</h1>
+<p class="ask">Sixteen buttons that need only eight wires.</p>
+<div class="portrait"><svg viewBox="-12 -24 423 564" style="max-width:420px" role="img" aria-label="Drawing of the Membrane keypad"><svg width="398.7" height="515.9" viewBox="0 0 70.336 91" font-family="sans-serif" font-size="8.2px" text-anchor="middle" overflow="visible">
+        <defs>
+          <pattern id="keypad-wires" width="2.54" height="8" patternUnits="userSpaceOnUse">
+            <rect width="2.54" height="8" fill="#eee"/>
+            <rect x="0.77" width="1" height="6" fill="#d9d5bc"/>
+            <circle cx="1.27" cy="6" r="0.75" fill="#d9d5bc"/>
+            <rect x="0.52" y="6" width="1.5" height="2" fill="#d9d5bc"/>
+          </pattern>
+          <pattern id="keypad-wires-marks" width="2.54" height="8" patternUnits="userSpaceOnUse">
+            <rect x="0.52" y="6" width="1.5" height="2" fill="#746d41"/>
+          </pattern>
+          
+  <pattern id="keypad-pins-female" width="2.54" height="2.54" patternUnits="userSpaceOnUse">
+    <rect x="0" y="0" width="2.54" height="2.54" fill="#333"/>
+    <rect x="1.079" y="0.896" width="0.762" height="0.762" style="fill: #191919"/>
+    <path transform="translate(1.079, 1.658) rotate(180 0 0)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.25"/>
+    <path transform="translate(1.841, 1.658) rotate(90 0 0)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.3; fill: #fff"/>
+    <path transform="translate(1.841, 0.896)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.15; fill: #fff"/>
+    <path transform="translate(1.079, 0.896) rotate(270 0 0)" d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z" style="opacity: 0.35"/>
+  </pattern>
+
+          <filter id="keypad-shadow">
+            <feDropShadow dx="0" dy="0" stdDeviation="0.5" flood-color="#ffff99"/>
+          </filter>
+        </defs>
+
+        
+        <rect x="0" y="0" height="76" rx="5" ry="5" fill="#454449" width="70.336"/>
+        <rect x="2.78" y="3.25" height="68.6" rx="3.5" ry="3.5" fill="none" stroke="#b1b5b9" stroke-width="1" width="65"/>
+
+        
+        
+            <g transform="translate(25.008, 76)">
+              <rect height="8" fill="url(#keypad-wires)" width="20.32"/>
+              <rect width="10.16" height="8" fill="url(#keypad-wires-marks)"/>
+              <rect y="8" height="7" fill="#333" width="20.32"/>
+              <rect transform="translate(0, 12)" height="2.54" fill="url(#keypad-pins-female)" width="20.32"/>
+            </g>
+          
+
+        
+        <g fill="#4e90d7">
+          <g><g transform="translate(7 10.7)" class="blue-key" data-key-name="1">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">1</text>
+    </g></g>
+          <g><g transform="translate(22 10.7)" class="blue-key" data-key-name="2">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">2</text>
+    </g></g>
+          <g><g transform="translate(37 10.7)" class="blue-key" data-key-name="3">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">3</text>
+    </g></g>
+          <g><g transform="translate(7 25)" class="blue-key" data-key-name="4">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">4</text>
+    </g></g>
+          <g><g transform="translate(22 25)" class="blue-key" data-key-name="5">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">5</text>
+    </g></g>
+          <g><g transform="translate(37 25)" class="blue-key" data-key-name="6">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">6</text>
+    </g></g>
+          <g><g transform="translate(7 39.3)" class="blue-key" data-key-name="7">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">7</text>
+    </g></g>
+          <g><g transform="translate(22 39.3)" class="blue-key" data-key-name="8">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">8</text>
+    </g></g>
+          <g><g transform="translate(37 39.3)" class="blue-key" data-key-name="9">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">9</text>
+    </g></g>
+          <g><g transform="translate(22 53.6)" class="blue-key" data-key-name="0">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">0</text>
+    </g></g>
+        </g>
+
+        
+        <g fill="#e94541">
+          <g><g transform="translate(7 53.6)" class="red-key" data-key-name="*">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">*</text>
+    </g></g>
+          <g><g transform="translate(37 53.6)" class="red-key" data-key-name="#">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">#</text>
+    </g></g>
+          
+              <g><g transform="translate(52 10.7)" class="red-key" data-key-name="A">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">A</text>
+    </g></g>
+              <g><g transform="translate(52 25)" class="red-key" data-key-name="B">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">B</text>
+    </g></g>
+              <g><g transform="translate(52 39.3)" class="red-key" data-key-name="C">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">C</text>
+    </g></g>
+              <g><g transform="translate(52 53.6)" class="red-key" data-key-name="D">
+      <rect width="11.2" height="11" rx="1.4" ry="1.4" stroke="#b1b5b9" stroke-width=".75"/>
+      <text style="fill:#dfe2e5" x="5.6" y="8.1">D</text>
+    </g></g>
+          
+        </g>
+      </svg></svg></div>
+<p>The keys sit where four row wires cross four column wires. Pressing a key joins one row to one column, so the pair of wires names the key.</p>
+<h2>How to recognize it</h2>
+<p>A thin flat pad with 16 keys, a ribbon cable and an 8-hole connector.</p>
+<h2>What's inside</h2>
+<p>Two plastic sheets with printed silver lines, held apart by a third sheet with holes. Pressing pushes one line onto the other.</p><p>The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> pulls one row <a class="term" href="../dictionary.html#low" data-note="The &quot;off&quot; level of a digital pin, about 0 volts." data-more="../concepts/digital-inputs.html" data-part="">LOW</a> at a time and looks at the columns. It scans all the rows many times a second.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>First four from the left</td><td>Rows, to 9, 8, 7, 6</td></tr><tr><td>Last four</td><td>Columns, to 5, 4, 3, 2</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Keys</td><td>16</td></tr><tr><td>Wires</td><td>4 rows + 4 columns</td></tr><tr><td>Wires for a computer keyboard&#x27;s 100 or so keys</td><td>around 25</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Eight wires in order. If the keys come out mixed up, the connector is the other way round.</p>
+<h2>Code to start with</h2><pre><code>#include &lt;Keypad.h&gt;
+char keys[4][4] = {{&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;A&#x27;}, {&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;,&#x27;B&#x27;}, {&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;,&#x27;C&#x27;}, {&#x27;*&#x27;,&#x27;0&#x27;,&#x27;#&#x27;,&#x27;D&#x27;}};
+byte rows[4] = {9, 8, 7, 6}, cols[4] = {5, 4, 3, 2};
+Keypad pad = Keypad(makeKeymap(keys), rows, cols, 4, 4);
+void setup() { Serial.begin(9600); }
+void loop() { char k = pad.getKey(); if (k) Serial.println(k); }</code></pre>
+<h2>Is it working?</h2>
+<p>In continuity mode, hold key 1. Only the first row wire and the first column wire should beep.</p>
+<h2>Common mistakes</h2>
+<ul><li>Pressing three keys at once and seeing a fourth that nobody pressed, called ghosting.</li><li>Folding the ribbon sharply.</li></ul>
+<h2>In the real world</h2>
+<p>Door codes, safes and older phones. Your computer&#x27;s keyboard is the same idea, only bigger.</p>
+<h2>Try this</h2>
+<p>Find a set of three keys that makes a ghost. Can you predict which fourth key appears?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/keypad.html">Read 16 keys with 8 wires</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/multiplexing.html">Multiplexing: sharing wires</a>: Take turns quickly enough and everyone seems to have their own wire.</li><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li></ul>
+<nav class="pager"><a href="remote-control.html">Previous: Remote control</a><a href="active-buzzer.html">Next: Active buzzer</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

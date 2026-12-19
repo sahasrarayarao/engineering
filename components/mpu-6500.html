@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPU-6500 motion sensor: what it is and how to use it</title>
+<meta name="description" content="A chip that feels tilt and turning in three directions.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, sensors</p>
+<h1 class="page">MPU-6500 motion sensor</h1>
+<p class="ask">A chip that feels tilt and turning in three directions.</p>
+<div class="portrait"><svg viewBox="-12 -24 146 140" style="max-width:146px" role="img" aria-label="Drawing of the MPU-6500 motion sensor"><svg width="122.4" height="91.8" viewBox="0 0 81.6 61.2" clip-rule="evenodd" fill-rule="evenodd" overflow="visible">
+        <defs>
+          <pattern id="mpu-pin-pattern" height="2.1" width="14" patternUnits="userSpaceOnUse">
+            <path d=" m2.09 1.32c0.124 0 0.243-0.049 0.331-0.137 0.086-0.086 0.137-0.206 0.137-0.33v-0.387c0-0.124-0.050-0.242-0.137-0.33-0.087-0.087-0.207-0.137-0.331-0.137h-1.62v1.32z" fill="#f5f9f0"/>
+          </pattern>
+        </defs>
+
+        
+        <path d="m81.6 0h-81.6v61.2h81.6zm-10 44.9c3.8 0 6.88 3.08 6.88 6.88 0 3.8-3.08 6.89-6.88 6.89-3.8 0-6.89-3.09-6.89-6.89 0-3.8 3.09-6.88 6.89-6.88zm-61.6 0c3.8 0 6.89 3.08 6.89 6.88 0 3.8-3.09 6.89-6.89 6.89-3.8 0-6.88-3.09-6.88-6.89 0-3.8 3.08-6.88 6.88-6.88zm-2.74-41.9c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8-2.8-1.26-2.8-2.8 1.26-2.81 2.8-2.81zm19.2 0c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8c-1.55 0-2.8-1.26-2.8-2.8s1.26-2.81 2.8-2.81zm-9.58 0c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8c-1.55 0-2.8-1.26-2.8-2.8s1.26-2.81 2.8-2.81zm19.2 0c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8c-1.55 0-2.8-1.26-2.8-2.8s1.26-2.81 2.8-2.81zm9.58 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8c-1.55 0-2.81-1.26-2.81-2.8s1.26-2.81 2.81-2.81zm19.2 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8-2.81-1.26-2.81-2.8 1.26-2.81 2.81-2.81zm-9.58 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8c-1.55 0-2.81-1.26-2.81-2.8s1.26-2.81 2.81-2.81zm19.2 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8c-1.55 0-2.81-1.26-2.81-2.8s1.26-2.81 2.81-2.81z" fill="#16619d"/>
+
+        
+        <g fill="#fefdf4">
+          <rect x="74.5" y="23.1" width="2.01" height="4.81"/>
+          <rect x="67.8" y="33" width="2.01" height="4.81"/>
+          <rect x="71.2" y="23.1" width="2.01" height="4.81"/>
+          <rect x="67.8" y="23.1" width="2.01" height="4.81"/>
+          <rect x="74.5" y="33" width="2.01" height="4.81"/>
+        </g>
+        <g fill="#31322e">
+          <rect x="74.5" y="25.5" width="2.01" height="2.4"/>
+          <rect x="67.8" y="33" width="2.01" height="2.4"/>
+          <rect x="71.2" y="25.5" width="2.01" height="2.4"/>
+          <rect x="67.8" y="25.5" width="2.01" height="2.4"/>
+          <rect x="74.5" y="33" width="2.01" height="2.4"/>
+        </g>
+
+        
+        <g fill="#e5e5e5">
+          <rect x="12" y="21.3" width="3.83" height="9.3"/>
+          <rect x="17.7" y="21.3" width="3.83" height="9.3"/>
+          <rect x="56.5" y="21.3" width="3.83" height="9.3"/>
+          <rect x="51.2" y="21.3" width="3.83" height="9.3"/>
+          <rect x="17.7" y="35.6" width="3.83" height="9.3"/>
+          <rect x="23.3" y="21.3" width="3.83" height="9.3"/>
+          <rect x="62.2" y="21.3" width="3.83" height="9.3"/>
+          <rect x="51.2" y="35.8" width="3.83" height="9.3"/>
+          <rect x="56.9" y="35.8" width="3.83" height="9.3"/>
+        </g>
+        <path d="m76 42.6v-3.13h-7.59v3.13z" fill="#fefdf4"/>
+        <rect x="23.1" y="35.6" width="3.83" height="9.3" fill="#e5e5e5"/>
+
+        <g fill="#26232b">
+          <rect x="17.7" y="23.4" width="3.83" height="5.31"/>
+          <rect x="56.5" y="23.4" width="3.83" height="5.31"/>
+          <rect x="51.2" y="23.4" width="3.83" height="5.31"/>
+          <rect x="17.7" y="37.7" width="3.83" height="5.31"/>
+        </g>
+        <g fill="#d8c18d">
+          <rect x="23.3" y="23.4" width="3.83" height="5.31"/>
+          <rect x="62.2" y="23.4" width="3.83" height="5.31"/>
+          <rect x="51.2" y="37.8" width="3.83" height="5.31"/>
+          <rect x="56.9" y="37.8" width="3.83" height="5.31"/>
+          <path d="m74.3 42.6v-3.13h-4.33v3.13z"/>
+        </g>
+        <g>
+          <rect x="23.1" y="37.7" width="3.83" height="5.31" fill="#a06352"/>
+          <rect x="31.8" y="47.1" width="15.6" height="6.03" fill="#f3c338"/>
+          <rect x="67.3" y="27.9" width="9.76" height="5.28" fill="#010303"/>
+        </g>
+
+        
+        <rect transform="translate(47,26)" width="5" height="14.5" fill="url(#mpu-pin-pattern)"/>
+        <rect transform="translate(32.3,40) rotate(180)" width="5" height="14.5" fill="url(#mpu-pin-pattern)"/>
+        <rect transform="translate(46.5,40.7) rotate(90)" width="5" height="14.5" fill="url(#mpu-pin-pattern)"/>
+        <rect transform="translate(32.3,26) rotate(270)" width="5" height="14.5" fill="url(#mpu-pin-pattern)"/>
+        <rect x="31.8" y="25.4" width="15.6" height="15.6"/>
+
+        
+        <rect x="12" y="23.4" width="3.83" height="5.31" fill="#f5ecde"/>
+        <filter id="mpu-ledFilter" x="-0.8" y="-0.8" height="5.2" width="5.8">
+          <feGaussianBlur stdDeviation="2"/>
+        </filter>
+        false
+
+        
+        <g fill="none" stroke="#d0ae88" stroke-width=".648px">
+          <circle cx="64.8" cy="5.78" r="2.81"/>
+          <circle cx="55.2" cy="5.78" r="2.81"/>
+          <circle cx="45.6" cy="5.78" r="2.81"/>
+          <circle cx="36" cy="5.78" r="2.81"/>
+          <circle cx="26.4" cy="5.78" r="2.81"/>
+          <circle cx="16.9" cy="5.78" r="2.81"/>
+          <circle cx="7.28" cy="5.78" r="2.81"/>
+          <circle cx="74.4" cy="5.78" r="2.81"/>
+        </g>
+
+        
+        <text transform="rotate(90)" fill="#ffffff" font-family="sans-serif" font-size="3.6px" x="10.056">
+          <tspan x="10.056" y="-6">INT</tspan>
+          <tspan x="10.056" y="-15.5">AD0</tspan>
+          <tspan x="10.056" y="-25.157">XCL</tspan>
+          <tspan x="10.056" y="-34.5">XDA</tspan>
+          <tspan x="10.056" y="-44.38">SDA</tspan>
+          <tspan x="9.911" y="-54">SCL</tspan>
+          <tspan x="10.057" y="-63.54">GND</tspan>
+          <tspan x="10.057" y="-73">VCC</tspan>
+        </text>
+      </svg></svg></div>
+<p>It&#x27;s two <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensors</a> in one. The accelerometer feels pushes, including gravity, so it knows which way is down. The gyroscope feels how fast it&#x27;s turning.</p><p>Each has a weakness. The accelerometer is shaky, and the gyroscope slowly drifts. Together they&#x27;re good.</p>
+<h2>How to recognize it</h2>
+<p>A tiny blue board with eight <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> and one small square chip.</p>
+<h2>What's inside</h2>
+<p>The chip holds silicon parts thinner than a hair. In the accelerometer, a tiny weight on springs shifts when pushed. In the gyroscope, a vibrating piece is nudged sideways when it turns. Both movements change a capacitance, and the chip turns that into numbers.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V, if your module has a regulator. Check, because the chip itself needs about 3.3 V</td></tr><tr><td>GND</td><td>Ground</td></tr><tr><td>SDA</td><td>A4</td></tr><tr><td>SCL</td><td>A5</td></tr><tr><td>AD0</td><td>Changes the address from 0x68 to 0x69</td></tr><tr><td>INT</td><td>Can tell the UNO that new data is ready</td></tr><tr><td>The others</td><td>Not used here</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Address</td><td>0x68</td></tr><tr><td>At rest, flat</td><td>0, 0 and 1 g</td></tr><tr><td>Finest acceleration range</td><td>±2 g, at 16,384 counts for each g</td></tr><tr><td>Finest turning range</td><td>±250° a second, at 131 counts for each degree a second</td></tr><tr><td>Temperature</td><td>counts ÷ 333.87 + 21 °C. The formula in the kit&#x27;s program is for the MPU-6050</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Four wires. Fix the module firmly, because a wobbling sensor measures its own wobble.</p>
+<h2>Code to start with</h2><pre><code>#include &lt;Wire.h&gt;
+void setup() {
+  Serial.begin(9600); Wire.begin();
+  Wire.beginTransmission(0x68); Wire.write(0x6B); Wire.write(0); Wire.endTransmission();   // wake up
+}
+int16_t two() { int hi = Wire.read(); return (hi &lt;&lt; 8) | Wire.read(); }
+void loop() {
+  Wire.beginTransmission(0x68); Wire.write(0x3B); Wire.endTransmission(false);
+  Wire.requestFrom(0x68, 6);
+  float x = two() / 16384.0, y = two() / 16384.0, z = two() / 16384.0;
+  Serial.print(x); Serial.print(&quot; &quot;); Serial.print(y); Serial.print(&quot; &quot;); Serial.println(z);
+  delay(100);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Flat on the table, z should read close to 1. On its side, another direction takes over.</p>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting to wake it.</li><li>Using a formula or ID check from the MPU-6050.</li><li>Adding up gyroscope readings without first subtracting the value at rest.</li></ul>
+<h2>In the real world</h2>
+<p>Phones turning their screens, drones staying level, and cars noticing a crash.</p>
+<h2>Try this</h2>
+<p>Leave it still for ten minutes and add up the gyroscope. How many degrees does it think it turned?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/gyro.html">Feel movement in three directions</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/motion-sensing.html">Feeling tilt and turning</a>: One sensor is steady but shaky. The other is smooth but drifts. Use both.</li><li><a href="../concepts/chips-talking.html">How chips talk: I2C and SPI</a>: I2C shares two wires by using addresses. SPI is faster but needs more wires.</li><li><a href="../concepts/feedback.html">Feedback: measure, compare, correct</a>: A machine that checks its own result can fix its own mistakes.</li></ul>
+<nav class="pager"><a href="ir-receiver.html">Previous: Infrared receiver</a><a href="rc522.html">Next: RC522 card reader</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

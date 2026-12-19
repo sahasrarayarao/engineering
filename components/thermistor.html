@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermistor: what it is and how to use it</title>
+<meta name="description" content="A resistor whose value changes strongly with temperature.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, sensors</p>
+<h1 class="page">Thermistor</h1>
+<p class="ask">A resistor whose value changes strongly with temperature.</p>
+<div class="portrait"><svg viewBox="-12 -24 82 120" style="max-width:82px" role="img" aria-label="Drawing of the Thermistor"><path d="M14.4 44.4V72.4M43.2 44.4V72.4" stroke="#8d95a3" stroke-width="3"/><circle cx="29" cy="34" r="14" fill="#2f5d46" stroke="#15264b" stroke-width="2"/><text x="28.8" y="-7.0" font-size="12" fill="#15264b" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >thermistor</text></svg></div>
+<p>This one is an NTC type: as it warms up, its <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html" data-part="">resistance</a> falls. From the resistance you can calculate the temperature.</p>
+<h2>How to recognize it</h2>
+<p>A small black or green bead on two thin legs.</p>
+<h2>What's inside</h2>
+<p>A bead of metal oxides. Heat frees more charge carriers, so <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> flows more easily.</p><p>The change isn&#x27;t a straight line. An equation with a logarithm, called the <a class="term" href="../dictionary.html#steinhart-hart-equation" data-note="A formula that turns a thermistor&#x27;s resistance into a temperature." data-more="../concepts/resistive-sensors.html" data-part="">Steinhart–Hart equation</a>, turns resistance into temperature. A simpler version uses one number called B.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either leg</td><td>It works both ways round</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Resistance at 25 °C</td><td>10 kΩ</td></tr><tr><td>Resistance at 0 °C</td><td>roughly 30 kΩ</td></tr><tr><td>Resistance at 50 °C</td><td>roughly 4 kΩ</td></tr><tr><td>B value</td><td>often about 3950 K. Find the one for yours</td></tr><tr><td>Change near room temperature</td><td>about 4% for each °C</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>5V, thermistor, meeting point, 10 kΩ, <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>. The meeting point goes to A0. This way hotter gives a higher number.</p>
+<h2>Code to start with</h2><pre><code>void setup() { Serial.begin(9600); }
+void loop() {
+  float n = analogRead(A0);
+  float r = 10000.0 * (1023.0 / n - 1.0);          // thermistor, in ohms
+  float k = 1.0 / (1.0 / 298.15 + log(r / 10000.0) / 3950.0);
+  Serial.println(k - 273.15);                       // °C
+  delay(1000);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Measure it in the room, then pinch it. The resistance should drop within seconds.</p>
+<h2>Common mistakes</h2>
+<ul><li>Swapping the thermistor and the <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a> but keeping the same formula.</li><li>Placing it beside a warm chip.</li><li>Believing two decimal places when the part itself is only good to about a degree.</li></ul>
+<h2>In the real world</h2>
+<p>Car engines, 3D printers, fridges, ovens and battery packs. Phones stop charging when theirs reads too hot.</p>
+<h2>Try this</h2>
+<p>Calibrate it at two points: melting ice, with the legs kept dry in a bag, and your hand. How far off is the formula?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/two-thermometers.html">Which thermometer is lying?</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/resistive-sensors.html">Sensors that change resistance</a>: Light, heat and water can all become a voltage you can read.</li><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<nav class="pager"><a href="photoresistor.html">Previous: Photoresistor</a><a href="water-sensor.html">Next: Water level sensor</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

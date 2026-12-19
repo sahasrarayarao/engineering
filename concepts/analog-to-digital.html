@@ -9,20 +9,22 @@
 </head>
 <body data-root="..">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Concepts</a></p>
 <h1 class="page">Turning voltage into numbers</h1>
 <p class="ask">The UNO measures a voltage by placing it on a ladder with 1024 rungs.</p>
-<p>A ramp has every height, but a staircase only has steps. The real world is a ramp and a computer needs steps. The <a class="term" href="../dictionary.html#analog-to-digital-converter" data-note="The part of the UNO that turns a voltage into a number." data-more="../concepts/analog-to-digital.html">analog-to-digital converter</a> finds the nearest step.</p><p>On the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a>, 0 to 5 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">volts</a> becomes 0 to 1023. Each step is about 4.9 <a class="term" href="../dictionary.html#millivolts" data-note="Thousandths of a volt." data-more="../concepts/analog-to-digital.html">millivolts</a>, and anything smaller can&#x27;t be seen.</p>
+<p>A ramp has every height, but a staircase only has steps. The real world is a ramp and a computer needs steps. The <a class="term" href="../dictionary.html#analog-to-digital-converter" data-note="The part of the UNO that turns a voltage into a number." data-more="../concepts/analog-to-digital.html" data-part="">analog-to-digital converter</a> finds the nearest step.</p><p>On the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>, 0 to 5 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">volts</a> becomes 0 to 1023. Each step is about 4.9 <a class="term" href="../dictionary.html#millivolts" data-note="Thousandths of a volt." data-more="../concepts/analog-to-digital.html" data-part="">millivolts</a>, and anything smaller can&#x27;t be seen.</p>
 <p class="formula">reading = voltage ÷ 5 V × 1023</p>
 <h2>Try it</h2>
 <div class="calc" id="calc"></div>
 <h2>Where the comparison breaks down</h2>
 <p>The steps are measured against the 5 V supply. If USB gives 4.8 V, every reading shifts.</p>
 <h2>Watch out</h2>
-<p class="safe">Never put more than 5 volts on an <a class="term" href="../dictionary.html#analog" data-note="Able to take any value in a range, like a dimmer knob." data-more="../concepts/analog-to-digital.html">analog</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pin</a>.</p>
+<p class="safe">Never put more than 5 volts on an <a class="term" href="../dictionary.html#analog" data-note="Able to take any value in a range, like a dimmer knob." data-more="../concepts/analog-to-digital.html" data-part="">analog</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>.</p>
+<h2>Parts that use it</h2>
+<ul><li><a href="../components/uno.html">UNO R3 board</a></li><li><a href="../components/potentiometer.html">Potentiometer</a></li><li><a href="../components/photoresistor.html">Photoresistor</a></li><li><a href="../components/water-sensor.html">Water level sensor</a></li><li><a href="../components/sound-sensor.html">Sound sensor</a></li><li><a href="../components/joystick.html">Joystick module</a></li></ul>
 <h2>See it working</h2>
 <ul><li><a href="../ideas/water.html">How deep is the water?</a></li><li><a href="../ideas/sound-sensor.html">See how loud the room is</a></li><li><a href="../ideas/joystick.html">Turn a thumb into numbers</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li></ul>
 </div></div>

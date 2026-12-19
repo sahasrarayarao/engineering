@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potentiometer: what it is and how to use it</title>
+<meta name="description" content="A knob that divides a voltage.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
+<h1 class="page">Potentiometer</h1>
+<p class="ask">A knob that divides a voltage.</p>
+<div class="portrait"><svg viewBox="-12 -24 137 161" style="max-width:137px" role="img" aria-label="Drawing of the Potentiometer"><svg width="113.4" height="113.4" viewBox="0 0 20 20" style="--knob-angle:-135deg;" overflow="visible">
+      <defs>
+        <filter id="pot-outline">
+          <feDropShadow id="pot-glow" dx="0" dy="0" stdDeviation="0.5" flood-color="cyan"/>
+        </filter>
+      </defs>
+      <rect x=".15" y=".15" width="19.5" height="19.5" ry="1.23" fill="#045881" stroke="#045881" stroke-width=".30"/>
+      <rect x="5.4" y=".70" width="9.1" height="1.9" fill="#ccdae3" stroke-width=".15"/>
+      <ellipse id="pot-knob" rx="7.27" ry="7.43" fill="#e4e8eb" stroke-width=".15" cx="9.91" cy="8.18"/>
+      <rect x="6" y="17" width="8" height="2" fill-opacity="0" stroke="#fff" stroke-width=".30"/>
+      <g stroke-width=".15">
+        <text style="font-size:1px;fill:#fff" x="6.21" y="16.6">GND</text>
+        <text style="font-size:1px;fill:#fff" x="9.2" y="16.63">SIG</text>
+        <text style="font-size:1px;fill:#fff" x="11.5" y="16.59">VCC</text>
+      </g>
+      <g fill="#fff" stroke-width=".15">
+        <ellipse cx="1.68" cy="1.81" rx=".99" ry=".96"/>
+        <ellipse cx="1.48" cy="18.37" rx=".99" ry=".96"/>
+        <ellipse cx="17.97" cy="18.47" rx=".99" ry=".96"/>
+        <ellipse cx="18.07" cy="1.91" rx=".99" ry=".96"/>
+      </g>
+      <g fill="#b3b1b0" stroke-width=".15">
+        <ellipse cx="7.68" cy="18" rx=".61" ry=".63"/>
+        <ellipse cx="10.22" cy="18" rx=".61" ry=".63"/>
+        <ellipse cx="12.76" cy="18" rx=".61" ry=".63"/>
+      </g>
+      <ellipse cx="9.95" cy="8.06" rx="6.60" ry="6.58" fill="#c3c2c3" stroke-width=".15"/>
+      <rect id="pot-rotating" class="knob" style="transform-origin:10px 8px" x="10" y="2" width=".42" height="3.1" stroke-width=".15"/>
+      <rect x="0" y="9.5" width="1" height="1" fill="none" id="pot-firefox-workaround"/>
+    </svg></svg></div>
+<p>Turn it, and the middle leg slides from 0 V to 5 V. It&#x27;s a <a class="term" href="../dictionary.html#voltage-divider" data-note="Two resistors that share a voltage, giving you a smaller one in the middle." data-more="../concepts/voltage-divider.html" data-part="">voltage divider</a> that you adjust by hand.</p>
+<h2>How to recognize it</h2>
+<p>A small block or disc with a knob or a screw slot, and three legs.</p>
+<h2>What's inside</h2>
+<p>A curved track of resistive material runs between the outer legs. A metal finger, the wiper, touches the track somewhere along it. Turning moves the finger, which makes one side shorter and the other longer.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>One outer leg</td><td>5V</td></tr><tr><td>The other outer leg</td><td>Ground</td></tr><tr><td>Middle leg (wiper)</td><td>An analog pin, or the LCD&#x27;s contrast pin</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Total resistance</td><td>10 kΩ</td></tr><tr><td>Turn</td><td>about 270°</td></tr><tr><td>Current at 5 V</td><td>0.5 mA</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Outer legs to 5V and <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>, middle leg to the signal. If it works backwards, swap the outer legs.</p>
+<h2>Code to start with</h2><pre><code>void setup() { Serial.begin(9600); }
+void loop() {
+  Serial.println(analogRead(A0));   // 0 to 1023
+  delay(100);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Out of the circuit, measure the outer legs: about 10 kΩ, always. Measure the middle and one outer leg: it changes as you turn.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using the middle leg for power. At one end of its travel that can be a short circuit.</li><li>Expecting exactly 0 and 1023 at the ends.</li></ul>
+<h2>In the real world</h2>
+<p>Volume knobs, light dimmers, and the <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensor</a> inside a <a class="term" href="../dictionary.html#servo" data-note="A motor that turns to an angle you ask for and holds it." data-more="../concepts/servo-control.html" data-part="../components/servo.html">servo</a>.</p>
+<h2>Try this</h2>
+<p>Mark the knob every 30° and plot the readings. Is it a straight line?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/lcd.html">Put your words on a screen</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li><li><a href="../concepts/analog-to-digital.html">Turning voltage into numbers</a>: The UNO measures a voltage by placing it on a ladder with 1024 rungs.</li></ul>
+<nav class="pager"><a href="tilt-switch.html">Previous: Tilt ball switch</a><a href="joystick.html">Next: Joystick module</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

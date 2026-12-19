@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG90 servo: what it is and how to use it</title>
+<meta name="description" content="A motor that turns to the angle you ask for and holds it.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, motors and movement</p>
+<h1 class="page">SG90 servo</h1>
+<p class="ask">A motor that turns to the angle you ask for and holds it.</p>
+<div class="portrait"><svg viewBox="-12 -24 279 227" style="max-width:279px" role="img" aria-label="Drawing of the SG90 servo"><svg width="255.1" height="179.3" viewBox="0 0 170.08 119.55"  overflow="visible">
+        <defs>
+          <g id="servo-pin">
+            <rect x="0" y="-1.91" width="3.72" height="3.71"/>
+            <path d="m2.026 -1.91h13.532l-13.425 0.51865z"/>
+            <path d="m2.026 1.80h13.532l-13.425-0.50702z"/>
+            <rect fill="#ccc" x="0.33" y="-1.23" width="3.04" height="2.46" rx=".15"/>
+          </g>
+        </defs>
+        <g stroke-width="2.7" fill="none">
+          <path stroke="#b44200" d="m 83.32,56.6 c0,0 -32.99,0.96 -43.32,0 -6.20,-0.58 -10.60,-6.20 -14.87,-6.31"/>
+          <path stroke="#ff2300" d="m83.326 59.6h-62.971"/>
+          <path stroke="#f47b00" d="m 83.32,62.6 c0,0 -32.60,-0.61 -43.33,-0.15 -6.87,0.29 -12.01,6.82 -14.77,6.73"/>
+        </g>
+        <rect fill="#666" y="45.5" width="25.71" height="28" rx="1.14"/>
+        <use xlink:href="#servo-pin" x="4.7" y="50.06"/>
+        <use xlink:href="#servo-pin" x="4.7" y="59.66"/>
+        <use xlink:href="#servo-pin" x="4.7" y="69.26"/>
+        <path fill="#4d4d4d" d="m163.92 66.867a7.09 7.09 0 1 1 5.8145-11.136 0.18 0.18 0 0 0 0.33-0.10234v-14.346h-17.664v36.98h17.676v-14.346a0.18 0.18 0 0 0-0.333-0.107 7.08 7.08 0 0 1-5.83 3.06z"/>
+        <path fill="#4d4d4d" d="m55.068 66.75a7.09 7.09 0 1 0-5.8261-11.136 0.18 0.18 0 0 1-0.33-0.10234v-14.346h17.676v36.98h-17.676v-14.346a0.18 0.18 0 0 1 0.333-0.107 7.08 7.08 0 0 0 5.83 3.06z"/>
+        <rect fill="#666" x="64.255" y="37.911" width="90.241" height="43.725" rx="5.3331"/>
+        <path fill="gray" d="m110.07 50.005h-14.42v19.537h14.42a9.7684 9.7684 0 0 0 0-19.537z"/>
+        <circle fill="#999" cx="91.467" cy="59.773" r="18.606"/>
+        <path fill="#ccc" class="horn" style="transform-origin:91.467px 59.773px" d="m101.6 59.589-4.3167-54.166c0-2.8654-2.6026-5.1912-5.8145-5.1912s-5.8145 2.3258-5.8145 5.1912l-4.3167 54.166a8.3264 8.3264 0 0 0-0.10234 1.2792c0 5.047 4.5818 9.1381 10.234 9.1381s10.234-4.0911 10.234-9.1381a8.3264 8.3264 0 0 0-0.10233-1.2792zm-10.131-48.658a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm0 8.6055a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm0 8.3729a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm0 8.6055a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm5.9215 29.412a8.3729 8.3729 0 1 1 0-11.843 8.3729 8.3729 0 0 1 0 11.843z"/>
+        <circle fill="gray" cx="91.467" cy="59.773" r="8.3729"/>
+        <circle fill="#ccc" cx="91.467" cy="59.773" r="6.2494"/>
+        <path fill="#666" d="m94.911 62.543-2.3839-2.4165a0.42562 0.42562 0 0 1 0-0.60471l2.4281-2.3863a0.64657 0.64657 0 0 0 0.06512-0.8652 0.62797 0.62797 0 0 0-0.93032-0.05117l-2.4351 2.4049a0.4326 0.4326 0 0 1-0.60703 0l-2.3863-2.4165a0.6489 0.6489 0 0 0-0.8652-0.06512 0.63262 0.63262 0 0 0-0.05117 0.93032l2.4049 2.4328a0.42795 0.42795 0 0 1 0 0.60703l-2.4142 2.3863a0.65122 0.65122 0 0 0-0.06745 0.8652 0.63029 0.63029 0 0 0 0.93032 0.05117l2.4351-2.4049a0.42562 0.42562 0 0 1 0.60471 0l2.3863 2.4398a0.63262 0.63262 0 0 0 0.93032-0.04186 0.64657 0.64657 0 0 0-0.04419-0.8652z"/>
+      </svg></svg></div>
+<p>An ordinary motor just spins. A servo knows where it is, compares that with where you want it, and corrects itself.</p>
+<h2>How to recognize it</h2>
+<p>A small blue box with a white shaft, a bag of plastic arms and a three-color cable.</p>
+<h2>What's inside</h2>
+<p>A tiny <a class="term" href="../dictionary.html#dc-motor" data-note="A motor that keeps spinning while it has power. Swap its wires and it reverses." data-more="../concepts/motor-drivers.html" data-part="../components/dc-motor.html">DC motor</a>, a stack of gears, a <a class="term" href="../dictionary.html#potentiometer" data-note="A resistor with a knob. Its middle leg gives an adjustable share of the voltage." data-more="../concepts/voltage-divider.html" data-part="../components/potentiometer.html">potentiometer</a> joined to the output shaft, and a control circuit. The potentiometer reports the angle, the circuit finds the error, and the motor shrinks it. That&#x27;s <a class="term" href="../dictionary.html#feedback" data-note="Using the result you measured to decide what to do next." data-more="../concepts/feedback.html" data-part="">feedback</a>.</p><p>You give the angle as the length of a <a class="term" href="../dictionary.html#pulse" data-note="A signal that goes on for a short time and then off." data-more="../concepts/servo-control.html" data-part="">pulse</a>, repeated 50 times a second.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Orange</td><td>Signal, to pin 9</td></tr><tr><td>Red</td><td>5V</td></tr><tr><td>Brown</td><td>Ground</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Turn</td><td>about 180°</td></tr><tr><td>Pulse for one end</td><td>about 0.5 ms</td></tr><tr><td>Pulse for the other end</td><td>about 2.4 ms</td></tr><tr><td>Force</td><td>about 1.8 kg at 1 cm from the shaft</td></tr><tr><td>Speed</td><td>about 0.1 s for 60°</td></tr><tr><td>Current when stuck</td><td>several hundred mA</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>For light tests, use the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>&#x27;s 5V. For real work, use the <a class="term" href="../dictionary.html#power-supply-module" data-note="The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V." data-more="../concepts/motor-drivers.html" data-part="../components/power-module.html">power module</a> and join the grounds, because a servo&#x27;s sudden pull can restart the UNO.</p>
+<h2>Code to start with</h2><pre><code>#include &lt;Servo.h&gt;
+Servo arm;
+void setup() { arm.attach(9); }
+void loop() {
+  arm.write(30);  delay(1000);
+  arm.write(150); delay(1000);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>With write(90) it should go to the middle and resist a gentle push.</p>
+<h2>Common mistakes</h2>
+<ul><li>Forcing the shaft by hand, which strips the gears.</li><li>Powering it from 3.3V.</li><li>Asking for 0° or 180° when yours can&#x27;t reach it, so it buzzes and heats up.</li><li>Using <a class="term" href="../dictionary.html#pwm" data-note="Pulse-width modulation: switching quickly on and off to control the average power." data-more="../concepts/pwm.html" data-part="">PWM</a> on <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> 9 or 10, which the Servo <a class="term" href="../dictionary.html#library" data-note="Code that someone has already written and shared, so you can use it in your program." data-more="" data-part="">library</a> takes over.</li></ul>
+<h2>In the real world</h2>
+<p>Model planes, robot arms and camera mounts.</p>
+<h2>Try this</h2>
+<p>Ask for the same angle from below and from above. Does it stop in the same place? The gap is called backlash.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/servo.html">Point to an exact angle</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/servo-control.html">How a servo knows its angle</a>: The length of a pulse tells the servo where to go.</li><li><a href="../concepts/feedback.html">Feedback: measure, compare, correct</a>: A machine that checks its own result can fix its own mistakes.</li><li><a href="../concepts/pwm.html">PWM: dimming by blinking</a>: Switch something on and off fast enough and it looks half on.</li></ul>
+<nav class="pager"><a href="led-matrix.html">Previous: MAX7219 LED matrix</a><a href="dc-motor.html">Next: DC motor</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

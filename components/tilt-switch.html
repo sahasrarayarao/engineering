@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt ball switch: what it is and how to use it</title>
+<meta name="description" content="A switch that gravity presses.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
+<h1 class="page">Tilt ball switch</h1>
+<p class="ask">A switch that gravity presses.</p>
+<div class="portrait"><svg viewBox="-12 -24 82 120" style="max-width:82px" role="img" aria-label="Drawing of the Tilt ball switch"><path d="M14.4 44.4V72.4M43.2 44.4V72.4" stroke="#8d95a3" stroke-width="3"/><rect x="11" y="0" width="36" height="50" rx="8" fill="#c9a227" stroke="#15264b" stroke-width="2"/><circle cx="29" cy="36" r="8" fill="#e6e9ef" stroke="#15264b"/><text x="28.8" y="-7.0" font-size="12" fill="#15264b" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >tilt switch</text></svg></div>
+<p>It tells you whether something is upright or tipped. It gives only yes or no, never the angle.</p>
+<h2>How to recognize it</h2>
+<p>A small metal can with two legs. Shake it gently and you can hear the ball.</p>
+<h2>What's inside</h2>
+<p>A metal ball, usually gold-plated or copper-coated, rolls in the can. When the can stands on its legs, the ball sits on two contacts and joins them. Tip it far enough and the ball rolls away.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either leg</td><td>It works both ways round</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Angle where it switches</td><td>varies a lot, so measure yours</td></tr><tr><td>Current</td><td>keep it to a few mA</td></tr><tr><td>Sideways or upside down</td><td>open</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Wire it exactly like a <a class="term" href="../dictionary.html#push-button" data-note="A switch that connects only while you press it." data-more="../concepts/digital-inputs.html" data-part="../components/push-button.html">push button</a>: one leg to a <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> set to <a class="term" href="../dictionary.html#input-pullup" data-note="The setting that switches on a pin&#x27;s built-in pull-up resistor." data-more="../concepts/digital-inputs.html" data-part="">INPUT_PULLUP</a>, the other to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>.</p>
+<h2>Code to start with</h2><pre><code>void setup() {
+  pinMode(2, INPUT_PULLUP);
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  bool upright = digitalRead(2) == LOW;
+  digitalWrite(13, upright);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Continuity mode beeps when it stands up and stops when you tip it.</p>
+<h2>Common mistakes</h2>
+<ul><li>Expecting an angle.</li><li>Using it on something that shakes, because the ball bounces.</li><li>INPUT without a <a class="term" href="../dictionary.html#pull-up-resistor" data-note="A resistor that gently holds a pin HIGH until something pulls it LOW." data-more="../concepts/digital-inputs.html" data-part="">pull-up</a>.</li></ul>
+<h2>In the real world</h2>
+<p>Old versions used a drop of mercury. Space heaters use tilt switches to turn off if they fall over.</p>
+<h2>Try this</h2>
+<p>Wait until the switch has been tipped for two full seconds before you believe it.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/tilt.html">A switch that feels gravity</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<nav class="pager"><a href="push-button.html">Previous: Push button</a><a href="potentiometer.html">Next: Potentiometer</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

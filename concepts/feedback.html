@@ -9,20 +9,22 @@
 </head>
 <body data-root="..">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Concepts</a></p>
 <h1 class="page">Feedback: measure, compare, correct</h1>
 <p class="ask">A machine that checks its own result can fix its own mistakes.</p>
-<p>In the shower you feel the water, turn the tap, and feel it again. That loop of measuring, comparing and correcting is <a class="term" href="../dictionary.html#feedback" data-note="Using the result you measured to decide what to do next." data-more="../concepts/feedback.html">feedback</a>. It runs thermostats, cruise control and drones.</p><p>Two thresholds help. Switch the fan on at 27° and off at 25°, and it won&#x27;t flicker around a single number. That gap is called <a class="term" href="../dictionary.html#hysteresis" data-note="Using one level to switch on and a different one to switch off, so things don&#x27;t flicker." data-more="../concepts/feedback.html">hysteresis</a>.</p>
+<p>In the shower you feel the water, turn the tap, and feel it again. That loop of measuring, comparing and correcting is <a class="term" href="../dictionary.html#feedback" data-note="Using the result you measured to decide what to do next." data-more="../concepts/feedback.html" data-part="">feedback</a>. It runs thermostats, cruise control and drones.</p><p>Two thresholds help. Switch the fan on at 27° and off at 25°, and it won&#x27;t flicker around a single number. That gap is called <a class="term" href="../dictionary.html#hysteresis" data-note="Using one level to switch on and a different one to switch off, so things don&#x27;t flicker." data-more="../concepts/feedback.html" data-part="">hysteresis</a>.</p>
 <p class="formula">correction = gain × (target − measured)</p>
 <h2>Try it</h2>
 <div class="calc" id="calc"></div>
 <h2>Where the comparison breaks down</h2>
 <p>Pipes take time to respond, and so do machines. React too strongly to old news and you overshoot.</p>
 <h2>Watch out</h2>
-<p class="safe">More <a class="term" href="../dictionary.html#gain" data-note="How strongly a system reacts to an error." data-more="../concepts/feedback.html">gain</a> isn&#x27;t always better. Too much makes the system swing back and forth.</p>
+<p class="safe">More <a class="term" href="../dictionary.html#gain" data-note="How strongly a system reacts to an error." data-more="../concepts/feedback.html" data-part="">gain</a> isn&#x27;t always better. Too much makes the system swing back and forth.</p>
+<h2>Parts that use it</h2>
+<ul><li><a href="../components/mpu-6500.html">MPU-6500 motion sensor</a></li><li><a href="../components/servo.html">SG90 servo</a></li></ul>
 <h2>See it working</h2>
 <ul><li><a href="../ideas/servo.html">Point to an exact angle</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
 </div></div>

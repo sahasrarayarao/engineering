@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive buzzer: what it is and how to use it</title>
+<meta name="description" content="A tiny speaker that plays whatever frequency you send it.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, things that make sound</p>
+<h1 class="page">Passive buzzer</h1>
+<p class="ask">A tiny speaker that plays whatever frequency you send it.</p>
+<div class="portrait"><svg viewBox="-12 -24 120 161" style="max-width:120px" role="img" aria-label="Drawing of the Passive buzzer"><svg width="96.4" height="113.4" viewBox="0 0 17 20"  overflow="visible">
+      <path d="m7.23 16.5v3.5" fill="none" stroke="#000" stroke-width=".5"/>
+      <path d="m9.77 16.5v3.5" fill="#f00" stroke="#f00" stroke-width=".5"/>
+      <g stroke="#000">
+        <g>
+          <ellipse cx="8.5" cy="8.5" rx="8.15" ry="8.15" fill="#1a1a1a" stroke-width=".7"/>
+          <circle cx="8.5" cy="8.5" r="6.3472" fill="none" stroke-width=".3" style="paint-order:normal"/>
+          <circle cx="8.5" cy="8.5" r="4.3488" fill="none" stroke-width=".3" style="paint-order:normal"/>
+        </g>
+        <circle cx="8.5" cy="8.5" r="1.3744" fill="#ccc" stroke-width=".25"/>
+      </g>
+    </svg></svg></div>
+<p>It has no <a class="term" href="../dictionary.html#oscillator" data-note="A circuit that repeats the same signal over and over." data-more="../concepts/sound-and-frequency.html" data-part="">oscillator</a>, so it stays silent on a steady <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a>. Switch the <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> fast and it plays that <a class="term" href="../dictionary.html#frequency" data-note="How many times something repeats each second. Measured in hertz." data-more="../concepts/sound-and-frequency.html" data-part="">frequency</a>, so you can make tunes.</p>
+<h2>How to recognize it</h2>
+<p>Like the <a class="term" href="../dictionary.html#active-buzzer" data-note="A buzzer that makes its own tone as soon as it has power." data-more="../concepts/sound-and-frequency.html" data-part="../components/active-buzzer.html">active buzzer</a>, but from below you can see a green circuit board.</p>
+<h2>What's inside</h2>
+<p>A <a class="term" href="../dictionary.html#coil" data-note="Wire wound in loops. Current through it makes a magnetic field." data-more="../concepts/motor-drivers.html" data-part="">coil</a>, a <a class="term" href="../dictionary.html#electromagnet" data-note="A magnet made by current in a coil. Switch the current off and the pull stops." data-more="../concepts/motor-drivers.html" data-part="">magnet</a> and a thin metal disc. Each change in the voltage moves the disc once. Do that 440 times a second and you hear the note A.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either leg</td><td>A digital pin</td></tr><tr><td>The other leg</td><td>Ground</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Resistance</td><td>often only about 16 Ω, so a resistor is wise</td></tr><tr><td>Loudest range</td><td>roughly 2 to 5 kHz</td></tr><tr><td>The note A</td><td>440 Hz</td></tr><tr><td>One octave up</td><td>double the frequency</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>One leg to a <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html" data-part="">digital</a> pin through about 100 Ω, the other to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>. The <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a> keeps the <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> inside what a pin can give.</p>
+<h2>Code to start with</h2><pre><code>void setup() {
+  tone(8, 262, 400); delay(450);   // C
+  tone(8, 330, 400); delay(450);   // E
+  tone(8, 392, 400);               // G
+}
+void loop() {}</code></pre>
+<h2>Is it working?</h2>
+<p>On 5 V it clicks once. With tone() it sings.</p>
+<h2>Common mistakes</h2>
+<ul><li>Wondering why digitalWrite(<a class="term" href="../dictionary.html#high" data-note="The &quot;on&quot; level of a digital pin, about 5 volts on the UNO." data-more="../concepts/digital-inputs.html" data-part="">HIGH</a>) is silent.</li><li>Wiring it with no resistor.</li><li>Using tone() and <a class="term" href="../dictionary.html#pwm" data-note="Pulse-width modulation: switching quickly on and off to control the average power." data-more="../concepts/pwm.html" data-part="">PWM</a> on pins 3 or 11 at once, because they share a timer.</li></ul>
+<h2>In the real world</h2>
+<p>Musical cards, toys and the beeps on a car&#x27;s dashboard.</p>
+<h2>Try this</h2>
+<p>Sweep slowly from 100 <a class="term" href="../dictionary.html#hertz" data-note="Times per second. 1 Hz is once a second." data-more="../concepts/sound-and-frequency.html" data-part="">Hz</a> to 10 kHz. Where is it loudest? That&#x27;s its resonance.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/passive-buzzer.html">Play a tune with square waves</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/sound-and-frequency.html">Sound and frequency</a>: A note is a push repeated many times a second.</li></ul>
+<nav class="pager"><a href="active-buzzer.html">Previous: Active buzzer</a><a href="photoresistor.html">Next: Photoresistor</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -9,20 +9,22 @@
 </head>
 <body data-root="..">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Concepts</a></p>
 <h1 class="page">Serial: sending text down a wire</h1>
 <p class="ask">Two devices agree on a speed, then send bits one after another.</p>
-<p>Imagine tapping a message through a wall. It works only if you both agree how long each tap lasts. That agreed speed is the <a class="term" href="../dictionary.html#baud-rate" data-note="The speed of a serial connection. Both sides must use the same one." data-more="../concepts/serial.html">baud rate</a>.</p><p>Each character travels as 10 <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html">bits</a>: a start bit, 8 bits of data and a stop bit.</p>
+<p>Imagine tapping a message through a wall. It works only if you both agree how long each tap lasts. That agreed speed is the <a class="term" href="../dictionary.html#baud-rate" data-note="The speed of a serial connection. Both sides must use the same one." data-more="../concepts/serial.html" data-part="">baud rate</a>.</p><p>Each character travels as 10 <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html" data-part="">bits</a>: a start bit, 8 bits of data and a stop bit.</p>
 <p class="formula">characters per second = baud rate ÷ 10</p>
 <h2>Try it</h2>
 <div class="calc" id="calc"></div>
 <h2>Where the comparison breaks down</h2>
 <p>Tapping needs one listener at a time. Serial sends and receives at once, on two separate wires.</p>
 <h2>Watch out</h2>
-<p class="safe">Garbage on the screen almost always means that the two baud rates don&#x27;t match. Leave <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pins</a> 0 and 1 free, because USB serial uses them.</p>
+<p class="safe">Garbage on the screen almost always means that the two baud rates don&#x27;t match. Leave <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> 0 and 1 free, because USB serial uses them.</p>
+<h2>Parts that use it</h2>
+<ul><li><a href="../components/uno.html">UNO R3 board</a></li></ul>
 <h2>See it working</h2>
 <ul><li><a href="../ideas/serial.html">Make the board talk to you</a></li><li><a href="../ideas/dht.html">A tiny weather station</a></li><li><a href="../ideas/serial-lights.html">Control lights by typing</a></li></ul>
 </div></div>

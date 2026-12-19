@@ -1,9 +1,13 @@
-"""Builds the idea, concept, project and dictionary pages from the text files in src/.
+"""Builds the idea, component, concept, project and dictionary pages from the text files in src/.
 
-Edit src/ideas.txt, src/concepts.txt or src/notes.txt, then run:  python build.py
+Edit a file in src/, then run:  python build.py
+The wiring pictures are in diagrams/. To change one, edit tools/circuits.py and run:  python tools/draw.py
 Progress is not stored here. It comes live from the Google Sheet (see assets/progress.js).
 """
-import html, json, pathlib, re
+import html, json, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "tools"))
+import picture
 
 ROOT = pathlib.Path(__file__).parent
 SHEET = "https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit"
@@ -20,6 +24,8 @@ def blocks(name, head):
             continue
         if line.startswith("= "):
             out.append(dict(zip(head, [p.strip() for p in line[2:].split("|")])))
+        elif line.startswith("    "):
+            out[-1]["code"] += line[4:] + "\n"
         else:
             key, value = line.split(":", 1)
             out[-1][key.strip()] = value.strip()
@@ -28,7 +34,18 @@ def blocks(name, head):
 
 ideas = blocks("ideas.txt", ["id", "level", "guide", "title"])
 concepts = blocks("concepts.txt", ["id", "title"])
+components = blocks("components.txt", ["id", "title", "group", "art"])
+split = lambda text: [x.strip() for x in text.split(";") if x.strip()]
+by_component = {c["id"]: c for c in components}
+by_art = {c["art"]: c["id"] for c in components if c["art"]}
+by_art.update({"led-green": "led", "r1k": "resistor", "r10k": "resistor", "buzzer": ""})
+for c in components:
+    c["names"], c["concepts"] = split(c["names"]), split(c["concepts"])
+wiring = json.loads((ROOT / "diagrams/wires.json").read_text(encoding="utf-8"))
 by_concept = {c["id"]: c for c in concepts}
+for c in components:
+    for u in c["concepts"]:
+        assert u in by_concept, f"{c['id']} uses unknown concept {u}"
 for i in ideas:
     i["uses"] = [u.strip() for u in i["uses"].split(";")]
     for u in i["uses"]:
@@ -42,6 +59,17 @@ for line in (ROOT / "src/notes.txt").read_text(encoding="utf-8").splitlines():
         assert not concept or concept in by_concept, f"{names[0]}: unknown concept {concept}"
         notes.append(dict(names=names, concept=concept, meaning=meaning,
                           slug=re.sub(r"[^a-z0-9]+", "-", names[0].lower()).strip("-")))
+# Every component is a dictionary word too.
+known = {n.lower(): note for note in notes for n in note["names"]}
+for c in components:
+    found = [known[n.lower()] for n in c["names"] if n.lower() in known]
+    for note in found:
+        note.setdefault("component", c["id"])
+    fresh = [n for n in c["names"] if n.lower() not in known]
+    if not found:
+        notes.append(dict(names=fresh, concept=c["concepts"][0], meaning=c["one"], slug=c["id"], component=c["id"]))
+    else:
+        found[0]["names"] = found[0]["names"] + fresh
 spelling = {n: note for note in notes for n in note["names"]}
 # Short capital names such as LOW or CS must match exactly; ordinary words match in any case.
 exact = {n for n in spelling if re.search(r"[A-Z]{2}|µ|_", n) or n in ("mA", "Hz")}
@@ -63,10 +91,68 @@ class Text:
                 continue
             self.seen.add(note["slug"])
             more = f"{self.root}/concepts/{note['concept']}.html" if note["concept"] else ""
+            part = f"{self.root}/components/{note['component']}.html" if note.get("component") else ""
             out += [esc(text[pos:m.start()]), f'<a class="term" href="{self.root}/dictionary.html#{note["slug"]}" '
-                    f'data-note="{esc(note["meaning"])}" data-more="{more}">{esc(m[0])}</a>']
+                    f'data-note="{esc(note["meaning"])}" data-more="{more}" data-part="{part}">{esc(m[0])}</a>']
             pos = m.end()
         return "".join(out) + esc(text[pos:])
+
+
+def link_parts(text, root):
+    """Links the name of each component straight to its page."""
+    out, pos = [], 0
+    for m in part_pattern.finditer(text):
+        out += [esc(text[pos:m.start()]), f'<a href="{root}/components/{part_names[m[0].lower()]}.html">{esc(m[0])}</a>']
+        pos = m.end()
+    return "".join(out) + esc(text[pos:])
+
+
+part_names = {n.lower(): c["id"] for c in components for n in c["names"]}
+part_names.update({"button": "push-button", "motor": "dc-motor", "ultrasonic sensor": "hc-sr04", "usb cable": "uno", "card and key tag": "rc522", "red led": "led", "coin battery": "ds1307"})
+part_pattern = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n in sorted(part_names, key=len, reverse=True)) + r")(?![\w-])", re.I)
+for i in ideas:
+    i["components"] = list(dict.fromkeys(part_names[m[0].lower()] for m in part_pattern.finditer(i["parts"])))
+    if "uno" not in i["components"]:
+        i["components"].insert(0, "uno")
+    if "same circuit" in i["parts"]:
+        i["components"] += next(x["components"] for x in ideas if x["id"] == "shift")[1:]
+
+
+def svg(name):
+    return (ROOT / "diagrams" / f"{name}.svg").read_text(encoding="utf-8")
+
+
+def bench(i):
+    """The touchable wiring picture, the list of wires and the schematic."""
+    w, out = wiring[i["id"]], ""
+    if (ROOT / "diagrams" / f"{i['id']}-picture.svg").exists():
+        # The active and passive buzzers look the same, so the idea decides which page to open.
+        buzz = i["id"] if "buzzer" in i["id"] else ""
+        parts = {}
+        for key, kind in w["parts"].items():
+            c = by_art.get(kind) or (buzz if kind == "buzzer" else "jumper-wires" if kind == "laptop" else "breadboard" if kind.startswith("rail") else "resistor")
+            name = key.replace("_", " ")
+            title = by_component[c]["title"]
+            if kind.startswith("rail"):
+                parts[key] = dict(title="The +5V rail" if "+" in kind else "The GND rail", about="Every hole along it is connected, so use any hole you like.", page=c)
+            elif kind == "laptop":
+                parts[key] = dict(title="Your computer", about="The USB cable carries power to the UNO and text both ways.", page="")
+            elif kind == "rx":
+                parts[key] = dict(title="The mystery part", about="You don't know its value. Finding it is the project.", page=c)
+            else:
+                parts[key] = dict(title=title if kind not in ("r220", "r1k", "r10k") else {"r220": "220 Ω resistor", "r1k": "1 kΩ resistor", "r10k": "10 kΩ resistor"}[kind], about=by_component[c]["one"], page=c)
+        data = json.dumps(dict(wires=w["wires"], parts=parts, pins=w["pins"]), ensure_ascii=False).replace("</", "<\\/")
+        steps = "".join(f'<li><button type="button" data-wire="{n}">{esc(s)}</button></li>' for n, s in enumerate(w["wires"]))
+        out = f'''<div class="lab" data-bench="{i["id"]}"><div class="view">{svg(i["id"] + "-picture")}</div>
+<details><summary>All {len(w["wires"])} wires, in order</summary><ol class="steps">{steps}</ol></details>
+<script type="application/json">{data}</script></div>
+'''
+    sch = [n for n in ("", "-2") if (ROOT / "diagrams" / f"{i['id']}-schematic{n}.svg").exists()]
+    if sch:
+        intro = ("The plan as blocks. Which parts and pins go in each block is your design." if not out else
+                 "The same circuit as engineers draw it. Every ground symbol is the same point, and so is every +5V.")
+        out += f'<h2>{"The plan" if not w["wires"] else "The schematic"}</h2><p>{intro}</p>' + "".join(f'<div class="paper">{svg(i["id"] + "-schematic" + n)}</div>' for n in sch)
+    return out
 
 
 def page(path, title, desc, body, root, scripts=()):
@@ -82,7 +168,7 @@ def page(path, title, desc, body, root, scripts=()):
 </head>
 <body data-root="{root}">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="{root}/index.html">Engineering</a><a href="{root}/ideas/index.html">Ideas</a><a href="{root}/projects/index.html">Projects</a><a href="{root}/concepts/index.html">Concepts</a><a href="{root}/dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="{root}/index.html">Engineering</a><a href="{root}/ideas/index.html">Ideas</a><a href="{root}/projects/index.html">Projects</a><a href="{root}/components/index.html">Components</a><a href="{root}/concepts/index.html">Concepts</a><a href="{root}/dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 {body.strip()}
 </main>
@@ -102,15 +188,15 @@ for n, i in enumerate(ideas):
     before = f'<a href="{ideas[n-1]["id"]}.html">Previous: {esc(ideas[n-1]["title"])}</a>' if n else ""
     after = f'<a href="{ideas[n+1]["id"]}.html">Next: {esc(ideas[n+1]["title"])}</a>' if n + 1 < len(ideas) else ""
     how, ask = t(i["how"]), esc(i["ask"])
-    parts = "".join(f"<li>{t(p.strip())}</li>" for p in i["parts"].split(";"))
+    parts = "".join(f"<li>{link_parts(p.strip(), '..')}</li>" for p in i["parts"].split(";"))
     pins = [p.split(">", 1) for p in i["pins"].split(";") if ">" in p]
     if pins:
-        wiring = "<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody>" + "".join(
+        pin_table = "<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody>" + "".join(
             f"<tr><td>{esc(a.strip())}</td><td>{t(b.strip())}</td></tr>" for a, b in pins) + "</tbody></table>"
     else:
-        wiring = f"<p>{esc(i['pins'][:1].upper() + i['pins'][1:] + '.') if i['pins'] else 'No wiring. Plug in the USB cable.'}</p>"
+        pin_table = f"<p>{esc(i['pins'][:1].upper() + i['pins'][1:] + '.') if i['pins'] else 'No wiring. Plug in the USB cable.'}</p>"
     source = ("<p>This one is not in the kit's guides. Design it yourself.</p>" if i["guide"] == "own" else
-              f"<p>The wiring diagram and program are in lesson {i['guide']} of the <a href=\"{KIT}\">ELEGOO kit download</a> (500 MB).</p>")
+              f"<p>The example program is in lesson {i['guide']} of the <a href=\"{KIT}\">ELEGOO kit download</a> (500 MB).</p>")
     body = f'''<div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Ideas</a>, number {n+1} of {len(ideas)}</p>
 <h1 class="page">{esc(i["title"])}</h1>
@@ -121,7 +207,11 @@ for n, i in enumerate(ideas):
 <h2>What you need</h2>
 <ul>{parts}</ul>
 <h2>Wiring</h2>
-{wiring}
+</div>
+{bench(i)}
+<div class="text">
+<h2>Pins used</h2>
+{pin_table}
 {source}
 {f'<p class="safe">{t(i["careful"])}</p>' if i.get("careful") else ""}
 <h2>Do the experiment</h2>
@@ -132,7 +222,7 @@ for n, i in enumerate(ideas):
 <p class="mark" data-mark="{i["id"]}"><a href="{SHEET}#gid=0&amp;range=C{n+2}">Sahasra: mark this as done</a></p>
 <nav class="pager">{before}{after}</nav>
 </div></div>'''
-    page(f"ideas/{i['id']}.html", f"{i['title']}: electronics idea", i["ask"], body, "..")
+    page(f"ideas/{i['id']}.html", f"{i['title']}: electronics idea", i["ask"], body, "..", ("sims", "bench") if "data-bench" in body else ())
 
 page("ideas/index.html", "Ideas: 36 electronics experiments", "Electronics experiments from simplest to hardest.", f'''<div class="wrap">
 <h1 class="page">Ideas</h1>
@@ -172,6 +262,8 @@ for c in concepts:
 <p>{t(c["breaks"])}</p>
 <h2>Watch out</h2>
 <p class="safe">{t(c["trap"])}</p>
+<h2>Parts that use it</h2>
+<ul>{"".join(f'<li><a href="../components/{p["id"]}.html">{esc(p["title"])}</a></li>' for p in components if c["id"] in p["concepts"])}</ul>
 <h2>See it working</h2>
 <ul>{"".join(f'<li><a href="../ideas/{i["id"]}.html">{esc(i["title"])}</a></li>' for i in used)}</ul>
 </div></div>
@@ -184,8 +276,76 @@ page("concepts/index.html", "Concepts: electronics in plain words", "The ideas b
 {"".join(f'<li><h3><a href="{c["id"]}.html">{esc(c["title"])}</a></h3><p>{esc(c["gist"])}</p></li>' for c in concepts)}
 </ul></div>''', "..")
 
+# One page for each component
+def table(text, head):
+    return f"<div class='scroll'><table><thead><tr><th>{head[0]}</th><th>{head[1]}</th></tr></thead><tbody>" + "".join(
+        "<tr><td>{}</td><td>{}</td></tr>".format(*(esc(x.strip()) for x in row.split(">", 1))) for row in split(text)) + "</tbody></table></div>"
+
+
+(ROOT / "components").mkdir(exist_ok=True)
+ART_BOX = {}
+def portrait(c):
+    if not c["art"]: return ""
+    p = picture.make(c["art"])
+    return f'<div class="portrait"><svg viewBox="-12 -24 {p["w"] + 24:.0f} {p["h"] + 48:.0f}" style="max-width:{min(p["w"] + 24, 420):.0f}px" role="img" aria-label="Drawing of the {esc(c["title"])}">{p["svg"]}</svg></div>'
+
+
+groups = list(dict.fromkeys(c["group"] for c in components))
+ordered = [c for g in groups for c in components if c["group"] == g]
+for n, c in enumerate(ordered):
+    t = Text("..")
+    t.seen |= {note["slug"] for note in notes if note.get("component") == c["id"]}
+    paras = lambda text: "".join(f"<p>{t(p.strip())}</p>" for p in text.split("|"))
+    used = [i for i in ideas if c["id"] in i["components"]]
+    if c["id"] == "uno":
+        used_list = f'<p>Every one of the <a href="../ideas/index.html">{len(ideas)} ideas</a>.</p>'
+    elif used:
+        used_list = "<ul>" + "".join(f'<li><a href="../ideas/{i["id"]}.html">{esc(i["title"])}</a></li>' for i in used) + "</ul>"
+    else:
+        used_list = "<p>No idea uses it by itself yet. It works inside other parts, or you can add it to a project of your own.</p>"
+    before = f'<a href="{ordered[n-1]["id"]}.html">Previous: {esc(ordered[n-1]["title"])}</a>' if n else ""
+    after = f'<a href="{ordered[n+1]["id"]}.html">Next: {esc(ordered[n+1]["title"])}</a>' if n + 1 < len(ordered) else ""
+    page(f"components/{c['id']}.html", f"{c['title']}: what it is and how to use it", c["one"], f'''<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, {esc(c["group"].lower())}</p>
+<h1 class="page">{esc(c["title"])}</h1>
+<p class="ask">{esc(c["one"])}</p>
+{portrait(c)}
+{paras(c["what"])}
+<h2>How to recognize it</h2>
+{paras(c["spot"])}
+<h2>What's inside</h2>
+{paras(c["inside"])}
+<h2>Its connections</h2>
+{table(c["pins"], ("Leg or pin", "What it's for"))}
+<h2>Numbers to know</h2>
+{table(c["numbers"], ("What", "Typical value"))}
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+{paras(c["wire"])}
+{f'<h2>Code to start with</h2><pre><code>{esc(c["code"].strip(chr(10)))}</code></pre>' if c.get("code") else ""}
+<h2>Is it working?</h2>
+{paras(c["check"])}
+<h2>Common mistakes</h2>
+<ul>{"".join(f"<li>{t(m if m.endswith('.') else m + '.')}</li>" for m in split(c["mistakes"]))}</ul>
+<h2>In the real world</h2>
+{paras(c["world"])}
+<h2>Try this</h2>
+{paras(c["try"])}
+<h2>Ideas that use it</h2>
+{used_list}
+<h2>Concepts behind it</h2>
+<ul>{"".join(f'<li><a href="../concepts/{u}.html">{esc(by_concept[u]["title"])}</a>: {esc(by_concept[u]["gist"])}</li>' for u in c["concepts"])}</ul>
+<nav class="pager">{before}{after}</nav>
+</div></div>''', "..")
+
+page("components/index.html", "Components: every part explained", "Every electronic part in the kit, explained in detail.", f'''<div class="wrap">
+<h1 class="page">Components</h1>
+<p class="text">{len(components)} parts explained: what each one does, what's inside, how to wire it, how to test it, and the mistakes everyone makes once.</p>
+''' + "".join(f'<section><h2>{esc(g)}</h2><ul class="list">' + "".join(f'<li><h3><a href="{c["id"]}.html">{esc(c["title"])}</a></h3><p>{esc(c["one"])}</p></li>' for c in components if c["group"] == g) + "</ul></section>\n" for g in groups) + '<p class="small">Many part drawings come from the open source <a href="https://github.com/wokwi/wokwi-elements">wokwi-elements</a> (<a href="../tools/LICENSE-wokwi-elements.txt">MIT license</a>). The schematics are drawn with <a href="https://github.com/cdelker/schemdraw">schemdraw</a>.</p></div>', "..")
+
 entries = "".join(f'<dt id="{n["slug"]}">{esc(n["names"][0])}</dt><dd>{esc(n["meaning"])}' +
-                  (f' <a href="concepts/{n["concept"]}.html">{esc(by_concept[n["concept"]]["title"])}</a>' if n["concept"] else "") + "</dd>\n"
+                  (f' <a href="concepts/{n["concept"]}.html">{esc(by_concept[n["concept"]]["title"])}</a>' if n["concept"] else "") +
+                  (f' <a href="components/{n["component"]}.html">About the part</a>' if n.get("component") else "") + "</dd>\n"
                   for n in sorted(notes, key=lambda n: n["names"][0].lower()))
 page("dictionary.html", "Plain-words dictionary of electronics", f"{len(notes)} electronics terms in plain words.", f'''<div class="wrap"><div class="text">
 <h1 class="page">Plain-words dictionary</h1>
@@ -209,7 +369,8 @@ page("index.html", "Sahasra Rayarao: electrical engineering", "Simple, hands-on 
 <div data-has-finished hidden><h2>Finished projects</h2><ul class="list" data-finished="3"></ul><p><a href="projects/index.html">See all finished projects</a></p></div>
 <h2>Understand it</h2>
 <ul class="list">
+<li><h3><a href="components/index.html">Components</a></h3><p>{len(components)} parts explained in detail: what's inside, how to wire them and how to test them.</p></li>
 <li><h3><a href="concepts/index.html">Concepts</a></h3><p>{len(concepts)} ideas explained with everyday comparisons and sliders.</p></li>
 <li><h3><a href="dictionary.html">Dictionary</a></h3><p>{len(notes)} technical terms in plain words.</p></li>
 </ul></div>''', ".", ("led",))
-print(f"{len(ideas)} ideas, {len(concepts)} concepts, {len(notes)} terms")
+print(f"{len(ideas)} ideas, {len(components)} components, {len(concepts)} concepts, {len(notes)} terms")

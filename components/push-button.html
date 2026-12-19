@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push button: what it is and how to use it</title>
+<meta name="description" content="A switch that connects only while you press it.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
+<h1 class="page">Push button</h1>
+<p class="ask">A switch that connects only while you press it.</p>
+<div class="portrait"><svg viewBox="-12 -24 125 116" style="max-width:125px" role="img" aria-label="Drawing of the Push button"><svg width="100.9" height="68.0" viewBox="-3 0 18 12"  overflow="visible">
+      <defs>
+        <linearGradient x1="0" x2="1" y1="0" y2="1" id="button-grad-up-pushbutton0">
+          <stop stop-color="#ffffff" offset="0"/>
+          <stop offset="0.3" stop-color="red"/>
+          <stop offset="0.5" stop-color="red"/>
+          <stop offset="1"/>
+        </linearGradient>
+        <linearGradient x1="1" x2="0" y1="1" y2="0" id="button-grad-down-pushbutton0">
+          <stop stop-color="#ffffff" offset="0"/>
+          <stop offset="0.3" stop-color="red"/>
+          <stop offset="0.5" stop-color="red"/>
+          <stop offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="12" height="12" rx=".44" ry=".44" fill="#464646"/>
+      <rect x=".75" y=".75" width="10.5" height="10.5" rx=".211" ry=".211" fill="#eaeaea"/>
+      
+      <g fill="#1b1b1">
+        <circle cx="1.767" cy="1.7916" r=".37"/>
+        <circle cx="10.161" cy="1.7916" r=".37"/>
+        <circle cx="10.161" cy="10.197" r=".37"/>
+        <circle cx="1.767" cy="10.197" r=".37"/>
+      </g>
+      <g fill="#999" stroke-width="1.0154">
+        <path d="m12.365 2.426c0.06012 0 0.10849 0.0469 0.1085 0.10522v0.38698h2.2173c0.12023 0 0.217 0.0938 0.217 0.21045v0.50721c0 0.1166-0.09677 0.21045-0.217 0.21045h-2.2173v0.40101c0 0.0583-0.0484 0.10528-0.1085 0.10528h-0.36835v-1.9266z"/>
+        <path d="m12.365 7.5c0.06012 0 0.10849 0.0469 0.1085 0.10522v0.38698h2.2173c0.12023 0 0.217 0.0938 0.217 0.21045v0.50721c0 0.1166-0.09677 0.21045-0.217 0.21045h-2.2173v0.40101c0 0.0583-0.0484 0.10528-0.1085 0.10528h-0.36835v-1.9266z"/>
+        <path d="m-0.35085 4.3526c-0.06012 0-0.10849-0.0469-0.1085-0.10522v-0.38698h-2.2173c-0.12023 0-0.217-0.0938-0.217-0.21045v-0.50721c0-0.1166 0.09677-0.21045 0.217-0.21045h2.2173v-0.40101c0-0.0583 0.0484-0.10528 0.1085-0.10528h0.36835v1.9266z"/>
+        <path d="m-0.35085 9.4266c-0.06012 0-0.10849-0.0469-0.1085-0.10522v-0.38698h-2.2173c-0.12023 0-0.217-0.0938-0.217-0.21045v-0.50721c0-0.1166 0.09677-0.21045 0.217-0.21045h2.2173v-0.40101c0-0.0583 0.0484-0.10528 0.1085-0.10528h0.36835v1.9266z"/>
+      </g>
+      <g class="clickable-element">
+        <circle cx="6" cy="6" r="3.822" fill="url(#button-grad-up-pushbutton0)"/>
+        <circle class="button-active-circle" opacity="0" cx="6" cy="6" r="3.822" fill="url(#button-grad-down-pushbutton0)"/>
+        <circle cx="6" cy="6" r="2.9" stroke="#2f2f2f" stroke-opacity=".47" stroke-width=".08" fill="red"/>
+      </g>
+    </svg></svg></div>
+<p>Pressing it joins two pieces of metal. Letting go separates them. The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> finds out by looking at the <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> on a <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>.</p>
+<h2>How to recognize it</h2>
+<p>A small square with a round cap and four legs.</p>
+<h2>What's inside</h2>
+<p>A springy metal dome sits over the contacts. Press, and it snaps flat and bridges them.</p><p>The four legs are really two pairs. The legs of a pair are always connected, so you only need one leg from each pair.</p><p>When the metal lands, it bounces. For a few thousandths of a second it makes and breaks contact many times, and a fast program counts each one.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Leg 1 and its twin</td><td>One side of the switch</td></tr><tr><td>Leg 2 and its twin</td><td>The other side</td></tr><tr><td>Safe choice</td><td>Two legs diagonally across from each other</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Bounce time</td><td>usually 1 to 10 ms</td></tr><tr><td>Pull-up resistor inside the UNO</td><td>20 to 50 kΩ</td></tr><tr><td>Pin reads when pressed, with a pull-up</td><td>LOW</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>One leg to a <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html" data-part="">digital</a> pin, the diagonal leg to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>. Switch on the <a class="term" href="../dictionary.html#pull-up-resistor" data-note="A resistor that gently holds a pin HIGH until something pulls it LOW." data-more="../concepts/digital-inputs.html" data-part="">pull-up</a> in the code. No outside <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a> is needed.</p>
+<h2>Code to start with</h2><pre><code>void setup() {
+  pinMode(9, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+void loop() {
+  if (digitalRead(9) == LOW) Serial.println(&quot;pressed&quot;);
+  delay(20);               // also waits out the bounce
+}</code></pre>
+<h2>Is it working?</h2>
+<p>In continuity mode, two legs beep all the time and other pairs beep only while you press. That tells you the pairs.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using two legs that are always connected, so it looks permanently pressed.</li><li>INPUT without a pull-up, so the pin floats.</li><li>Counting one press as five because of bounce.</li></ul>
+<h2>In the real world</h2>
+<p>Keyboards, lifts, game controllers and doorbells. Safety buttons on machines often use two contacts, in case one fails.</p>
+<h2>Try this</h2>
+<p>Count presses with no <a class="term" href="../dictionary.html#debouncing" data-note="Ignoring the quick false presses that metal contacts make when they touch." data-more="../concepts/digital-inputs.html" data-part="">debouncing</a>. Press 50 times and see what number the UNO got.</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/buttons.html">One button on, one button off</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li></ul>
+<nav class="pager"><a href="transistor.html">Previous: Transistor</a><a href="tilt-switch.html">Next: Tilt ball switch</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

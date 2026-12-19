@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HC-SR04 distance sensor: what it is and how to use it</title>
+<meta name="description" content="A sensor that measures distance by timing an echo.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, sensors</p>
+<h1 class="page">HC-SR04 distance sensor</h1>
+<p class="ask">A sensor that measures distance by timing an echo.</p>
+<div class="portrait"><svg viewBox="-12 -24 279 190" style="max-width:279px" role="img" aria-label="Drawing of the HC-SR04 distance sensor"><svg width="255.1" height="141.7" viewBox="0 0 45 25" font-family="monospace" overflow="visible">
+        <defs>
+          <pattern patternUnits="userSpaceOnUse" width="2" height="2" id="sonar-checkerboard">
+            <path d="M0 0h1v1H0zM1 1h1v1H1z"/>
+          </pattern>
+          <radialGradient id="sonar-grad1" cx="8.96" cy="10.04" r="3.58" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#777" offset="0"/>
+            <stop stop-color="#b9b9b9" offset="1"/>
+          </radialGradient>
+          <g id="sonar-sensor-unit">
+            <circle cx="8.98" cy="10" r="8.61" fill="#dcdcdc"/>
+            <circle cx="8.98" cy="10" r="7.17" fill="#222"/>
+            <circle cx="8.98" cy="10" r="5.53" fill="#777" fill-opacity=".992"/>
+            <circle cx="8.98" cy="10" r="3.59" fill="url(#sonar-grad1)"/>
+            <circle cx="8.99" cy="10" r=".277" fill="#777" fill-opacity=".818"/>
+            <circle cx="8.98" cy="10" r="5.53" fill="url(#sonar-checkerboard)" opacity=".397"/>
+          </g>
+        </defs>
+        <path d="M0 0v20.948h45V0zm1.422.464a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1zm41.956 0a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1zM1.422 18.484a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1zm41.956 0a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1z" fill="#456f93"/>
+        <path d="M15.293 5.888l2.934-2.934v3.124l2.944 2.943v10.143M23.269 19.037v-2.473l-.966-.965v-12.5l2.577 1.488 4.741 4.741" fill="none" stroke="#355a7c" stroke-width=".858"/>
+        <use xlink:href="#sonar-sensor-unit"/>
+        <use xlink:href="#sonar-sensor-unit" x="27.12"/>
+        <g fill="none" stroke="#505132" stroke-width=".368">
+          <circle cx="43.4" cy="1.46" r="1"/>
+          <circle cx="43.4" cy="19.5" r="1"/>
+          <circle cx="1.43" cy="1.46" r="1"/>
+          <circle cx="1.43" cy="19.5" r="1"/>
+        </g>
+        <rect ry="2.07" y=".626" x="17.111" height="4.139" width="10.272" fill="#878787" stroke="#424242" stroke-width=".368"/>
+        <g fill="black">
+          <rect x="17.87" y="18" ry=".568" width="2.25" height="2.271"/>
+          <rect x="20.41" y="18" ry=".568" width="2.25" height="2.271"/>
+          <rect x="22.95" y="18" ry=".568" width="2.25" height="2.271"/>
+          <rect x="25.49" y="18" ry=".568" width="2.25" height="2.271"/>
+        </g>
+        <g fill="#ccc" stroke-linecap="round" stroke-width=".21">
+          <rect x="18.61" y="19" width=".75" height="7" rx=".2"/>
+          <rect x="21.15" y="19" width=".75" height="7" rx=".2"/>
+          <rect x="23.69" y="19" width=".75" height="7" rx=".2"/>
+          <rect x="26.23" y="19" width=".75" height="7" rx=".2"/>
+        </g>
+        <text font-weight="400" font-size="2.2" fill="#e6e6e6" stroke-width=".055">
+          <tspan y="8" x="17.6">HC-SR04</tspan>
+        </text>
+        <text transform="rotate(-90)" font-weight="400" font-size="1.55" fill="#e6e6e6" stroke-width=".039">
+          <tspan x="-17.591" y="19.561">VCC</tspan>
+          <tspan x="-17.591" y="22.101">TRIG</tspan>
+          <tspan x="-17.591" y="24.641">ECHO</tspan>
+          <tspan x="-17.591" y="27.181">GND</tspan>
+        </text>
+      </svg></svg></div>
+<p>It shouts a sound too high for you to hear and listens for it to come back. Sound takes about 29 <a class="term" href="../dictionary.html#microseconds" data-note="Millionths of a second." data-more="" data-part="">µs</a> for each centimeter, so the time tells you the distance.</p>
+<h2>How to recognize it</h2>
+<p>A blue board with two silver cylinders like eyes, and four <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>.</p>
+<h2>What's inside</h2>
+<p>One eye is a speaker, marked T. The other is a microphone, marked R. A 10 µs <a class="term" href="../dictionary.html#pulse" data-note="A signal that goes on for a short time and then off." data-more="../concepts/servo-control.html" data-part="">pulse</a> on Trig makes it send eight waves at 40 kHz. <a class="term" href="../dictionary.html#echo" data-note="Sound that bounced off something and came back." data-more="../concepts/time-of-flight.html" data-part="">Echo</a> then goes <a class="term" href="../dictionary.html#high" data-note="The &quot;on&quot; level of a digital pin, about 5 volts on the UNO." data-more="../concepts/digital-inputs.html" data-part="">HIGH</a>, and stays HIGH until the sound returns.</p>
+<h2>Its connections</h2>
+<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td></tr><tr><td>Trig</td><td>A 10 µs pulse from the UNO starts it</td></tr><tr><td>Echo</td><td>HIGH for as long as the sound travelled</td></tr><tr><td>GND</td><td>Ground</td></tr></tbody></table></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Range</td><td>2 to about 400 cm</td></tr><tr><td>Sound frequency</td><td>40 kHz. You hear up to about 20 kHz</td></tr><tr><td>Cone of view</td><td>about 15°</td></tr><tr><td>Best step</td><td>about 3 mm</td></tr><tr><td>Wait between shouts</td><td>60 ms</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>Straight to the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> with four wires. Keep the space around the eyes clear.</p>
+<h2>Code to start with</h2><pre><code>void setup() { pinMode(11, OUTPUT); pinMode(12, INPUT); Serial.begin(9600); }
+void loop() {
+  digitalWrite(11, LOW);  delayMicroseconds(2);
+  digitalWrite(11, HIGH); delayMicroseconds(10);
+  digitalWrite(11, LOW);
+  long t = pulseIn(12, HIGH, 30000);      // give up after 30 ms
+  Serial.println(t * 0.0343 / 2);         // cm, there and back
+  delay(60);
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Point it at a wall with a ruler beside it. At 20 cm you should read within a centimeter.</p>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting to halve the time.</li><li>Pointing it at a curtain, which swallows the sound, or at a slanted surface, which sends it elsewhere.</li><li>Reading too often and hearing the previous echo.</li><li>Treating 0 as &quot;very close&quot;. It means no echo.</li></ul>
+<h2>In the real world</h2>
+<p>Parking <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensors</a> in cars. Bats and dolphins worked it out long before us.</p>
+<h2>Try this</h2>
+<p>Take 100 readings of the same wall. Plot them. How wide is the spread?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/ultrasonic.html">Measure distance with an echo</a></li><li><a href="../ideas/sound-ruler.html">Sound Ruler</a></li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/time-of-flight.html">Measuring with an echo</a>: If you know the speed and the time, you know the distance.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<nav class="pager"><a href="hc-sr501.html">Previous: HC-SR501 motion sensor</a><a href="dht11.html">Next: DHT11 temperature and humidity sensor</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

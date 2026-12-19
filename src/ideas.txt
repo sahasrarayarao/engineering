@@ -239,7 +239,7 @@ predict: Write the pattern for 4 before you look at the code.
 measure: Check all ten digits, and note any bar in the wrong place.
 done: It counts down from 9 to 0.
 twist: Add the letters A to F and count in hexadecimal.
-careful: The program is for a common cathode display. On a common anode one, every 1 and 0 is swapped.
+careful: The guide's drawing uses pins 2, 3 and 4, but its program uses 8, 9 and 10, as shown here. The program is for a common cathode display. On a common anode one, every 1 and 0 is swapped.
 uses: binary-and-shift-registers; ohms-law
 
 = motor | 4 | 2.19 | Spin a fan both ways
@@ -251,7 +251,7 @@ predict: The lowest PWM value that will start the fan from rest.
 measure: That value, then the lowest value that keeps it spinning. Why are they different?
 done: The fan speeds up, slows down and reverses on command.
 twist: Control the speed and direction with the joystick.
-careful: Never connect the motor straight to a UNO pin. Set the power module's jumpers to 5V. Keep fingers and hair away from the blade.
+careful: Never connect the motor straight to a UNO pin. The guide's drawing leaves out the L293D's pin 16 (VSS), but the datasheet says it needs 5V. Set the power module's jumpers to 5V. Keep fingers and hair away from the blade.
 uses: motor-drivers; pwm
 
 = relay | 4 | 3.5 | A switch that clicks by itself
@@ -263,13 +263,13 @@ predict: How many times a second could it click?
 measure: The coil's resistance, then work out its current at 5 V.
 done: Your program switches the fan through the relay, and you can trace both separate circuits with your finger.
 twist: Compare the relay with a transistor for speed, noise and wear.
-careful: Low voltage only. Never connect this relay to a wall outlet.
+careful: Low voltage only. Never connect this relay to a wall outlet. Find the NO and NC legs with a multimeter's beep mode before you wire the motor. The picture only shows their jobs, not their places.
 uses: motor-drivers; ohms-law
 
 = stepper | 4 | 2.20 | Turn exactly one step
 ask: How does a 3D printer move by less than a hair?
 parts: 28BYJ-48 stepper motor; ULN2003 driver board; power supply module; 9 V adapter; 6 female-to-male and 2 male-to-male wires
-pins: 8, 9, 10, 11 > IN1, IN2, IN3, IN4; GND > shared with the power module
+pins: 11, 10, 9, 8 > IN1, IN2, IN3, IN4; GND > shared with the power module
 how: A stepper motor has several coils. Switching them on in order pulls the shaft round in small, equal steps. Count the steps and you know the angle, with no sensor. About 2048 steps make one full turn.
 predict: How many steps make 90°?
 measure: Run 10 full turns, and see how far off the mark it stops.
@@ -351,7 +351,7 @@ uses: chips-talking; wireless-power
 = remote-stepper | 5 | 3.6 | Move a motor from across the room
 ask: Can you join two projects into one machine?
 parts: stepper motor; ULN2003 driver board; IR receiver; remote control; power supply module; 9 V adapter; breadboard; 10 jumper wires
-pins: 12 > IR signal; 8, 9, 10, 11 > IN1, IN2, IN3, IN4; GND > shared by everything
+pins: 12 > IR signal; 11, 10, 9, 8 > IN1, IN2, IN3, IN4; GND > shared by everything
 how: The UNO waits for a code from the remote. VOL+ turns the motor one full turn one way, and VOL− the other. Then it switches the coils off so the motor stays cool.
 predict: What happens if you press a button while the motor is moving?
 measure: The time from pressing a button to the first movement.
