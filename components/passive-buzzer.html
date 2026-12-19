@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, things that make sound</p>
 <h1 class="page">Passive buzzer</h1>
 <p class="ask">A tiny speaker that plays whatever frequency you send it.</p>
-<div class="portrait"><svg viewBox="-12 -24 120 161" style="max-width:120px" role="img" aria-label="Drawing of the Passive buzzer"><svg width="96.4" height="113.4" viewBox="0 0 17 20"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 124 165" style="max-width:200px" role="img" aria-label="Drawing of the Passive buzzer"><svg width="96.4" height="113.4" viewBox="0 0 17 20"  overflow="visible">
       <path d="m7.23 16.5v3.5" fill="none" stroke="#000" stroke-width=".5"/>
       <path d="m9.77 16.5v3.5" fill="#f00" stroke="#f00" stroke-width=".5"/>
       <g stroke="#000">
@@ -28,12 +28,13 @@
       </g>
     </svg></svg></div>
 <p>It has no <a class="term" href="../dictionary.html#oscillator" data-note="A circuit that repeats the same signal over and over." data-more="../concepts/sound-and-frequency.html" data-part="">oscillator</a>, so it stays silent on a steady <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a>. Switch the <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> fast and it plays that <a class="term" href="../dictionary.html#frequency" data-note="How many times something repeats each second. Measured in hertz." data-more="../concepts/sound-and-frequency.html" data-part="">frequency</a>, so you can make tunes.</p>
+<h2>Play with it</h2><p><a href="../ideas/passive-buzzer.html#try">Try it in a circuit: Play a tune with square waves</a></p>
 <h2>How to recognize it</h2>
 <p>Like the <a class="term" href="../dictionary.html#active-buzzer" data-note="A buzzer that makes its own tone as soon as it has power." data-more="../concepts/sound-and-frequency.html" data-part="../components/active-buzzer.html">active buzzer</a>, but from below you can see a green circuit board.</p>
 <h2>What's inside</h2>
 <p>A <a class="term" href="../dictionary.html#coil" data-note="Wire wound in loops. Current through it makes a magnetic field." data-more="../concepts/motor-drivers.html" data-part="">coil</a>, a <a class="term" href="../dictionary.html#electromagnet" data-note="A magnet made by current in a coil. Switch the current off and the pull stops." data-more="../concepts/motor-drivers.html" data-part="">magnet</a> and a thin metal disc. Each change in the voltage moves the disc once. Do that 440 times a second and you hear the note A.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either leg</td><td>A digital pin</td></tr><tr><td>The other leg</td><td>Ground</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either leg</td><td>A digital pin</td></tr><tr><td>The other leg</td><td>Ground</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Resistance</td><td>often only about 16 Ω, so a resistor is wise</td></tr><tr><td>Loudest range</td><td>roughly 2 to 5 kHz</td></tr><tr><td>The note A</td><td>440 Hz</td></tr><tr><td>One octave up</td><td>double the frequency</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -63,5 +64,6 @@ void loop() {}</code></pre>
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

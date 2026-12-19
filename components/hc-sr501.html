@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, sensors</p>
 <h1 class="page">HC-SR501 motion sensor</h1>
 <p class="ask">A sensor that notices something warm moving.</p>
-<div class="portrait"><svg viewBox="-12 -24 160 187" style="max-width:160px" role="img" aria-label="Drawing of the HC-SR501 motion sensor"><svg width="136.1" height="138.6" viewBox="0 0 90.7 92.4"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 164 191" style="max-width:200px" role="group" aria-label="Drawing of the HC-SR501 motion sensor"><svg width="136.1" height="138.6" viewBox="0 0 90.7 92.4"  overflow="visible">
         <g fill="#c6bf95">
           <path d="m54.2 91c0 0.383 0.151 0.749 0.422 1.02 0.27 0.27 0.636 0.422 1.02 0.422h1e-3c0.382 0 0.748-0.152 1.02-0.422s0.422-0.636 0.422-1.02v-26.1c0-0.234-0.189-0.423-0.423-0.423h-2.04c-0.234 0-0.423 0.189-0.423 0.423v26.1z"/>
           <path d="m44.5 91c0 0.383 0.151 0.749 0.422 1.02 0.27 0.27 0.636 0.422 1.02 0.422h1e-3c0.382 0 0.748-0.152 1.02-0.422s0.422-0.636 0.422-1.02v-26.1c0-0.234-0.189-0.423-0.423-0.423h-2.04c-0.234 0-0.423 0.189-0.423 0.423v26.1z"/>
@@ -91,14 +91,15 @@
           <tspan x="43.531" y="72.609" font-size="6.38px">D</tspan>
         </text>
         <path d="m57.9 70.8h-4.67v-0.81h4.67z" fill="#fff"/>
-      </svg></svg></div>
+      </svg><circle class="spot" data-row="0" data-name="VCC" cx="54.3" cy="138.0" r="7" tabindex="0" role="button" aria-label="Pin VCC"/><circle class="spot" data-row="1" data-name="OUT" cx="68.8" cy="138.0" r="7" tabindex="0" role="button" aria-label="Pin OUT"/><circle class="spot" data-row="2" data-name="GND" cx="83.4" cy="138.0" r="7" tabindex="0" role="button" aria-label="Pin GND"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>PIR stands for passive <a class="term" href="../dictionary.html#infrared" data-note="Light just beyond red, which eyes can&#x27;t see. Warm things give it off." data-more="../concepts/infrared-remotes.html" data-part="">infrared</a>. It sends nothing out. It watches the heat that people and animals give off, and reports a change. Sit still and it loses you.</p>
+<h2>Play with it</h2><p><a href="../ideas/motion.html#try">Try it in a circuit: Catch someone walking by</a></p>
 <h2>How to recognize it</h2>
 <p>A white dome like half a golf ball on a green board, with two orange knobs and three <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>.</p>
 <h2>What's inside</h2>
 <p>Under the dome are two heat-sensitive patches, wired to cancel each other. If the whole room warms, both change and nothing happens. If you walk past, you cross one and then the other, and the difference gives a signal.</p><p>The dome is many small lenses. They cut the room into zones, so any movement crosses an edge.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td></tr><tr><td>OUT</td><td>HIGH while it sees movement</td></tr><tr><td>GND</td><td>Ground</td></tr><tr><td>The order</td><td>Differs between boards. Lift the dome and read the labels</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td></tr><tr><td>OUT</td><td>HIGH while it sees movement</td></tr><tr><td>GND</td><td>Ground</td></tr><tr><td>The order</td><td>Differs between boards. Lift the dome and read the labels</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Supply</td><td>5 to 20 V</td></tr><tr><td>OUT when HIGH</td><td>3.3 V, which the UNO accepts</td></tr><tr><td>Range</td><td>up to about 7 m</td></tr><tr><td>Width of view</td><td>about 110°</td></tr><tr><td>Warm-up</td><td>about a minute</td></tr><tr><td>Time OUT stays HIGH</td><td>a few seconds to a few minutes, set by a knob</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -127,5 +128,6 @@ void loop() { digitalWrite(2, digitalRead(6)); }</code></pre>
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

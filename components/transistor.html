@@ -15,14 +15,16 @@
 <p class="crumb"><a href="index.html">Components</a>, basic parts</p>
 <h1 class="page">Transistor</h1>
 <p class="ask">A switch with no moving parts, worked by a small current.</p>
-
+<div class="portrait"><svg viewBox="-14 -26 138 232" style="max-width:200px" role="img" aria-label="Drawing of the Transistor"><path d="M27 88V180M55 88V180M83 88V180" stroke="#8d95a3" stroke-width="6"/><path d="M5 92V40Q5 0 55 0T105 40V92Z" fill="#22262d"/><path d="M12 88V42H98V88Z" fill="#343a44"/><text x="55.0" y="62.0" font-size="15" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >PN2222</text><text x="55.0" y="80.0" font-size="11" fill="#fff" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >flat side</text></svg></div>
 <p>A small <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> into one leg controls a much larger current through the other two. That lets a 20 <a class="term" href="../dictionary.html#ampere" data-note="The unit of current. A milliamp (mA) is a thousandth of an amp." data-more="../concepts/ohms-law.html" data-part="">mA</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> control something that needs hundreds of mA.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="transistor"></div>
 <h2>How to recognize it</h2>
 <p>A small black half-cylinder with a flat face and three legs, often printed PN2222 or S8050.</p>
 <h2>What's inside</h2>
 <p>Three layers of silicon. A little current into the middle layer, the base, opens the way from the collector to the emitter.</p><p>Billions of a related kind, called MOSFETs, make up the chip in your phone.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Base</td><td>From a pin, through about 1 kΩ</td></tr><tr><td>Collector</td><td>The minus side of the thing you control</td></tr><tr><td>Emitter</td><td>Ground</td></tr><tr><td>Which leg is which</td><td>It differs between makers. Look up the exact part number</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Base</td><td>From a pin, through about 1 kΩ</td></tr><tr><td>Collector</td><td>The minus side of the thing you control</td></tr><tr><td>Emitter</td><td>Ground</td></tr><tr><td>Which leg is which</td><td>It differs between makers. Look up the exact part number</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage between base and emitter when on</td><td>about 0.7 V</td></tr><tr><td>How much it multiplies current</td><td>often 100 to 300</td></tr><tr><td>Most current, PN2222</td><td>around 600 mA. Stay well below it</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -51,5 +53,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

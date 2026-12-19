@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, sensors</p>
 <h1 class="page">MPU-6500 motion sensor</h1>
 <p class="ask">A chip that feels tilt and turning in three directions.</p>
-<div class="portrait"><svg viewBox="-12 -24 146 140" style="max-width:146px" role="img" aria-label="Drawing of the MPU-6500 motion sensor"><svg width="122.4" height="91.8" viewBox="0 0 81.6 61.2" clip-rule="evenodd" fill-rule="evenodd" overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 150 144" style="max-width:200px" role="group" aria-label="Drawing of the MPU-6500 motion sensor"><svg width="122.4" height="91.8" viewBox="0 0 81.6 61.2" clip-rule="evenodd" fill-rule="evenodd" overflow="visible">
         <defs>
           <pattern id="mpu-pin-pattern" height="2.1" width="14" patternUnits="userSpaceOnUse">
             <path d=" m2.09 1.32c0.124 0 0.243-0.049 0.331-0.137 0.086-0.086 0.137-0.206 0.137-0.33v-0.387c0-0.124-0.050-0.242-0.137-0.33-0.087-0.087-0.207-0.137-0.331-0.137h-1.62v1.32z" fill="#f5f9f0"/>
@@ -112,14 +112,15 @@
           <tspan x="10.057" y="-63.54">GND</tspan>
           <tspan x="10.057" y="-73">VCC</tspan>
         </text>
-      </svg></svg></div>
+      </svg><circle class="spot" data-row="5" data-name="INT" cx="10.9" cy="8.7" r="7" tabindex="0" role="button" aria-label="Pin INT"/><circle class="spot" data-row="4" data-name="AD0" cx="25.3" cy="8.7" r="7" tabindex="0" role="button" aria-label="Pin AD0"/><circle class="spot" data-row="2" data-name="SDA" cx="68.4" cy="8.7" r="7" tabindex="0" role="button" aria-label="Pin SDA"/><circle class="spot" data-row="3" data-name="SCL" cx="82.8" cy="8.7" r="7" tabindex="0" role="button" aria-label="Pin SCL"/><circle class="spot" data-row="1" data-name="GND" cx="97.2" cy="8.7" r="7" tabindex="0" role="button" aria-label="Pin GND"/><circle class="spot" data-row="0" data-name="VCC" cx="111.6" cy="8.7" r="7" tabindex="0" role="button" aria-label="Pin VCC"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>It&#x27;s two <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensors</a> in one. The accelerometer feels pushes, including gravity, so it knows which way is down. The gyroscope feels how fast it&#x27;s turning.</p><p>Each has a weakness. The accelerometer is shaky, and the gyroscope slowly drifts. Together they&#x27;re good.</p>
+<h2>Play with it</h2><p><a href="../ideas/gyro.html#try">Try it in a circuit: Feel movement in three directions</a></p>
 <h2>How to recognize it</h2>
 <p>A tiny blue board with eight <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> and one small square chip.</p>
 <h2>What's inside</h2>
 <p>The chip holds silicon parts thinner than a hair. In the accelerometer, a tiny weight on springs shifts when pushed. In the gyroscope, a vibrating piece is nudged sideways when it turns. Both movements change a capacitance, and the chip turns that into numbers.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V, if your module has a regulator. Check, because the chip itself needs about 3.3 V</td></tr><tr><td>GND</td><td>Ground</td></tr><tr><td>SDA</td><td>A4</td></tr><tr><td>SCL</td><td>A5</td></tr><tr><td>AD0</td><td>Changes the address from 0x68 to 0x69</td></tr><tr><td>INT</td><td>Can tell the UNO that new data is ready</td></tr><tr><td>The others</td><td>Not used here</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V, if your module has a regulator. Check, because the chip itself needs about 3.3 V</td></tr><tr><td>GND</td><td>Ground</td></tr><tr><td>SDA</td><td>A4</td></tr><tr><td>SCL</td><td>A5</td></tr><tr><td>AD0</td><td>Changes the address from 0x68 to 0x69</td></tr><tr><td>INT</td><td>Can tell the UNO that new data is ready</td></tr><tr><td>The others</td><td>Not used here</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Address</td><td>0x68</td></tr><tr><td>At rest, flat</td><td>0, 0 and 1 g</td></tr><tr><td>Finest acceleration range</td><td>±2 g, at 16,384 counts for each g</td></tr><tr><td>Finest turning range</td><td>±250° a second, at 131 counts for each degree a second</td></tr><tr><td>Temperature</td><td>counts ÷ 333.87 + 21 °C. The formula in the kit&#x27;s program is for the MPU-6050</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -156,5 +157,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

@@ -185,6 +185,7 @@ document.querySelectorAll("[data-bench]").forEach(box => {
   const zoom = H("button", { textContent: "Zoom in", className: "zoom", onclick: () => { zoom.textContent = view.classList.toggle("big") ? "Zoom out" : "Zoom in"; } });
   tabs.append(zoom);
   box.querySelectorAll("[data-wire]").forEach(b => b.onclick = () => { open("look"); showWire(+b.dataset.wire); tabs.scrollIntoView({ block: "nearest" }); });
-  open("look");
+  open(location.hash === "#try" && sim ? "try" : "look");
+  if (location.hash === "#try") box.scrollIntoView();
 });
 })();

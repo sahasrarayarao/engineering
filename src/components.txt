@@ -27,7 +27,7 @@ world: The same family of chips runs toys, thermostats, keyboards and sensors. E
 try: Print millis() every second for ten minutes and compare it with your phone. How far off is the UNO's clock?
 concepts: digital-inputs; analog-to-digital; pwm; serial
 
-= breadboard | Breadboard | Brain and power |
+= breadboard | Breadboard | Brain and power | breadboard
 names: breadboard
 one: A board full of holes that joins parts together without solder.
 what: Push two wires into holes that are connected inside, and they touch. Pull them out, and the circuit is gone. It lets you be wrong quickly and cheaply.
@@ -42,7 +42,7 @@ world: Nearly every electronic product starts on one of these. The name comes fr
 try: Map your board. Draw it, then use the beep mode to mark which holes are connected.
 concepts: ohms-law; digital-inputs
 
-= jumper-wires | Jumper wires | Brain and power |
+= jumper-wires | Jumper wires | Brain and power | jumpers
 names: jumper wires; jumper wire; female-to-male wires; female-to-male; male-to-male wires
 one: Ready-made wires that carry electricity from one hole or pin to another.
 what: A jumper wire makes two points behave as one. An ideal wire has no resistance. A real one has a little, and a loose one has a lot.
@@ -303,7 +303,7 @@ world: Every circuit board has them. Camera flashes fill one slowly and empty it
 try: Measure a 100 µF one by timing it. Electrolytic ones are often 20% away from their label.
 concepts: rc-time
 
-= diode | Diode | Basic parts |
+= diode | Diode | Basic parts | diode
 names: diode; flyback diode
 one: A one-way street for current.
 what: Current passes in one direction and is blocked in the other. An LED is a diode that also glows. | The most useful one in this kit protects circuits from coils. When you switch off a motor or a relay, its magnetic field collapses and makes a spike of high voltage. A diode gives that spike a safe path.
@@ -318,7 +318,7 @@ world: Phone chargers use them to turn alternating current into direct current. 
 try: Put one in series with an LED and a resistor. By how much does the current fall? Does 0.7 V explain it?
 concepts: motor-drivers; ohms-law
 
-= transistor | Transistor | Basic parts |
+= transistor | Transistor | Basic parts | transistor
 names: transistor
 one: A switch with no moving parts, worked by a small current.
 what: A small current into one leg controls a much larger current through the other two. That lets a 20 mA pin control something that needs hundreds of mA.
@@ -907,7 +907,7 @@ world: Every device has a power section like this. Modern ones switch on and off
 try: Measure the rail with the motor off, running, and held still. How far does it dip?
 concepts: motor-drivers; ohms-law
 
-= adapter | 9 V adapter | Brain and power |
+= adapter | 9 V adapter | Brain and power | adapter
 names: 9 V adapter; adapter
 one: The plug that turns wall power into a safe 9 volts.
 what: The wall gives alternating current at a dangerous voltage. The adapter turns it into a low, steady one and keeps the two apart.
@@ -922,7 +922,7 @@ world: Every charger you own.
 try: Read the labels on five adapters at home. Multiply volts by amps to get the watts of each.
 concepts: ohms-law
 
-= multimeter | Multimeter | Tools |
+= multimeter | Multimeter | Tools | meter
 names: multimeter
 one: The tool that lets you see electricity.
 what: It measures voltage, current and resistance, and beeps when two points are connected. It isn't in the kit, but it's the first tool worth buying.

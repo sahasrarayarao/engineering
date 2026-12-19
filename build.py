@@ -284,10 +284,45 @@ def table(text, head):
 
 (ROOT / "components").mkdir(exist_ok=True)
 ART_BOX = {}
-def portrait(c):
-    if not c["art"]: return ""
+def drawing(c):
+    """The part's drawing, plus a dot on each pin that the connections table explains."""
     p = picture.make(c["art"])
-    return f'<div class="portrait"><svg viewBox="-12 -24 {p["w"] + 24:.0f} {p["h"] + 48:.0f}" style="max-width:{min(p["w"] + 24, 420):.0f}px" role="img" aria-label="Drawing of the {esc(c["title"])}">{p["svg"]}</svg></div>'
+    rows, dots = [], []
+    for row in split(c["pins"]):
+        s = re.sub(r"\b([A-Z]?)(\d+) to \1(\d+)", lambda m: " ".join(m[1] + str(x) for x in range(int(m[2]), int(m[3]) + 1)), row)
+        rows.append([{x.lower() for x in re.findall(r"[\w.'+−]+", side.replace(".", " ") if "." not in s else side)} for side in s.split(">", 1)])
+    for name, (x, y) in p["pins"].items():
+        key = re.sub(r"#\d|\.\d$", "", name).lower()
+        key = {"com": "common", "v0": "vo", "sig": "wiper", "dat": "dat"}.get(key, key) if c["id"] != "relay" else key
+        hit = next((n for side in (0, 1) for n, r in enumerate(rows) if key in r[side] or set(key.split()) <= r[side]), None)
+        if hit is not None:
+            dots.append((name, x, y, hit))
+    return p, dots
+
+
+def card(c):
+    p = picture.make(c["art"])
+    words = esc(" ".join([c["title"], *c["names"], c["one"], c["spot"], c["group"]]).lower())
+    return (f'<li data-find="{words}"><a href="{c["id"]}.html"><span class="thumb"><svg viewBox="-12 -20 {p["w"] + 24:.0f} {p["h"] + 40:.0f}" aria-hidden="true">{p["svg"]}</svg></span>'
+            f'<strong>{esc(c["title"])}</strong></a><p>{esc(c["one"])}</p></li>')
+
+
+def portrait(c):
+    p, dots = drawing(c)
+    marks = "".join(f'<circle class="spot" data-row="{n}" data-name="{esc(re.sub(r"#.*|[.][0-9]$", "", name))}" cx="{x:.1f}" cy="{y:.1f}" r="7" tabindex="0" role="button" aria-label="Pin {esc(name)}"/>' for name, x, y, n in dots)
+    shape = f'<svg viewBox="-14 -26 {p["w"] + 28:.0f} {p["h"] + 52:.0f}" style="max-width:{min(max(p["w"] + 28, 200), 620):.0f}px" role="{"group" if dots else "img"}" aria-label="Drawing of the {esc(c["title"])}">{p["svg"]}{marks}</svg>'
+    return f'<div class="portrait">{shape}</div>' + ('<p class="say" id="pin-say" role="status">Tap a pin to see what it\'s for.</p>' if dots else "")
+
+
+MODELS = set(re.findall(r'^  "?([\w-]+)"?\(k\) \{', (ROOT / "assets/explore.js").read_text(encoding="utf-8"), re.M))
+SIMS = set(re.findall(r'^  "?([\w-]+)"?\(a\) \{', (ROOT / "assets/sims.js").read_text(encoding="utf-8"), re.M))
+assert MODELS <= set(by_component), MODELS - set(by_component)
+def play(c, used):
+    out = f'<h2>Play with it</h2>\n<div class="lab model" data-model="{c["id"]}"></div>' if c["id"] in MODELS else ""
+    tries = [i for i in used if i["id"] in SIMS]
+    if tries and c["id"] not in ("uno", "breadboard", "jumper-wires"):
+        out += ("" if out else "<h2>Play with it</h2>") + f'<p><a href="../ideas/{tries[0]["id"]}.html#try">Try it in a circuit: {esc(tries[0]["title"])}</a></p>'
+    return out
 
 
 groups = list(dict.fromkeys(c["group"] for c in components))
@@ -311,12 +346,13 @@ for n, c in enumerate(ordered):
 <p class="ask">{esc(c["one"])}</p>
 {portrait(c)}
 {paras(c["what"])}
+{play(c, used)}
 <h2>How to recognize it</h2>
 {paras(c["spot"])}
 <h2>What's inside</h2>
 {paras(c["inside"])}
 <h2>Its connections</h2>
-{table(c["pins"], ("Leg or pin", "What it's for"))}
+<div id="pins">{table(c["pins"], ("Leg or pin", "What it's for"))}</div>
 <h2>Numbers to know</h2>
 {table(c["numbers"], ("What", "Typical value"))}
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -336,12 +372,14 @@ for n, c in enumerate(ordered):
 <h2>Concepts behind it</h2>
 <ul>{"".join(f'<li><a href="../concepts/{u}.html">{esc(by_concept[u]["title"])}</a>: {esc(by_concept[u]["gist"])}</li>' for u in c["concepts"])}</ul>
 <nav class="pager">{before}{after}</nav>
-</div></div>''', "..")
+</div></div>''', "..", ("explore",))
 
 page("components/index.html", "Components: every part explained", "Every electronic part in the kit, explained in detail.", f'''<div class="wrap">
 <h1 class="page">Components</h1>
 <p class="text">{len(components)} parts explained: what each one does, what's inside, how to wire it, how to test it, and the mistakes everyone makes once.</p>
-''' + "".join(f'<section><h2>{esc(g)}</h2><ul class="list">' + "".join(f'<li><h3><a href="{c["id"]}.html">{esc(c["title"])}</a></h3><p>{esc(c["one"])}</p></li>' for c in components if c["group"] == g) + "</ul></section>\n" for g in groups) + '<p class="small">Many part drawings come from the open source <a href="https://github.com/wokwi/wokwi-elements">wokwi-elements</a> (<a href="../tools/LICENSE-wokwi-elements.txt">MIT license</a>). The schematics are drawn with <a href="https://github.com/cdelker/schemdraw">schemdraw</a>.</p></div>', "..")
+<p><label for="find-part">Found a part you don't know? Type its name, or what it looks like, such as "blue" or "dome".</label> <input type="search" id="find-part"></p>
+<p class="count" id="found" role="status"></p>
+''' + "".join(f'<section data-group><h2>{esc(g)}</h2><ul class="shelf">' + "".join(card(c) for c in components if c["group"] == g) + "</ul></section>\n" for g in groups) + '<p class="small">Many part drawings come from the open source <a href="https://github.com/wokwi/wokwi-elements">wokwi-elements</a> (<a href="../tools/LICENSE-wokwi-elements.txt">MIT license</a>). The schematics are drawn with <a href="https://github.com/cdelker/schemdraw">schemdraw</a>.</p></div>', "..", ("explore",))
 
 entries = "".join(f'<dt id="{n["slug"]}">{esc(n["names"][0])}</dt><dd>{esc(n["meaning"])}' +
                   (f' <a href="concepts/{n["concept"]}.html">{esc(by_concept[n["concept"]]["title"])}</a>' if n["concept"] else "") +

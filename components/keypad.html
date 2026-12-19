@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
 <h1 class="page">Membrane keypad</h1>
 <p class="ask">Sixteen buttons that need only eight wires.</p>
-<div class="portrait"><svg viewBox="-12 -24 423 564" style="max-width:420px" role="img" aria-label="Drawing of the Membrane keypad"><svg width="398.7" height="515.9" viewBox="0 0 70.336 91" font-family="sans-serif" font-size="8.2px" text-anchor="middle" overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 427 568" style="max-width:427px" role="img" aria-label="Drawing of the Membrane keypad"><svg width="398.7" height="515.9" viewBox="0 0 70.336 91" font-family="sans-serif" font-size="8.2px" text-anchor="middle" overflow="visible">
         <defs>
           <pattern id="keypad-wires" width="2.54" height="8" patternUnits="userSpaceOnUse">
             <rect width="2.54" height="8" fill="#eee"/>
@@ -130,12 +130,14 @@
         </g>
       </svg></svg></div>
 <p>The keys sit where four row wires cross four column wires. Pressing a key joins one row to one column, so the pair of wires names the key.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="keypad"></div><p><a href="../ideas/keypad.html#try">Try it in a circuit: Read 16 keys with 8 wires</a></p>
 <h2>How to recognize it</h2>
 <p>A thin flat pad with 16 keys, a ribbon cable and an 8-hole connector.</p>
 <h2>What's inside</h2>
 <p>Two plastic sheets with printed silver lines, held apart by a third sheet with holes. Pressing pushes one line onto the other.</p><p>The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> pulls one row <a class="term" href="../dictionary.html#low" data-note="The &quot;off&quot; level of a digital pin, about 0 volts." data-more="../concepts/digital-inputs.html" data-part="">LOW</a> at a time and looks at the columns. It scans all the rows many times a second.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>First four from the left</td><td>Rows, to 9, 8, 7, 6</td></tr><tr><td>Last four</td><td>Columns, to 5, 4, 3, 2</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>First four from the left</td><td>Rows, to 9, 8, 7, 6</td></tr><tr><td>Last four</td><td>Columns, to 5, 4, 3, 2</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Keys</td><td>16</td></tr><tr><td>Wires</td><td>4 rows + 4 columns</td></tr><tr><td>Wires for a computer keyboard&#x27;s 100 or so keys</td><td>around 25</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -165,5 +167,6 @@ void loop() { char k = pad.getKey(); if (k) Serial.println(k); }</code></pre>
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

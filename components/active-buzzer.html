@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, things that make sound</p>
 <h1 class="page">Active buzzer</h1>
 <p class="ask">A buzzer that makes its own tone as soon as it gets power.</p>
-<div class="portrait"><svg viewBox="-12 -24 120 161" style="max-width:120px" role="img" aria-label="Drawing of the Active buzzer"><svg width="96.4" height="113.4" viewBox="0 0 17 20"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 124 165" style="max-width:200px" role="group" aria-label="Drawing of the Active buzzer"><svg width="96.4" height="113.4" viewBox="0 0 17 20"  overflow="visible">
       <path d="m7.23 16.5v3.5" fill="none" stroke="#000" stroke-width=".5"/>
       <path d="m9.77 16.5v3.5" fill="#f00" stroke="#f00" stroke-width=".5"/>
       <g stroke="#000">
@@ -26,14 +26,15 @@
         </g>
         <circle cx="8.5" cy="8.5" r="1.3744" fill="#ccc" stroke-width=".25"/>
       </g>
-    </svg></svg></div>
+    </svg><circle class="spot" data-row="0" data-name="+" cx="55.5" cy="126.0" r="7" tabindex="0" role="button" aria-label="Pin +"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>You switch it on and off like a light. It always plays the same note.</p>
+<h2>Play with it</h2><p><a href="../ideas/active-buzzer.html#try">Try it in a circuit: The buzzer that only needs power</a></p>
 <h2>How to recognize it</h2>
 <p>A black cylinder. Seen from below, it&#x27;s sealed with black plastic, and a sticker often covers the top. The <a class="term" href="../dictionary.html#passive-buzzer" data-note="A buzzer that needs a changing signal, so it can play different notes." data-more="../concepts/sound-and-frequency.html" data-part="../components/passive-buzzer.html">passive buzzer</a> shows a green circuit board below. The long leg or a + mark shows the plus side.</p>
 <h2>What's inside</h2>
 <p>A tiny <a class="term" href="../dictionary.html#oscillator" data-note="A circuit that repeats the same signal over and over." data-more="../concepts/sound-and-frequency.html" data-part="">oscillator</a> circuit turns the steady <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> into fast pulses. The pulses pull a thin metal disc back and forth, and the disc pushes the air.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Long leg, marked +</td><td>A digital pin</td></tr><tr><td>Short leg</td><td>Ground</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Long leg, marked +</td><td>A digital pin</td></tr><tr><td>Short leg</td><td>Ground</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage</td><td>5 V</td></tr><tr><td>Current</td><td>up to about 30 mA. Check yours, because some need more than a pin should give</td></tr><tr><td>Tone</td><td>around 2 to 3 kHz</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -62,5 +63,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

@@ -15,14 +15,15 @@
 <p class="crumb"><a href="index.html">Components</a>, motors and movement</p>
 <h1 class="page">DC motor</h1>
 <p class="ask">A motor that spins for as long as it has power.</p>
-<div class="portrait"><svg viewBox="-12 -24 144 192" style="max-width:144px" role="img" aria-label="Drawing of the DC motor"><g transform="translate(60 46)"><g class="fan" fill="#ffc928" stroke="#15264b" stroke-width="2"><ellipse cy="-26" rx="13" ry="24"/><ellipse cy="-26" rx="13" ry="24" transform="rotate(120)"/><ellipse cy="-26" rx="13" ry="24" transform="rotate(240)"/></g><circle r="10" fill="#f08a24" stroke="#15264b" stroke-width="2"/></g><rect x="30" y="84" width="60" height="50" rx="6" fill="#9aa3b2" stroke="#15264b" stroke-width="2"/><text x="60.0" y="114.0" font-size="13" fill="#15264b" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >motor</text><path d="M45.6 134v10M74.4 134v10" stroke="#8d95a3" stroke-width="4"/></svg></div>
+<div class="portrait"><svg viewBox="-14 -26 148 196" style="max-width:200px" role="img" aria-label="Drawing of the DC motor"><g transform="translate(60 46)"><g class="fan" fill="#ffc928" stroke="#15264b" stroke-width="2"><ellipse cy="-26" rx="13" ry="24"/><ellipse cy="-26" rx="13" ry="24" transform="rotate(120)"/><ellipse cy="-26" rx="13" ry="24" transform="rotate(240)"/></g><circle r="10" fill="#f08a24" stroke="#15264b" stroke-width="2"/></g><rect x="30" y="84" width="60" height="50" rx="6" fill="#9aa3b2" stroke="#15264b" stroke-width="2"/><text x="60.0" y="114.0" font-size="13" fill="#15264b" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >motor</text><path d="M45.6 134v10M74.4 134v10" stroke="#8d95a3" stroke-width="4"/></svg></div>
 <p>More <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> makes it faster. Swapping the two wires reverses it. It has no idea where it is or how far it has turned.</p>
+<h2>Play with it</h2><p><a href="../ideas/motor.html#try">Try it in a circuit: Spin a fan both ways</a></p>
 <h2>How to recognize it</h2>
 <p>A silver can with a shaft at one end and two metal tabs at the other, plus a plastic fan blade.</p>
 <h2>What's inside</h2>
 <p><a class="term" href="../dictionary.html#coil" data-note="Wire wound in loops. Current through it makes a magnetic field." data-more="../concepts/motor-drivers.html" data-part="">Coils</a> on the shaft sit between fixed magnets. <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">Current</a> makes the coils magnetic, and they&#x27;re pushed round. As they turn, sliding contacts called brushes reverse the current at just the right moment, so the push never stops.</p><p>A spinning motor is also a generator. It makes a voltage that opposes yours, which is why a free-running motor draws little current and a stuck one draws a lot.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either tab</td><td>OUT1 of the L293D</td></tr><tr><td>The other tab</td><td>OUT2. Swap them to reverse</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Either tab</td><td>OUT1 of the L293D</td></tr><tr><td>The other tab</td><td>OUT2. Swap them to reverse</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage</td><td>3 to 6 V</td></tr><tr><td>Current running free</td><td>tens of mA up to about 200 mA</td></tr><tr><td>Current when starting or stuck</td><td>several times more</td></tr><tr><td>What a UNO pin can give</td><td>20 mA</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -54,5 +55,6 @@ void loop() {}</code></pre>
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

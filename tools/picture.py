@@ -154,6 +154,22 @@ def make(kind, label=""):
                 x = 42 + i * 43.2; P[n] = (x, y)
                 s += f'<rect x="{x-4}" y="{0 if y == 0 else 156}" width="8" height="8" fill="#b9c0cb"/>' + text(x, 20 if y == 0 else 152, n, 10.5)
         return dict(w=300, h=164, pins=P, svg=s)
+    if kind == "breadboard":
+        s = f'<rect width="400" height="210" rx="6" fill="#f3f4f6" stroke="{INK}" stroke-width="2"/><path d="M14 16H386M14 162H386" stroke="#d92b21" stroke-width="2"/><path d="M14 48H386M14 194H386" stroke="#1f5fa8" stroke-width="2"/><rect x="2" y="101" width="396" height="8" fill="#d5d9e0"/>'
+        for x in range(24): s += "".join(f'<circle cx="{20 + x * 15.6:.1f}" cy="{y}" r="2.6" fill="#333b49"/>' for y in (26, 38, 172, 184, *range(58, 98, 9), *range(116, 156, 9)))
+        return dict(w=400, h=210, pins={}, svg=s)
+    if kind == "jumpers":
+        s = "".join(f'<path d="M30 {30 + i * 34}C110 {0 + i * 34} 190 {70 + i * 34} 270 {36 + i * 34}" fill="none" stroke="{c}" stroke-width="7"/><rect x="14" y="{24 + i * 34}" width="28" height="12" rx="2" fill="#222"/><path d="M0 {30 + i * 34}H14" stroke="#8d95a3" stroke-width="4"/><rect x="262" y="{30 + i * 34}" width="28" height="12" rx="2" fill="#222"/>' + (f'<path d="M290 {36 + i * 34}H304" stroke="#8d95a3" stroke-width="4"/>' if i < 2 else "") for i, c in enumerate(["#d92b21", "#15264b", "#1c8f4d", "#e8a21a"]))
+        return dict(w=304, h=170, pins={}, svg=s)
+    if kind == "diode":
+        return dict(w=260, h=60, pins={"anode": (0, 30), "cathode": (260, 30)}, svg='<path d="M0 30H260" stroke="#8d95a3" stroke-width="6"/><rect x="70" width="120" height="60" rx="7" fill="#22262d"/><rect x="160" width="16" height="60" fill="#d5d9e0"/>' + text(113, 35, "1N4007", 14))
+    if kind == "transistor":
+        return dict(w=110, h=180, pins={}, svg='<path d="M27 88V180M55 88V180M83 88V180" stroke="#8d95a3" stroke-width="6"/><path d="M5 92V40Q5 0 55 0T105 40V92Z" fill="#22262d"/><path d="M12 88V42H98V88Z" fill="#343a44"/>' + text(55, 62, "PN2222", 15) + text(55, 80, "flat side", 11))
+    if kind == "adapter":
+        return dict(w=330, h=150, pins={"barrel": (330, 124)}, svg='<path d="M108 80C180 80 150 124 250 124" fill="none" stroke="#22262d" stroke-width="8"/><rect x="18" y="20" width="96" height="120" rx="12" fill="#22262d"/><path d="M0 60H18M0 100H18" stroke="#b9c0cb" stroke-width="9"/><rect x="246" y="112" width="50" height="24" rx="5" fill="#22262d"/><rect x="296" y="115" width="34" height="18" fill="#b9c0cb"/>' + text(66, 76, "9 V", 22) + text(66, 98, "DC", 13))
+    if kind == "meter":
+        dial = "".join(f'<path d="M80 172L{80 + 46 * math.cos(a * math.pi / 6):.1f} {172 + 46 * math.sin(a * math.pi / 6):.1f}" stroke="#fff" stroke-width="2"/>' for a in range(12))
+        return dict(w=300, h=280, pins={"black probe": (286, 60), "red probe": (286, 160)}, svg=f'<path d="M60 250C90 300 210 270 220 200S230 60 250 60" fill="none" stroke="{INK}" stroke-width="5"/><path d="M110 250C130 290 180 280 200 230S220 160 250 160" fill="none" stroke="#d92b21" stroke-width="5"/><rect x="246" y="54" width="34" height="12" rx="4" fill="{INK}"/><rect x="246" y="154" width="34" height="12" rx="4" fill="#d92b21"/><path d="M280 60H292M280 160H292" stroke="#8d95a3" stroke-width="3"/><rect width="160" height="270" rx="16" fill="#ffc928" stroke="{INK}" stroke-width="3"/><rect x="18" y="20" width="124" height="66" rx="4" fill="#dfe8dc" stroke="{INK}" stroke-width="2"/>' + text(134, 66, "3.00", 34, INK, "end") + f'{dial}<circle cx="80" cy="172" r="33" fill="{INK}"/><path d="M80 172V144" stroke="#fff" stroke-width="5"/><circle cx="60" cy="246" r="9" fill="{INK}"/><circle cx="110" cy="246" r="9" fill="#d92b21"/>')
     m = re.fullmatch(r"rail(\+|-)(\d+)(?:x([\d.]+))?", kind)
     return rail("+5V" if m[1] == "+" and not label else (label or "GND"), "#d92b21" if m[1] == "+" else INK, int(m[2]), float(m[3] or 43.2))
 

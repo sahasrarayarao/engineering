@@ -20,6 +20,7 @@ Then run `python build.py` and commit. To add an idea, also add a row to the she
 
 - `src/components.txt` holds one entry for each part. Run `python build.py` after a change.
 - `tools/circuits.py` holds the wiring of every idea. After a change, run `pip install schemdraw` once, then `python tools/draw.py` and `python build.py`.
+- `assets/explore.js` holds the "Play with it" models on the component pages.
 - `assets/bench.js` makes the pictures touchable. `assets/sims.js` holds the "Try it" simulation of each idea.
 
 Credits: part drawings from [wokwi-elements](https://github.com/wokwi/wokwi-elements) (MIT, see `tools/LICENSE-wokwi-elements.txt`). Schematics drawn with [schemdraw](https://github.com/cdelker/schemdraw) (MIT).

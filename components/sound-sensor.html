@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, sensors</p>
 <h1 class="page">Sound sensor</h1>
 <p class="ask">A microphone with one output for how loud and one for too loud.</p>
-<div class="portrait"><svg viewBox="-12 -24 224 124" style="max-width:224px" role="img" aria-label="Drawing of the Sound sensor"><svg width="199.6" height="75.7" viewBox="0 0 133 50.4" clip-rule="evenodd" fill-rule="evenodd" overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 228 128" style="max-width:228px" role="group" aria-label="Drawing of the Sound sensor"><svg width="199.6" height="75.7" viewBox="0 0 133 50.4" clip-rule="evenodd" fill-rule="evenodd" overflow="visible">
         <defs>
           <pattern id="mic-pin-pattern" height="3.6" width="14" patternUnits="userSpaceOnUse">
             <path d="m5.09 1.3c0-0.618-0.502-1.12-1.12-1.12h-3.97v2.6h3.97c0.618 0 1.12-0.502 1.12-1.12z" fill="#eaecec"/>
@@ -112,14 +112,15 @@
         <circle cx="122" cy="23.7" r="11.3" fill="#d6d6d2"/>
         <circle cx="122" cy="23.7" r="10.2" fill="#3b3838"/>
         <path d="m114 39.1c0 0.631-0.512 1.14-1.14 1.14-0.631 0-1.14-0.513-1.14-1.14s0.512-1.14 1.14-1.14c0.632 0 1.14 0.512 1.14 1.14z" fill="#3b3838"/>
-      </svg></svg></div>
+      </svg><circle class="spot" data-row="0" data-name="AO" cx="0.0" cy="16.5" r="7" tabindex="0" role="button" aria-label="Pin AO"/><circle class="spot" data-row="1" data-name="DO" cx="0.0" cy="60.8" r="7" tabindex="0" role="button" aria-label="Pin DO"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>The <a class="term" href="../dictionary.html#analog" data-note="Able to take any value in a range, like a dimmer knob." data-more="../concepts/analog-to-digital.html" data-part="">analog</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a> follows the sound wave itself. The <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html" data-part="">digital</a> pin only says whether the sound passed a level that you set with a screw.</p>
+<h2>Play with it</h2><p><a href="../ideas/sound-sensor.html#try">Try it in a circuit: See how loud the room is</a></p>
 <h2>How to recognize it</h2>
 <p>A small red board with a round silver microphone, a blue block with a brass screw, and four pins.</p>
 <h2>What's inside</h2>
 <p>In the microphone, a thin charged film moves with the air. Its movement changes a tiny <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a>.</p><p>A comparator chip compares that voltage with the level from the screw, and switches DO.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>AO</td><td>The wave, to an analog pin</td></tr><tr><td>DO</td><td>Louder than the level or not, to a digital pin</td></tr><tr><td>+</td><td>5V</td></tr><tr><td>G</td><td>Ground</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>AO</td><td>The wave, to an analog pin</td></tr><tr><td>DO</td><td>Louder than the level or not, to a digital pin</td></tr><tr><td>+</td><td>5V</td></tr><tr><td>G</td><td>Ground</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Supply</td><td>5 V</td></tr><tr><td>AO when quiet</td><td>a steady middle value</td></tr><tr><td>How fast to read</td><td>thousands of times a second to see a wave. analogRead takes about 0.1 ms</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -153,5 +154,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

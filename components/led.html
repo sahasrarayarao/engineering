@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, basic parts</p>
 <h1 class="page">LED</h1>
 <p class="ask">A light that only lets current through in one direction.</p>
-<div class="portrait"><svg viewBox="-12 -24 84 123" style="max-width:84px" role="img" aria-label="Drawing of the LED"><svg width="60.0" height="75.0" viewBox="-10 -5 35.456 39.618"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 88 127" style="max-width:200px" role="group" aria-label="Drawing of the LED"><svg width="60.0" height="75.0" viewBox="-10 -5 35.456 39.618"  overflow="visible">
       <filter id="led-red-light1" x="-0.8" y="-0.8" height="2.2" width="2.8">
         <feGaussianBlur stdDeviation="2"/>
       </filter>
@@ -46,14 +46,16 @@
         <ellipse cx="8" cy="10" rx="2" ry="2" fill="white" filter="url(#led-red-light1)"/>
         <ellipse cx="8" cy="10" rx="3" ry="3" fill="white" filter="url(#led-red-light1)" style="opacity: 1"/>
       </g>
-    </svg></svg></div>
+    </svg><circle class="spot" data-row="0" data-name="A" cx="37.5" cy="63.0" r="7" tabindex="0" role="button" aria-label="Pin A"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>LED stands for light-emitting <a class="term" href="../dictionary.html#diode" data-note="A one-way street for current." data-more="" data-part="../components/diode.html">diode</a>. When <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html" data-part="">current</a> flows the right way, it glows. The wrong way round, it stays dark.</p><p>It doesn&#x27;t follow <a class="term" href="../dictionary.html#ohm-s-law" data-note="For a resistor, voltage = current × resistance." data-more="../concepts/ohms-law.html" data-part="">Ohm&#x27;s law</a>. Below about 2 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">volts</a> almost nothing flows. A little above that, the current shoots up. That&#x27;s why it always needs a <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistor</a>.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="led"></div><p><a href="../ideas/led.html#try">Try it in a circuit: Change a light with one resistor</a></p>
 <h2>How to recognize it</h2>
 <p>A small plastic dome with two legs. The long leg is the plus side, called the anode. The short leg and the flat edge of the dome mark the minus side, the cathode.</p>
 <h2>What's inside</h2>
 <p>The tiny chip in the middle joins two kinds of semiconductor. When an electron crosses the join, it drops to a lower energy and gives off the difference as light.</p><p>The size of that drop sets the color. Blue needs a bigger drop than red, so a blue LED needs more voltage.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Long leg (anode)</td><td>Toward plus, through a resistor</td></tr><tr><td>Short leg (cathode)</td><td>Toward ground</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Long leg (anode)</td><td>Toward plus, through a resistor</td></tr><tr><td>Short leg (cathode)</td><td>Toward ground</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage it keeps, red</td><td>about 2 V</td></tr><tr><td>Voltage it keeps, blue or white</td><td>about 3 V</td></tr><tr><td>Normal current</td><td>5 to 15 mA</td></tr><tr><td>Most it should ever get</td><td>20 mA</td></tr><tr><td>Reverse voltage it survives</td><td>about 5 V</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -84,5 +86,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

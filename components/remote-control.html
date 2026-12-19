@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
 <h1 class="page">Remote control</h1>
 <p class="ask">A card of buttons that flashes a different code for each one.</p>
-<div class="portrait"><svg viewBox="-12 -24 130 269" style="max-width:130px" role="img" aria-label="Drawing of the Remote control"><svg width="105.8" height="221.3" viewBox="0 0 151 316" font-family="sans-serif" overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 134 273" style="max-width:200px" role="img" aria-label="Drawing of the Remote control"><svg width="105.8" height="221.3" viewBox="0 0 151 316" font-family="sans-serif" overflow="visible">
         <defs>
           <g id="remote-button" stroke-width="1.29">
             <path fill="#272726" d="m0 -17.5c-9.73 0-17.6 7.9-17.6 17.6 0 9.73 7.9 17.6 17.6 17.6 9.73 0 17.6-7.9 17.6-17.6 0-9.73-7.9-17.6-17.6-17.6zm0 1.29c9.01 0 16.3 7.32 16.3 16.3 0 9.01-7.32 16.3-16.3 16.3-9.02 0-16.3-7.32-16.3-16.3 0-9.02 7.32-16.3 16.3-16.3z"/>
@@ -90,12 +90,14 @@
         </g>
       </svg></svg></div>
 <p>Press a button and it sends 32 <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html" data-part="">bits</a> of invisible light. It has no idea whether anyone is listening.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="remote-control"></div><p><a href="../ideas/infrared.html#try">Try it in a circuit: Read a secret flash of light</a></p>
 <h2>How to recognize it</h2>
 <p>A thin white card with 21 buttons and a clear window at one end.</p>
 <h2>What's inside</h2>
 <p>Under the buttons is a grid like the <a class="term" href="../dictionary.html#keypad" data-note="Sixteen buttons that need only eight wires." data-more="../concepts/multiplexing.html" data-part="../components/keypad.html">keypad</a>&#x27;s. A tiny chip finds the key, looks up its code and flashes an <a class="term" href="../dictionary.html#infrared" data-note="Light just beyond red, which eyes can&#x27;t see. Warm things give it off." data-more="../concepts/infrared-remotes.html" data-part="">infrared</a> <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LED</a>.</p><p>In the common <a class="term" href="../dictionary.html#nec-code" data-note="A common way for remote controls to turn button presses into flashes." data-more="../concepts/infrared-remotes.html" data-part="">NEC code</a>, a 0 and a 1 have the same flash but a different gap after it. The address and the command are sent twice, the second time inverted, so errors show up.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>None</td><td>It only sends light</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>None</td><td>It only sends light</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Battery</td><td>one coin cell</td></tr><tr><td>Flicker</td><td>38 kHz</td></tr><tr><td>Start signal</td><td>9 ms of light, then a 4.5 ms gap</td></tr><tr><td>Gap for a 0</td><td>about 0.56 ms</td></tr><tr><td>Gap for a 1</td><td>about 1.69 ms</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -120,5 +122,6 @@
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, basic parts</p>
 <h1 class="page">RGB LED</h1>
 <p class="ask">Three LEDs, red, green and blue, inside one dome.</p>
-<div class="portrait"><svg viewBox="-12 -24 87 157" style="max-width:87px" role="img" aria-label="Drawing of the RGB LED"><svg width="63.2" height="108.9" viewBox="-17 -10 37.3425 57.5115"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 91 161" style="max-width:200px" role="group" aria-label="Drawing of the RGB LED"><svg width="63.2" height="108.9" viewBox="-17 -10 37.3425 57.5115"  overflow="visible">
         
         <g fill="none" stroke="#9D9999" stroke-linecap="round" stroke-width="1.5px">
           <path d="m4.1 15.334 3.0611 9.971"/>
@@ -63,14 +63,16 @@
 
         
         <circle cx="1.7" cy="4" r="13" stroke="#666" stroke-width="1" fill="none" filter="url(#rgb-ledFilter)" opacity="0"/>
-      </svg></svg></div>
+      </svg><circle class="spot" data-row="0" data-name="COM" cx="27.0" cy="81.0" r="7" tabindex="0" role="button" aria-label="Pin COM"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>Your eye has three kinds of color <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensors</a>. By mixing three lights in different amounts, you can make it see almost any color. Every screen works this way.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="rgb-led"></div><p><a href="../ideas/rgb.html#try">Try it in a circuit: Mix any color from three lights</a></p>
 <h2>How to recognize it</h2>
 <p>A clear or milky dome with four legs. The longest leg is shared by all three lights.</p>
 <h2>What's inside</h2>
 <p>Three tiny <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LED</a> chips sit side by side. In a <a class="term" href="../dictionary.html#common-cathode" data-note="A display or RGB LED in which all the minus legs are joined. They go to ground." data-more="" data-part="">common cathode</a> type, the three minus sides are joined to the longest leg, which goes to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a>. In a <a class="term" href="../dictionary.html#common-anode" data-note="A display or RGB LED in which all the plus legs are joined. They go to 5 V." data-more="" data-part="">common anode</a> type, the plus sides are joined, and everything is reversed.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Longest leg</td><td>Ground, for common cathode</td></tr><tr><td>The leg alone on one side</td><td>Red</td></tr><tr><td>The two on the other side</td><td>Green, then blue</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Longest leg</td><td>Ground, for common cathode</td></tr><tr><td>The leg alone on one side</td><td>Red</td></tr><tr><td>The two on the other side</td><td>Green, then blue</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Red needs</td><td>about 2 V</td></tr><tr><td>Green and blue need</td><td>about 3 V</td></tr><tr><td>Current for each color</td><td>up to 20 mA</td></tr><tr><td>Colors with 8-bit PWM</td><td>256 × 256 × 256, about 16.7 million</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -101,5 +103,6 @@ void loop() {}</code></pre>
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

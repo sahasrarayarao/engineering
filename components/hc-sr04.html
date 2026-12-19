@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, sensors</p>
 <h1 class="page">HC-SR04 distance sensor</h1>
 <p class="ask">A sensor that measures distance by timing an echo.</p>
-<div class="portrait"><svg viewBox="-12 -24 279 190" style="max-width:279px" role="img" aria-label="Drawing of the HC-SR04 distance sensor"><svg width="255.1" height="141.7" viewBox="0 0 45 25" font-family="monospace" overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 283 194" style="max-width:283px" role="group" aria-label="Drawing of the HC-SR04 distance sensor"><svg width="255.1" height="141.7" viewBox="0 0 45 25" font-family="monospace" overflow="visible">
         <defs>
           <pattern patternUnits="userSpaceOnUse" width="2" height="2" id="sonar-checkerboard">
             <path d="M0 0h1v1H0zM1 1h1v1H1z"/>
@@ -65,14 +65,16 @@
           <tspan x="-17.591" y="24.641">ECHO</tspan>
           <tspan x="-17.591" y="27.181">GND</tspan>
         </text>
-      </svg></svg></div>
+      </svg><circle class="spot" data-row="0" data-name="VCC" cx="106.9" cy="141.8" r="7" tabindex="0" role="button" aria-label="Pin VCC"/><circle class="spot" data-row="1" data-name="TRIG" cx="121.9" cy="141.8" r="7" tabindex="0" role="button" aria-label="Pin TRIG"/><circle class="spot" data-row="2" data-name="ECHO" cx="136.9" cy="141.8" r="7" tabindex="0" role="button" aria-label="Pin ECHO"/><circle class="spot" data-row="3" data-name="GND" cx="151.9" cy="141.8" r="7" tabindex="0" role="button" aria-label="Pin GND"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>It shouts a sound too high for you to hear and listens for it to come back. Sound takes about 29 <a class="term" href="../dictionary.html#microseconds" data-note="Millionths of a second." data-more="" data-part="">µs</a> for each centimeter, so the time tells you the distance.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="hc-sr04"></div><p><a href="../ideas/ultrasonic.html#try">Try it in a circuit: Measure distance with an echo</a></p>
 <h2>How to recognize it</h2>
 <p>A blue board with two silver cylinders like eyes, and four <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>.</p>
 <h2>What's inside</h2>
 <p>One eye is a speaker, marked T. The other is a microphone, marked R. A 10 µs <a class="term" href="../dictionary.html#pulse" data-note="A signal that goes on for a short time and then off." data-more="../concepts/servo-control.html" data-part="">pulse</a> on Trig makes it send eight waves at 40 kHz. <a class="term" href="../dictionary.html#echo" data-note="Sound that bounced off something and came back." data-more="../concepts/time-of-flight.html" data-part="">Echo</a> then goes <a class="term" href="../dictionary.html#high" data-note="The &quot;on&quot; level of a digital pin, about 5 volts on the UNO." data-more="../concepts/digital-inputs.html" data-part="">HIGH</a>, and stays HIGH until the sound returns.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td></tr><tr><td>Trig</td><td>A 10 µs pulse from the UNO starts it</td></tr><tr><td>Echo</td><td>HIGH for as long as the sound travelled</td></tr><tr><td>GND</td><td>Ground</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td></tr><tr><td>Trig</td><td>A 10 µs pulse from the UNO starts it</td></tr><tr><td>Echo</td><td>HIGH for as long as the sound travelled</td></tr><tr><td>GND</td><td>Ground</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Range</td><td>2 to about 400 cm</td></tr><tr><td>Sound frequency</td><td>40 kHz. You hear up to about 20 kHz</td></tr><tr><td>Cone of view</td><td>about 15°</td></tr><tr><td>Best step</td><td>about 3 mm</td></tr><tr><td>Wait between shouts</td><td>60 ms</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -105,5 +107,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

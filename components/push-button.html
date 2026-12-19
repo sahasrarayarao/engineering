@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
 <h1 class="page">Push button</h1>
 <p class="ask">A switch that connects only while you press it.</p>
-<div class="portrait"><svg viewBox="-12 -24 125 116" style="max-width:125px" role="img" aria-label="Drawing of the Push button"><svg width="100.9" height="68.0" viewBox="-3 0 18 12"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 129 120" style="max-width:200px" role="img" aria-label="Drawing of the Push button"><svg width="100.9" height="68.0" viewBox="-3 0 18 12"  overflow="visible">
       <defs>
         <linearGradient x1="0" x2="1" y1="0" y2="1" id="button-grad-up-pushbutton0">
           <stop stop-color="#ffffff" offset="0"/>
@@ -52,12 +52,14 @@
       </g>
     </svg></svg></div>
 <p>Pressing it joins two pieces of metal. Letting go separates them. The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> finds out by looking at the <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html" data-part="">voltage</a> on a <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pin</a>.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="push-button"></div><p><a href="../ideas/buttons.html#try">Try it in a circuit: One button on, one button off</a></p>
 <h2>How to recognize it</h2>
 <p>A small square with a round cap and four legs.</p>
 <h2>What's inside</h2>
 <p>A springy metal dome sits over the contacts. Press, and it snaps flat and bridges them.</p><p>The four legs are really two pairs. The legs of a pair are always connected, so you only need one leg from each pair.</p><p>When the metal lands, it bounces. For a few thousandths of a second it makes and breaks contact many times, and a fast program counts each one.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Leg 1 and its twin</td><td>One side of the switch</td></tr><tr><td>Leg 2 and its twin</td><td>The other side</td></tr><tr><td>Safe choice</td><td>Two legs diagonally across from each other</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>Leg 1 and its twin</td><td>One side of the switch</td></tr><tr><td>Leg 2 and its twin</td><td>The other side</td></tr><tr><td>Safe choice</td><td>Two legs diagonally across from each other</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Bounce time</td><td>usually 1 to 10 ms</td></tr><tr><td>Pull-up resistor inside the UNO</td><td>20 to 50 kΩ</td></tr><tr><td>Pin reads when pressed, with a pull-up</td><td>LOW</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -89,5 +91,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>

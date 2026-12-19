@@ -15,7 +15,7 @@
 <p class="crumb"><a href="index.html">Components</a>, displays</p>
 <h1 class="page">1-digit 7-segment display</h1>
 <p class="ask">Seven bars of light that can draw any digit.</p>
-<div class="portrait"><svg viewBox="-12 -24 131 235" style="max-width:131px" role="img" aria-label="Drawing of the 1-digit 7-segment display"><svg width="106.7" height="187.1" viewBox="0 0 12.55 22"  overflow="visible">
+<div class="portrait"><svg viewBox="-14 -26 135 239" style="max-width:200px" role="group" aria-label="Drawing of the 1-digit 7-segment display"><svg width="106.7" height="187.1" viewBox="0 0 12.55 22"  overflow="visible">
         <defs>
           <pattern id="seg1-pin-pattern" height="2" width="2.54" patternUnits="userSpaceOnUse">
             <circle cx="1.27" cy="1" r="0.5" fill="#aaa"/>
@@ -41,14 +41,16 @@
         <rect height="2" width="12.7" transform="translate(0, 18)"/>
       </g>
     
-      </svg></svg></div>
+      </svg><circle class="spot" data-row="2" data-name="COM" cx="53.3" cy="161.5" r="7" tabindex="0" role="button" aria-label="Pin COM.1"/><circle class="spot" data-row="2" data-name="COM" cx="53.3" cy="8.5" r="7" tabindex="0" role="button" aria-label="Pin COM.2"/><circle class="spot" data-row="0" data-name="A" cx="74.9" cy="8.5" r="7" tabindex="0" role="button" aria-label="Pin A"/><circle class="spot" data-row="0" data-name="B" cx="96.5" cy="8.5" r="7" tabindex="0" role="button" aria-label="Pin B"/><circle class="spot" data-row="0" data-name="C" cx="74.9" cy="161.5" r="7" tabindex="0" role="button" aria-label="Pin C"/><circle class="spot" data-row="0" data-name="D" cx="31.7" cy="161.5" r="7" tabindex="0" role="button" aria-label="Pin D"/><circle class="spot" data-row="0" data-name="E" cx="10.1" cy="161.5" r="7" tabindex="0" role="button" aria-label="Pin E"/><circle class="spot" data-row="0" data-name="F" cx="31.7" cy="8.5" r="7" tabindex="0" role="button" aria-label="Pin F"/><circle class="spot" data-row="0" data-name="G" cx="10.1" cy="8.5" r="7" tabindex="0" role="button" aria-label="Pin G"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
 <p>Light the right bars and you have a number. An eighth light makes the decimal point.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="seven-segment"></div><p><a href="../ideas/seven-segment.html#try">Try it in a circuit: Draw numbers with seven lines</a></p>
 <h2>How to recognize it</h2>
 <p>A black block about 2 cm tall with a figure 8 on its face, and five legs along the top and the bottom.</p>
 <h2>What's inside</h2>
 <p>Eight <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html" data-part="../components/led.html">LEDs</a> with their minus sides joined, in the <a class="term" href="../dictionary.html#common-cathode" data-note="A display or RGB LED in which all the minus legs are joined. They go to ground." data-more="" data-part="">common cathode</a> type. Each bar is one LED behind a plastic light guide.</p><p>The bars have names. A is the top. B and C go down the right side, D is the bottom, E and F go up the left side, and G is the middle.</p>
 <h2>Its connections</h2>
-<div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>7, 6, 4, 2, 1, 9, 10</td><td>Bars A, B, C, D, E, F, G</td></tr><tr><td>5</td><td>The dot</td></tr><tr><td>3 and 8</td><td>Common. Ground, for common cathode</td></tr><tr><td>How to count</td><td>Pin 1 is bottom left when the dot is at the bottom right</td></tr></tbody></table></div>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>7, 6, 4, 2, 1, 9, 10</td><td>Bars A, B, C, D, E, F, G</td></tr><tr><td>5</td><td>The dot</td></tr><tr><td>3 and 8</td><td>Common. Ground, for common cathode</td></tr><tr><td>How to count</td><td>Pin 1 is bottom left when the dot is at the bottom right</td></tr></tbody></table></div></div>
 <h2>Numbers to know</h2>
 <div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Voltage each bar keeps</td><td>about 2 V for red</td></tr><tr><td>Current for each bar</td><td>5 to 15 mA</td></tr><tr><td>Bars lit for 8</td><td>7</td></tr><tr><td>Bars lit for 1</td><td>2</td></tr></tbody></table></div>
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
@@ -82,5 +84,6 @@ void loop() {
 <footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
 <script src="../assets/notes.js"></script>
 <script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
 </body>
 </html>
