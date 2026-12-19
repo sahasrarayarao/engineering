@@ -20,6 +20,7 @@ Then run `python build.py` and commit. To add an idea, put it at the end of `src
 ## Components and wiring pictures
 
 - `src/components.txt` holds one entry for each part. Run `python build.py` after a change.
+- GitHub compiles the sample code of every component for the UNO when it changes. See the Actions tab, or `tools/sketches.py`.
 - `tools/circuits.py` holds the wiring of every idea. After a change, run `pip install schemdraw` once, then `python tools/draw.py` and `python build.py`.
 - `assets/explore.js` holds the "Play with it" models on the component pages.
 - `assets/bench.js` makes the pictures touchable. `assets/sims.js` holds the "Try it" simulation of each idea.

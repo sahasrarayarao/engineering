@@ -1,0 +1,31 @@
+name: Compile the component samples
+
+on:
+  push:
+    paths: [src/components.txt, tools/sketches.py, .github/workflows/samples.yml]
+  pull_request:
+    paths: [src/components.txt, tools/sketches.py, .github/workflows/samples.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the UNO tools and the libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install Keypad LedControl MFRC522 RTClib IRremote Servo Stepper LiquidCrystal
+          # The DHT11 files that come with the kit, from their author
+          git clone -q https://github.com/olewolf/DHT_nonblocking "$HOME/Arduino/libraries/DHT_nonblocking"
+          git -C "$HOME/Arduino/libraries/DHT_nonblocking" checkout -q 999fd0d80788cd994a880defd263c7d242706ba0
+      - name: Compile every sample
+        run: python3 tools/sketches.py "$RUNNER_TEMP/sketches" build
