@@ -81,6 +81,7 @@ measure: Adjust until it matches something orange, and write down the numbers.
 done: You can make five named colors on request.
 twist: Read the color wheel as a painter would. Why is mixing light different from mixing paint?
 uses: pwm; ohms-law
+writeup: projects/let-it-glow.html
 
 = water | 2 | 2.21 | How deep is the water?
 ask: Can water be part of a circuit?

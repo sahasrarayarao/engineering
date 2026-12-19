@@ -1,0 +1,28 @@
+// Let it glow: red, green, blue, one second each
+// Wiring: red = pin 6, green = pin 5, blue = pin 3, longest leg = GND
+
+const int RED = 6;
+const int GREEN = 5;
+const int BLUE = 3;
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  pinMode(BLUE, OUTPUT);
+}
+
+// Each number goes from 0 (off) to 255 (full brightness)
+void showColor(int r, int g, int b) {
+  analogWrite(RED, r);
+  analogWrite(GREEN, g);
+  analogWrite(BLUE, b);
+}
+
+void loop() {
+  showColor(255, 0, 0);  // red
+  delay(1000);
+  showColor(0, 255, 0);  // green
+  delay(1000);
+  showColor(0, 0, 255);  // blue
+  delay(1000);
+}

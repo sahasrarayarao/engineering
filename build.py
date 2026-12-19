@@ -235,7 +235,7 @@ for n, i in enumerate(ideas):
 {f'<p class="safe">{t(i["careful"])}</p>' if i.get("careful") else ""}
 <h2>Do the experiment</h2>
 <dl class="steps"><dt>Predict</dt><dd>{t(i["predict"])}</dd><dt>Build and measure</dt><dd>{t(i["measure"])}</dd><dt>You're done when</dt><dd>{t(i["done"])}</dd><dt>Go further</dt><dd>{t(i["twist"])}</dd></dl>
-{f'<p><a href="../{i["writeup"]}">Open the full lab page</a></p>' if i.get("writeup") else ""}
+{f'<p><a href="../{i["writeup"]}">{"See Sahasra's finished build" if i["id"] == "rgb" else "Open the full lab page"}</a></p>' if i.get("writeup") else ""}
 {"<h2>People have built things like this</h2>" + built(theirs) if theirs else ""}
 <h2>Ideas behind it</h2>
 <ul>{"".join(f'<li><a href="../concepts/{u}.html">{esc(by_concept[u]["title"])}</a>: {esc(by_concept[u]["gist"])}</li>' for u in i["uses"])}</ul>
@@ -281,17 +281,109 @@ page("ideas/world.html", "Built around the world with Arduino starter kits", f"{
 <li><a href="https://sscs.ieee.org/education/sscs-arduino-contest/">IEEE SSCS Arduino Contest</a>: open to high school and undergraduate students worldwide, in teams of up to three. The 2026 deadline was August 1, so check the page for the next one.</li>
 </ul>
 <h2>Before you build one</h2>
-<p>We matched each build to the kit by reading its parts list, and haven't built them ourselves. Some use a screen with four pins. The kit's screen does the same job with more wires. If you use someone's code, check its license and say whose it is.</p>
+<p>We matched each build to the kit by reading its parts list, and have built only one so far: <a href="../projects/let-it-glow.html">Let it glow</a>. Some use a screen with four pins. The kit's screen does the same job with more wires. If you use someone's code, check its license and say whose it is.</p>
 </section></div>
 ''', "..", ("world",))
 
-page("projects/index.html", "Projects Sahasra has finished", "Finished electronics projects with measurements.", f'''<div class="wrap">
+# Finished builds that have a page of their own. These do not depend on the progress sheet.
+def first_project(root):
+    return f'''<ul class="list"><li><h3><a href="{root}/projects/let-it-glow.html">Let it glow</a></h3><div><p>Sahasra's first completed project, finished December 19, 2026. One light that turns red, then green, then blue. See the video and photos, then build your own.</p></div></li></ul>'''
+
+
+page("projects/index.html", "Projects Sahasra has finished", "Finished electronics projects with photos, video and steps to follow.", f'''<div class="wrap">
 <h1 class="page">Projects</h1>
 <p class="text">Built, measured and explained by Sahasra.</p>
+<a href="let-it-glow.html"><img class="cover" src="2026-12-19/finished-red.jpg" width="1600" height="1205" alt="An RGB LED glowing red on a breadboard wired to an UNO"></a>
+{first_project("..")}
+<h2>Finished from the ideas list</h2>
 <p class="count" data-count></p>
 <ul class="list" data-finished></ul>
-<p class="todo text" data-none>Nothing finished yet. Start with <a href="../ideas/led.html">Change a light with one resistor</a>.</p>
+<p class="todo text" data-none>None ticked off yet. Next up: use the same circuit to <a href="../ideas/rgb.html">mix five named colors</a>.</p>
 </div>''', "..")
+
+# Let it glow: the photos, video and code are in projects/2026-12-19/
+t, glow = Text(".."), "2026-12-19"
+code = esc((ROOT / "projects" / glow / "let-it-glow.txt").read_text(encoding="utf-8").strip())
+shot = lambda name, w, h, alt, words: f'<figure><a href="{glow}/{name}"><img src="{glow}/{name}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}"></a><figcaption>{esc(words)}</figcaption></figure>'
+page("projects/let-it-glow.html", "Let it glow: Sahasra's first completed project", "Build one light that turns red, green and blue, with photos, a video, wiring steps and code.", f'''<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Projects</a>, number 1</p>
+<h1 class="page">Let it glow</h1>
+<p class="ask">One light that turns red, then green, then blue, over and over.</p>
+<p><b>Finished December 19, 2026.</b> This is Sahasra's first completed project. It is an easy one to start with, and you can build it too by following the steps below.</p>
+<h2>Proof that it works</h2>
+</div>
+<div class="proof">
+<figure class="wide"><video controls playsinline preload="metadata" poster="{glow}/three-colors.jpg" width="1280" height="720" aria-label="Video of the light turning red, green and blue"><source src="{glow}/three-colors.mp4" type="video/mp4"><a href="{glow}/three-colors.mp4">Watch the video</a></video><figcaption>Red, green and blue, one second each (5 seconds, no sound).</figcaption></figure>
+<figure class="wide"><a href="{glow}/finished-red.jpg"><img src="{glow}/finished-red.jpg" width="1600" height="1205" loading="lazy" alt="The finished project with the LED glowing red and all four wires in place"></a><figcaption>The finished project, caught on red.</figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="{glow}/glow-green.jpg" width="720" height="1280" aria-label="Video of the finished light changing color"><source src="{glow}/let-it-glow.mp4" type="video/mp4"><a href="{glow}/let-it-glow.mp4">Watch the video</a></video><figcaption>A closer look around the build (10 seconds, no sound).</figcaption></figure>
+{shot("glow-red.jpg", 720, 1280, "The LED glowing red", "Red. A still from the video.")}
+{shot("glow-green.jpg", 720, 1280, "The LED glowing green", "Green. A still from the video.")}
+{shot("glow-blue.jpg", 720, 1280, "The LED glowing blue at the right edge of the picture", "Blue, at the right edge. A still from the video.")}
+</div>
+<div class="text">
+<h2>What you need</h2>
+<ul><li>{t("UNO R3 board and its USB cable")}</li><li>{t("RGB LED")} (the clear one with four legs)</li><li>{t("three 220 Ω resistors")}</li><li>{t("breadboard")}</li><li>{t("4 jumper wires")}: red, green, blue and black</li><li>A computer with the free <a href="https://www.arduino.cc/en/software">Arduino IDE</a></li></ul>
+<h2>Build it, step by step</h2>
+<p class="safe">Unplug the USB cable before you touch the wires. Plug it back in only when everything is in place.</p>
+<p>A breadboard has numbers along its edge. The five holes a to e that share a number are joined inside, and so are f to j. The gap in the middle separates the two halves. These steps use numbers 46 to 49, like the photos.</p>
+<ol class="do">
+<li><b>Find the longest leg of the LED.</b> That is the ground leg, and it is second in the row.</li>
+<li><b>Push the LED into row a.</b> The order is red in 49, the longest leg in 48, green in 47 and blue in 46.</li>
+<li><b>Add the three resistors.</b> Each one crosses the middle gap and stays on its own number: 49 to 49, 47 to 47 and 46 to 46. Number 48 gets no resistor. Don't let the bare metal legs touch each other.</li>
+<li><b>Add the black wire.</b> It goes from e48, next to the LED, to <b>GND</b> on the UNO, beside pin 13.</li>
+<li><b>Add the three colored wires.</b> They go in row j, on the far side of the gap. Push every wire all the way in.</li>
+</ol>
+<table><thead><tr><th>Wire</th><th>Breadboard</th><th>UNO pin</th></tr></thead><tbody><tr><td>Red</td><td>j49</td><td>6</td></tr><tr><td>Green</td><td>j47</td><td>5</td></tr><tr><td>Blue</td><td>j46</td><td>3</td></tr><tr><td>Black</td><td>e48</td><td>GND</td></tr></tbody></table>
+<h2>Check yours against the photos</h2>
+<p>Tap a photo to see it bigger.</p>
+</div>
+<div class="proof">
+{shot("let-it-glow-1.jpeg", 576, 1024, "The whole circuit from above: LED, three resistors and four wires to the UNO", "The whole circuit from above.")}
+{shot("let-it-glow-2.jpeg", 576, 1024, "The circuit from the side, with the resistors crossing the middle gap", "From the side. The resistors cross the gap.")}
+<figure class="wide"><a href="{glow}/uno-pins.jpg"><img src="{glow}/uno-pins.jpg" width="1600" height="1205" loading="lazy" alt="Close-up of the UNO: black wire in GND, red in 6, green in 5, blue in 3"></a><figcaption>The UNO end: black in GND, red in 6, green in 5, blue in 3.</figcaption></figure>
+</div>
+<div class="text"><h2>The wiring picture</h2>
+<p>This drawing shows the same circuit with different wire colors. Its ground wire goes to another GND hole, which works just as well: all the GND holes on the UNO are joined. The drawn resistors have four stripes, and the kit's have five. Both are 220 Ω.</p></div>
+{bench(next(i for i in ideas if i["id"] == "rgb"))}
+<div class="text">
+<h2>Load the code</h2>
+<ol class="do">
+<li>Plug the UNO into your computer and open the Arduino IDE.</li>
+<li>Choose <b>File</b>, then <b>New Sketch</b>. Delete everything in the window.</li>
+<li>Copy the code below and paste it in.</li>
+<li>Under <b>Tools</b>, set the board to <b>Arduino Uno</b> and the port to the one that says Arduino Uno.</li>
+<li>Click the <b>arrow button (Upload)</b>, not the check mark. Wait for "Done uploading".</li>
+</ol>
+<div class="lab"><button type="button" id="copy">Copy the code</button> <span id="copied" role="status"></span></div>
+<pre id="code">{code}</pre>
+<p><a href="{glow}/let-it-glow.txt">Open the code as a text file</a></p>
+<p><b>You should see</b> red, green and blue, one second each, again and again.</p>
+<h2>What went wrong the first time</h2>
+<p>The wires were in, but the light stayed dark. The UNO was still running <a href="{glow}/code.txt">Blink</a>, the example used to test a new board. Blink only controls the small orange light on the UNO itself. It never switches on pins 3, 5 or 6, where the RGB LED is connected. With the right code uploaded, the light worked.</p>
+<p>The lesson: check the code as well as the wires.</p>
+<h2>If yours stays dark</h2>
+<ul>
+<li><b>Is the right code on the board?</b> Upload it again and wait for "Done uploading".</li>
+<li><b>Is the black wire in GND?</b> AREF is right beside it and easy to hit by mistake.</li>
+<li><b>Is the longest leg in number 48,</b> with the black wire?</li>
+<li><b>Are the resistors 220 Ω?</b> The stripes are red, red, black, black, brown.</li>
+<li><b>Only one color missing?</b> Check that color's wire and resistor.</li>
+</ul>
+<h2>How it works</h2>
+<p>{t("Three LEDs sit in one case. PWM switches each one on and off so fast that your eye sees a brightness between off and full. Mix the three brightnesses and you get a color.")}</p>
+<p>In the code, <code>showColor(255, 0, 0)</code> means full red, no green and no blue. Each number can be anything from 0 to 255.</p>
+<h2>Make it yours</h2>
+<p>Change the numbers and upload again. Can you find orange? Then try to <a href="../ideas/rgb.html">mix five named colors</a>.</p>
+<h2>Credits</h2>
+<p>Built by Sahasra, following <a href="https://github.com/marydavis/let-it-glow">Let it glow</a> by marydavis and the ELEGOO UNO R3 kit. The code and these instructions were written with AI help.</p>
+</div></div>
+<script>
+document.getElementById("copy").onclick = async () => {{
+  const code = document.getElementById("code"), say = document.getElementById("copied");
+  try {{ await navigator.clipboard.writeText(code.textContent); say.textContent = "Copied."; }}
+  catch {{ getSelection().selectAllChildren(code); say.textContent = "Selected. Press Ctrl+C to copy."; }}
+}};
+</script>''', "..", ("sims", "bench"))
 
 # One page for each concept
 for c in concepts:
@@ -462,7 +554,9 @@ page("index.html", "Sahasra Rayarao: electrical engineering", "Simple, hands-on 
 <ul class="list" data-next="3">
 {rows(ideas, ".")}</ul>
 <p><a href="ideas/index.html">See all {len(ideas)} ideas</a></p>
-<div data-has-finished hidden><h2>Finished projects</h2><ul class="list" data-finished="3"></ul><p><a href="projects/index.html">See all finished projects</a></p></div>
+<h2>Finished projects</h2>
+{first_project(".")}
+<ul class="list" data-finished="3"></ul><p><a href="projects/index.html">See all finished projects</a></p>
 <h2>Understand it</h2>
 <ul class="list">
 <li><h3><a href="ideas/world.html">Built around the world</a></h3><p>{len(world)} real projects by people everywhere, grouped by interest, from easy to hard.</p></li>
