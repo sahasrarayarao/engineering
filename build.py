@@ -5,6 +5,7 @@ The wiring pictures are in diagrams/. To change one, edit tools/circuits.py and 
 Progress is not stored here. It comes live from the Google Sheet (see assets/progress.js).
 """
 import html, json, pathlib, re, sys
+from urllib.parse import quote
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "tools"))
 import picture
@@ -166,7 +167,7 @@ def bench(i):
     return out
 
 
-def page(path, title, desc, body, root, scripts=()):
+def page(path, title, desc, body, root, scripts=(), head=""):
     tags = "".join(f'<script src="{root}/assets/{s}.js"></script>\n' for s in ("notes", "progress", *scripts))
     (ROOT / path).write_text(f'''<!DOCTYPE html>
 <html lang="en">
@@ -176,7 +177,7 @@ def page(path, title, desc, body, root, scripts=()):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="stylesheet" href="{root}/assets/style.css">
-</head>
+{head}</head>
 <body data-root="{root}">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
 <a href="{root}/index.html">Engineering</a><a href="{root}/ideas/index.html">Ideas</a><a href="{root}/projects/index.html">Projects</a><a href="{root}/components/index.html">Components</a><a href="{root}/concepts/index.html">Concepts</a><a href="{root}/dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
@@ -285,16 +286,73 @@ page("ideas/world.html", "Built around the world with Arduino starter kits", f"{
 </section></div>
 ''', "..", ("world",))
 
-# Finished builds that have a page of their own. These do not depend on the progress sheet.
-def first_project(root):
-    return f'''<ul class="list"><li><h3><a href="{root}/projects/let-it-glow.html">Let it glow</a></h3><div><p>Sahasra's first completed project, finished December 19, 2026. One light that turns red, then green, then blue. See the video and photos, then build your own.</p></div></li></ul>'''
+# Finished builds that have a page of their own, newest first. These do not depend on the progress sheet.
+SITE = "https://www.sahasrarayarao.com/engineering"
+projects = json.loads((ROOT / "src/projects.json").read_text(encoding="utf-8"))
 
+
+def finished(root, cover=False):
+    out = ""
+    for p in projects:
+        link = f'{root}/projects/{p["id"]}.html'
+        w, h = p["photo_size"]
+        img = f'<a href="{link}"><img class="cover" src="{root}/projects/{p["folder"]}/{p["photo"]}" width="{w}" height="{h}" alt="{esc(p["photo_alt"])}"></a>\n' if cover else ""
+        out += f'''{img}<ul class="list"><li><h3><a href="{link}">{esc(p["title"])}</a></h3><div><p>Finished {p["date"]}. {esc(p["about"])} See the video and photos, then build your own.</p></div></li></ul>\n'''
+    return out.rstrip("\n")
+
+
+def preview(p):
+    """Tags that make LinkedIn, X, WhatsApp and others show a picture with the link."""
+    tags = dict(type="article", site_name="Sahasra Rayarao", title=f'{p["title"]}, built by Sahasra Rayarao', description=p["about"] + " See the video, then build your own.",
+                url=f'{SITE}/projects/{p["id"]}.html', image=f'{SITE}/projects/{p["folder"]}/share.png')
+    tags.update({"image:width": 1200, "image:height": 630, "image:alt": p["photo_alt"]})
+    return "".join(f'<meta property="og:{k}" content="{esc(str(v))}">\n' for k, v in tags.items()) + '<meta name="twitter:card" content="summary_large_image">\n'
+
+
+# A share kit for each finished project: ready-made posts, share buttons and files to download
+for p in projects:
+    url, files = f'{SITE}/projects/{p["id"]}.html', p["folder"]
+    long, short = f'{p["long"]}\n{url}\n\n{p["tags"]}', f'{p["short"]}\n{url}\n\n{p["tags"]}'
+    assert len(short) - len(url) + 23 <= 280, f'The short post for {p["id"]} is too long for X'
+    links = [("X (Twitter)", f"https://twitter.com/intent/tweet?text={quote(short, safe='')}"), ("WhatsApp", f"https://wa.me/?text={quote(short, safe='')}"),
+             ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}"),
+             ("Email", f"mailto:?subject={quote('I built this: ' + p['title'], safe='')}&body={quote(short, safe='')}")]
+    page(f'projects/{p["id"]}-share.html', f'Share {p["title"]}', "Ready-made posts, pictures and buttons for sharing this project.", f'''<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Projects</a>, <a href="{p["id"]}.html">{esc(p["title"])}</a></p>
+<h1 class="page">Share {esc(p["title"])}</h1>
+<p>Pick a place to share. Nothing is posted until you press Post or Send there. The posts are written in Sahasra's voice.</p>
+<h2>LinkedIn</h2>
+<p>LinkedIn doesn't let a website fill in your post, so copy it first, then paste it in.</p>
+<pre class="post" id="long">{esc(long)}</pre>
+<div class="lab"><div class="tabs"><button type="button" data-copy="long">1. Copy the post</button><a class="button" href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe='')}" target="_blank" rel="noopener">2. Open LinkedIn</a></div></div>
+<h2>X, WhatsApp, Facebook and email</h2>
+<pre class="post" id="short">{esc(short)}</pre>
+<div class="lab"><div class="tabs">{"".join(f'<a class="button" href="{esc(h)}"' + ('' if h.startswith('mailto') else ' target="_blank" rel="noopener"') + f'>{n}</a>' for n, h in links)}<button type="button" data-copy="short">Copy the post</button><button type="button" id="phone" hidden>More apps</button></div></div>
+<p class="small">X, WhatsApp and email open with the post filled in. Facebook adds only the link, so copy the post first.</p>
+<h2>Instagram and anywhere else</h2>
+<p>Download the picture or video, then add it to your post.</p>
+<img class="card" src="{files}/share.png" width="1200" height="630" alt="Preview picture: {esc(p["photo_alt"])}">
+<div class="lab"><div class="tabs"><a class="button" href="{files}/share.png" download="{p["id"]}.png">Download the picture</a><a class="button" href="{files}/{p["video"]}" download="{p["id"]}.mp4">Download the video</a><button type="button" data-copy="url">Copy the link</button></div></div>
+<p id="url">{url}</p>
+<p id="said" class="count" role="status"></p>
+</div></div>
+<script>
+const said = document.getElementById("said");
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {{
+  const from = document.getElementById(b.dataset.copy), was = b.textContent;
+  try {{ await navigator.clipboard.writeText(from.textContent); said.textContent = b.textContent = "Copied"; setTimeout(() => b.textContent = was, 2000); }}
+  catch {{ getSelection().selectAllChildren(from); said.textContent = "Selected. Press Ctrl+C to copy."; }}
+}});
+if (navigator.share) {{
+  const b = document.getElementById("phone"); b.hidden = false;
+  b.onclick = () => navigator.share({{ text: document.getElementById("short").textContent }}).catch(() => {{}});
+}}
+</script>''', "..", head=preview(p) + '<meta name="robots" content="noindex">\n')
 
 page("projects/index.html", "Projects Sahasra has finished", "Finished electronics projects with photos, video and steps to follow.", f'''<div class="wrap">
 <h1 class="page">Projects</h1>
 <p class="text">Built, measured and explained by Sahasra.</p>
-<a href="let-it-glow.html"><img class="cover" src="2026-12-19/finished-red.jpg" width="1600" height="1205" alt="An RGB LED glowing red on a breadboard wired to an UNO"></a>
-{first_project("..")}
+{finished("..", cover=True)}
 <h2>Finished from the ideas list</h2>
 <p class="count" data-count></p>
 <ul class="list" data-finished></ul>
@@ -310,6 +368,7 @@ page("projects/let-it-glow.html", "Let it glow: Sahasra's first completed projec
 <h1 class="page">Let it glow</h1>
 <p class="ask">One light that turns red, then green, then blue, over and over.</p>
 <p><b>Finished December 19, 2026.</b> This is Sahasra's first completed project. It is an easy one to start with, and you can build it too by following the steps below.</p>
+<p><a href="let-it-glow-share.html">Share this project</a></p>
 <h2>Proof that it works</h2>
 </div>
 <div class="proof">
@@ -383,7 +442,7 @@ document.getElementById("copy").onclick = async () => {{
   try {{ await navigator.clipboard.writeText(code.textContent); say.textContent = "Copied."; }}
   catch {{ getSelection().selectAllChildren(code); say.textContent = "Selected. Press Ctrl+C to copy."; }}
 }};
-</script>''', "..", ("sims", "bench"))
+</script>''', "..", ("sims", "bench"), preview(next(p for p in projects if p["id"] == "let-it-glow")))
 
 # One page for each concept
 for c in concepts:
@@ -555,7 +614,7 @@ page("index.html", "Sahasra Rayarao: electrical engineering", "Simple, hands-on 
 {rows(ideas, ".")}</ul>
 <p><a href="ideas/index.html">See all {len(ideas)} ideas</a></p>
 <h2>Finished projects</h2>
-{first_project(".")}
+{finished(".")}
 <ul class="list" data-finished="3"></ul><p><a href="projects/index.html">See all finished projects</a></p>
 <h2>Understand it</h2>
 <ul class="list">

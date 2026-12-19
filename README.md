@@ -17,6 +17,14 @@ Then run `python build.py` and commit. To add an idea, put it at the end of `src
 
 `learn/` and `projects/mystery-part-meter.html` are lab pages written by hand. `projects/template.html` is a blank one to copy.
 
+## Add a finished project and its share kit
+1. Put the photos, video and code in a dated folder in `projects/`.
+2. Add the project's page. The "Let it glow" page in `build.py` is the one to copy.
+3. Add an entry at the top of `src/projects.json`, with a long post for LinkedIn and a short one for X.
+4. Run `python tools/share_card.py <id>` to make the preview picture, then `python build.py`.
+
+The share kit is at `projects/<id>-share.html`.
+
 ## Components and wiring pictures
 
 - `src/components.txt` holds one entry for each part. Run `python build.py` after a change.

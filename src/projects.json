@@ -1,0 +1,16 @@
+[
+  {
+    "id": "let-it-glow",
+    "title": "Let it glow",
+    "folder": "2026-12-19",
+    "date": "December 19, 2026",
+    "about": "One light that turns red, then green, then blue.",
+    "photo": "finished-red.jpg",
+    "photo_size": [1600, 1205],
+    "photo_alt": "An RGB LED glowing red on a breadboard wired to an UNO",
+    "video": "three-colors.mp4",
+    "long": "I finished my first electronics project: a light that changes from red to green to blue.\n\nAt first it stayed dark. The wiring was fine, but the board was still running a different program. Once I uploaded the right code, it lit up.\n\nWhat I learned: check the code as well as the wires.\n\nI wrote up every step with photos, a video and the code, so you can build one too:",
+    "short": "I built my first electronics project: a light that changes from red to green to blue! Here's the video, and the steps to build your own:",
+    "tags": "#Arduino #Electronics #STEM"
+  }
+]
