@@ -74,7 +74,7 @@
 <h2>How to wire it</h2>
 <p>Four wires. The motion <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensor</a> also uses 0x68, so the two clash on the same <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>.</p>
 <h2>Code to start with</h2><pre><code>#include &lt;Wire.h&gt;
-#include &quot;RTClib.h&quot;
+#include &quot;RTClib.h&quot;      // RTClib by Adafruit, from the Library Manager. The kit has a different one
 RTC_DS1307 rtc;
 void setup() {
   Serial.begin(9600); rtc.begin();

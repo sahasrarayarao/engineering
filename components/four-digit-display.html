@@ -30,12 +30,20 @@
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
 <h2>How to wire it</h2>
 <p>In the kit&#x27;s circuit the bars come from a <a class="term" href="../dictionary.html#74hc595" data-note="The kit&#x27;s shift register chip. Three pins control eight outputs." data-more="../concepts/binary-and-shift-registers.html" data-part="../components/74hc595.html">74HC595</a>, and each digit leg goes to <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">ground</a> through 220 Ω, so all four show the same thing. To show different digits, move the digit legs to <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a>, keep the <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html" data-part="../components/resistor.html">resistors</a>, and switch them in turn.</p>
-<h2>Code to start with</h2><pre><code>// The heart of multiplexing. Digit legs on pins 2 to 5, LOW means on.
+<h2>Code to start with</h2><pre><code>// Shows 1234. Digit legs on pins 2 to 5, LOW means on.
+byte number[4] = {B01100000, B11011010, B11110010, B01100110};   // 1, 2, 3, 4
 void showDigit(int place, byte bars) {
   for (int p = 2; p &lt;= 5; p++) digitalWrite(p, HIGH);   // all off first
   digitalWrite(9, LOW); shiftOut(8, 10, LSBFIRST, bars); digitalWrite(9, HIGH);
   digitalWrite(2 + place, LOW);
   delay(2);
+}
+void setup() {
+  for (int p = 2; p &lt;= 5; p++) pinMode(p, OUTPUT);
+  for (int p = 8; p &lt;= 10; p++) pinMode(p, OUTPUT);
+}
+void loop() {
+  for (int place = 0; place &lt; 4; place++) showDigit(place, number[place]);
 }</code></pre>
 <h2>Is it working?</h2>
 <p>Ground one digit leg at a time and see which digit lights.</p>

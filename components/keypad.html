@@ -143,7 +143,7 @@
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
 <h2>How to wire it</h2>
 <p>Eight wires in order. If the keys come out mixed up, the connector is the other way round.</p>
-<h2>Code to start with</h2><pre><code>#include &lt;Keypad.h&gt;
+<h2>Code to start with</h2><pre><code>#include &lt;Keypad.h&gt;      // Keypad, from the Library Manager or the kit download
 char keys[4][4] = {{&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;A&#x27;}, {&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;,&#x27;B&#x27;}, {&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;,&#x27;C&#x27;}, {&#x27;*&#x27;,&#x27;0&#x27;,&#x27;#&#x27;,&#x27;D&#x27;}};
 byte rows[4] = {9, 8, 7, 6}, cols[4] = {5, 4, 3, 2};
 Keypad pad = Keypad(makeKeymap(keys), rows, cols, 4, 4);

@@ -30,7 +30,7 @@
 <p class="small">These are typical values. The datasheet for your exact part always wins.</p>
 <h2>How to wire it</h2>
 <p>Use the end marked DIN, not DOUT. One dim module can run from the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>. For several, or for full brightness, use the <a class="term" href="../dictionary.html#power-supply-module" data-note="The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V." data-more="../concepts/motor-drivers.html" data-part="../components/power-module.html">power module</a>.</p>
-<h2>Code to start with</h2><pre><code>#include &quot;LedControl.h&quot;
+<h2>Code to start with</h2><pre><code>#include &quot;LedControl.h&quot;                  // LedControl, from the Library Manager or the kit download
 LedControl lc(12, 10, 11, 1);            // DIN, CLK, CS, one module
 byte smile[8] = {B00111100, B01000010, B10100101, B10000001,
                  B10100101, B10011001, B01000010, B00111100};

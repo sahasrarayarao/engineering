@@ -30,7 +30,7 @@
 <h2>How to wire it</h2>
 <p>Seven wires. The power must be 3.3V. The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="" data-part="../components/uno.html">UNO</a>&#x27;s signals are 5 V, which is more than the chip is designed for. The kit connects them directly and it usually works, but a careful design adds a level shifter.</p>
 <h2>Code to start with</h2><pre><code>#include &lt;SPI.h&gt;
-#include &lt;MFRC522.h&gt;
+#include &lt;MFRC522.h&gt;                      // MFRC522, from the Library Manager or the kit download
 MFRC522 reader(10, 9);                    // SS, RST
 void setup() { Serial.begin(9600); SPI.begin(); reader.PCD_Init(); }
 void loop() {
