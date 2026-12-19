@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery Part Meter</title>
+<meta name="description" content="Measuring unknown resistors and capacitors with an UNO R3.">
+<!-- Delete the next line when this page is finished, so search engines can list it -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Sahasra Rayarao</a>
+<a href="../index.html#learn">Learn</a><a href="../index.html#projects">Projects</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/">Art</a></div></header>
+<!-- Delete this strip when the page is finished -->
+<div class="draft"><div class="wrap">Draft: this experiment is still in progress.</div></div>
+<main>
+<div class="wrap"><div class="text">
+<h1 class="page">Mystery Part Meter</h1>
+<p>Can an UNO work out the value of a part it has never seen? This project measures resistors first, then capacitors, and finds out where the method stops working.</p>
+<div class="todo">Prediction: how close will it get, in percent? Which parts will be hardest to measure? Write this before building.</div>
+<h2>Stage 1: an unknown resistor</h2>
+<p>Connect a known resistor from 5V to pin A0, and the mystery resistor from A0 to GND. The two share the 5 volts in proportion to their resistance, so the voltage at A0 gives the mystery value away.</p>
+<ol>
+<li>Use Ohm's law to work out a formula for the unknown resistance from the A0 reading. The reading runs from 0 to 1023.</li>
+<li>Measure the known resistor with a multimeter. Use that value, not the one printed on it.</li>
+<li>Write the code: read A0, apply the formula, print the answer.</li>
+<li>Test at least 10 resistors against the multimeter.</li>
+<li>Repeat with a different known resistor. Which parts became easier to measure, and why?</li>
+</ol>
+<div class="todo">The formula, worked out step by step by hand.</div>
+<h2>Stage 2: an unknown capacitor</h2>
+<p>A capacitor charging through a resistor reaches about 63% of the full voltage after one time constant, which is resistance × capacitance. Time that moment and you can work out the capacitance.</p>
+<ol>
+<li>Discharge the capacitor through a 220 Ω resistor before every run.</li>
+<li>Charge it through 10 kΩ and time how long A0 takes to reach 63% of 1023.</li>
+<li>Divide the time by the resistance.</li>
+<li>Start with 100 µF, which should take about 1 second. Then try 10 µF.</li>
+<li>Try the 104 ceramic (100 nF), then the 22 pF. Find where the method fails and explain why.</li>
+</ol>
+<p class="safe">Electrolytic capacitors have a positive and a negative side. The stripe marks the negative leg, which goes to GND.</p>
+<h2>Circuit and code</h2>
+<div class="todo">Hand-drawn schematic, a photo, and a link to the code with a comment on each step.</div>
+<h2>Results</h2></div>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Multimeter</th><th>My meter</th><th>Error (%)</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="text">
+<div class="todo">Graph of error against part value. What pattern do you see?</div>
+<h2>What failed</h2><div class="todo">What went wrong, and how you found the cause.</div>
+<h2>Limits and next version</h2><div class="todo">The smallest and largest values it can measure well, and what you would change.</div>
+<h2>Explain it in 90 seconds</h2><div class="todo">Video link. One idea, one surprise, no jargon.</div>
+</div></div>
+</main>
+<footer><div class="wrap">Built by Sahasra Rayarao. Lessons start from the ELEGOO UNO R3 kit. Everything here runs on 9 volts or less.</div></footer>
+</body>
+</html>

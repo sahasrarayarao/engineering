@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does an LED need a resistor?</title>
+<meta name="description" content="Ohm's law with one LED and three resistors.">
+<!-- Delete the next line when this page is finished, so search engines can list it -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Sahasra Rayarao</a>
+<a href="../index.html#learn">Learn</a><a href="../index.html#projects">Projects</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/">Art</a></div></header>
+<!-- Delete this strip when the page is finished -->
+<div class="draft"><div class="wrap">Draft: this experiment is still in progress.</div></div>
+<main>
+<div class="wrap"><div class="text">
+<h1 class="page">Why does an LED need a resistor?</h1>
+<p>An LED doesn't limit its own current very well. Once it turns on, a small rise in voltage causes a big rise in current, and too much current burns it out. A resistor in the same loop keeps the current at a safe level.</p>
+<div class="todo">Sahasra: replace the paragraph above with your own explanation. What would you compare it to, and where does that comparison stop working?</div>
+<h2>Try it on screen</h2></div>
+<div class="circuit text" data-circuit><p>Turn on JavaScript to use the circuit.</p></div>
+<div class="text">
+<h2>The one formula</h2>
+<p>A red LED uses about 2 volts. The resistor gets what is left of the 5 volts. Ohm's law then gives the current:</p>
+<p class="formula">current = (5 V − LED voltage) ÷ resistance</p>
+<h2>Build it</h2>
+<p>You need an UNO R3, a breadboard, a red LED, two jumper wires, and 220 Ω, 1 kΩ and 10 kΩ resistors. There is no code: the UNO only supplies power.</p>
+<ol>
+<li>Keep the UNO unplugged while you wire.</li>
+<li>Connect 5V to one end of the 220 Ω resistor.</li>
+<li>Connect the other end to the LED's long leg.</li>
+<li>Connect the LED's short leg to GND.</li>
+<li>Check the loop, then plug in the USB cable.</li>
+</ol>
+<div class="todo">Photo of Sahasra's circuit, and her own drawing of it.</div>
+<h2>Predict, then measure</h2>
+<p>Fill in the predictions before building. To find the current, measure the voltage across the resistor and divide it by the resistance. That is safer than putting the meter in the loop.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Resistor</th><th>Its measured value</th><th>Predicted current</th><th>Voltage across it</th><th>Actual current</th><th>Difference</th></tr></thead>
+<tbody><tr><td>220 Ω</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>1 kΩ</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10 kΩ</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="text">
+<h2>What I learned</h2>
+<div class="todo">Why don't the predicted and actual currents match exactly? Was the LED voltage really 2 V? Did it change with each resistor?</div>
+<h2>What I got wrong</h2>
+<div class="todo">The mistake, how you noticed it, and how you fixed it.</div>
+<h2>What happens if…</h2>
+<ul><li>you turn the LED around?</li><li>you put the resistor after the LED instead of before it?</li><li>you swap the red LED for a blue one, using 220 Ω?</li></ul>
+<p>Guess first, then test.</p>
+<p class="safe">Never connect the LED straight across 5V and GND. It can burn out at once.</p>
+</div></div>
+</main>
+<footer><div class="wrap">Built by Sahasra Rayarao. Lessons start from the ELEGOO UNO R3 kit. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/led.js"></script>
+</body>
+</html>
