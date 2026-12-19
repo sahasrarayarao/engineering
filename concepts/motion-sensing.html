@@ -26,7 +26,7 @@
 <h2>Parts that use it</h2>
 <ul><li><a href="../components/mpu-6500.html">MPU-6500 motion sensor</a></li></ul>
 <h2>See it working</h2>
-<ul><li><a href="../ideas/gyro.html">Feel movement in three directions</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+<ul><li><a href="../ideas/gyro.html">Feel movement in three directions</a></li><li><a href="../ideas/hourglass.html">An hourglass made of light</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
 </div></div>
 <script src="../assets/calc.js"></script>
 <script>calc([{"name": "x", "label": "Sideways reading", "min": -16384.0, "max": 16384.0, "step": 64.0, "start": 4096.0, "unit": ""}, {"name": "z", "label": "Upward reading", "min": 1.0, "max": 16384.0, "step": 64.0, "start": 15872.0, "unit": ""}], (v, f) => "Tilt = " + f(Math.atan2(v.x, v.z) * 180 / Math.PI) + "°.");</script>

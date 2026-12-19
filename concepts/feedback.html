@@ -26,7 +26,7 @@
 <h2>Parts that use it</h2>
 <ul><li><a href="../components/mpu-6500.html">MPU-6500 motion sensor</a></li><li><a href="../components/servo.html">SG90 servo</a></li></ul>
 <h2>See it working</h2>
-<ul><li><a href="../ideas/servo.html">Point to an exact angle</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+<ul><li><a href="../ideas/servo.html">Point to an exact angle</a></li><li><a href="../ideas/light-follower.html">Follow the light like a sunflower</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li><li><a href="../ideas/ball-beam.html">The ball that won&#x27;t roll off</a></li></ul>
 </div></div>
 <script src="../assets/calc.js"></script>
 <script>calc([{"name": "t", "label": "Target", "min": 15.0, "max": 35.0, "step": 0.5, "start": 25.0, "unit": "°C"}, {"name": "m", "label": "Measured", "min": 15.0, "max": 35.0, "step": 0.5, "start": 28.0, "unit": "°C"}, {"name": "g", "label": "Gain", "min": 1.0, "max": 100.0, "step": 1.0, "start": 30.0, "unit": ""}], (v, f) => "Error = " + f(v.m - v.t) + " °C, so the fan gets " + Math.max(0, Math.min(255, Math.round(v.g * (v.m - v.t)))) + " out of 255.");</script>

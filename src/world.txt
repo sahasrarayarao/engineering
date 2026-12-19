@@ -1,0 +1,409 @@
+# Real things people built with the parts in this kit, or parts like them. Checked against the linked pages in December 2026.
+# = title | group | easy, medium or hard
+# who: the builder, as they name themselves. where: only if the source says so.
+# extra: anything needed that is not in the kit. Leave it empty if the kit is enough.
+# parts: component ids. idea: ids of our own ideas that lead to it.
+
+= Memory game | Games and play | easy
+who: SparkFun
+where: Circuit 2C in their beginner's guide
+link: https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v41/circuit-2c-simon-says-game
+what: Four lights flash in an order and you repeat it on four buttons. It gets one step longer every round.
+extra:
+parts: led; push-button; passive-buzzer; resistor
+idea: memory-game; buttons
+
+= Electronic die | Games and play | easy
+who: Hack Club
+link: https://workshops.hackclub.com/seven_segment_display/
+what: Press a button and a number from 1 to 6 appears. You build it on screen first, then with real parts.
+extra:
+parts: seven-segment; push-button; resistor
+idea: dice; seven-segment
+
+= Reflexes game | Games and play | easy
+who: jablan
+link: https://www.instructables.com/Arduino-Reflexes-Game/
+what: An LED lights up, you hit the button, and the screen shows your time. It remembers the best one.
+extra:
+parts: led; push-button; lcd1602
+idea: reaction
+
+= Two-player reaction race | Games and play | easy
+who: Saiyam
+link: https://www.instructables.com/Arduino-Two-Player-Reaction-Timer-Game/
+what: The same test, with two people racing to press first.
+extra:
+parts: push-button; led
+idea: reaction
+
+= Endless runner on a text screen | Games and play | medium
+who: Joshua Brooks, remade by SparkFun
+link: https://learn.sparkfun.com/tutorials/endless-runner-game/all
+what: A little figure runs across the two-line screen and jumps over blocks. The whole game uses one button.
+extra:
+parts: lcd1602; push-button; potentiometer
+idea: reaction; lcd
+
+= Pong on 64 lights | Games and play | medium
+who: ej7
+link: https://projecthub.arduino.cc/ej7/arduino-uno-8x8-led-matrix-pong-game-max7219-c5b07c
+what: The classic bat-and-ball game, shrunk to eight dots by eight and steered with the joystick.
+extra:
+parts: led-matrix; joystick
+idea: pong; matrix
+
+= Snake with a score screen | Games and play | medium
+who: valibojici
+where: Made for a university robotics course
+link: https://github.com/valibojici/Snake-Arduino
+what: Snake on the light matrix, the score on the text screen, and a buzzer for the sound effects.
+extra:
+parts: led-matrix; joystick; lcd1602; passive-buzzer
+idea: pong; lcd
+
+= Matrix Shooter | Games and play | hard
+who: adrian-gabv
+where: Made for a robotics course
+link: https://github.com/adrian-gabv/matrix-shooter
+what: A small arcade game, with words on the text screen and the action on the light matrix.
+extra:
+parts: led-matrix; joystick; lcd1602
+idea: pong
+
+= Treasure hunt box | Games and play | hard
+who: A student group at Queen Mary University of London
+where: United Kingdom, 2022
+link: https://cio.eecs.qmul.ac.uk/portfolio/group-1-escape-room-game-treasure-hunt/
+what: Tap a tag to begin, solve three riddles, and a servo opens the box that hides the key to the next game.
+extra:
+parts: rc522; servo; push-button; potentiometer; led
+idea: rfid; lock
+
+= Escape room lock with four readers | Games and play | hard
+who: Annaane
+link: https://blog.arduino.cc/2018/05/16/an-arduino-based-rfid-tag-system-perfect-for-escape-rooms/
+what: The door opens only when all the objects stand in their right places. Each one hides a tag.
+extra: three more RFID readers and a lock
+parts: rc522; relay
+idea: rfid; relay
+
+= Morse code converter | Sound and messages | easy
+who: carlosaugustopvas
+link: https://projecthub.arduino.cc/carlosaugustopvas/morse-code-converter-ffa7d2
+what: Tap dots and dashes on buttons, hear them on the buzzer, and read the letters on the screen.
+extra:
+parts: push-button; passive-buzzer; lcd1602
+idea: buttons; lcd
+
+= Dash and dot, read by light | Sound and messages | medium
+who: Kathitjoshi
+where: A fourth-semester college project
+link: https://github.com/Kathitjoshi/arduino-morse-encoder-decoder
+what: Flash a torch at a light sensor in Morse code and read your message on the screen. It can feel taps too.
+extra: a piezo disc, only for the tapping part
+parts: photoresistor; lcd1602; potentiometer
+idea: photocell; led-sensor
+
+= Theremax, a hand-waving instrument | Sound and messages | medium
+who: mddub
+link: https://github.com/mddub/theremax
+what: Move your hand to play a C major scale across six octaves. A dial sets the octave, and it can record a loop.
+extra:
+parts: hc-sr04; passive-buzzer; rotary-encoder; 74hc595; push-button; led
+idea: air-theremin; shift
+
+= Draw your voice | Sound and messages | medium
+who: Sam Clane
+link: https://samclane.github.io/Voice-Spectrum-Display/
+what: A Python program on the computer splits your voice into low and high notes, and the light matrix shows how strong each one is.
+extra:
+parts: led-matrix
+idea: matrix; sound-sensor
+
+= The secret knock lock | Sound and messages | medium
+who: Steve Hoefer
+where: 2009
+link: https://grathio.com/2009/11/secret_knock_detecting_door_lock
+what: The door opens only to the right rhythm of knocks.
+extra: a piezo disc to feel the knocks, and a small gear motor
+parts: push-button; led
+idea: lock; sound-sensor
+
+= One LED that also sees | Sound and messages | hard
+who: Paul Dietz, William Yerazunis and Darren Leigh
+where: Mitsubishi Electric Research Laboratories, 2003
+link: https://merl.com/publications/TR2003-35
+what: The research paper that shows how an ordinary LED on two pins can sense light, and even trade data with another LED.
+extra:
+parts: led; resistor
+idea: led-sensor
+
+= Two boards that talk with LEDs | Sound and messages | hard
+who: Giovanni Blu Mitolo
+where: 2019
+link: https://hackaday.com/2019/12/22/optical-communication-using-leds-alone
+what: One LED on each board both shines and listens, so the light itself carries the message.
+extra: a second UNO
+parts: led; resistor
+idea: led-sensor; serial
+
+= Remote control that copies remotes | Sound and messages | hard
+who: Ken Shirriff
+where: 2009
+link: https://www.righto.com/2009/09/arduino-universal-remote-record-and.html
+what: It records the flashes from a remote and plays them back.
+extra: an infrared LED
+parts: ir-receiver; remote-control; push-button
+idea: infrared
+
+= Let it glow | Art and time | easy
+who: marydavis
+where: Made with an ELEGOO starter kit
+link: https://github.com/marydavis/let-it-glow
+what: A friendly first lesson with one color-changing light. Good to follow with someone younger.
+extra:
+parts: rgb-led; resistor; breadboard
+idea: rgb
+
+= Two-panel digital and binary clock | Art and time | medium
+who: lagsilva
+link: https://www.instructables.com/Digital-and-Binary-Clock-With-Two-LED-Matrix-and-R/
+what: The time in ordinary digits, and again in binary for people who like a puzzle.
+extra: a second light matrix
+parts: led-matrix; ds1307
+idea: clock; matrix
+
+= Hourglass made of light | Art and time | medium
+who: Prathamesh Barik, Circuit Digest
+where: 2023
+link: https://circuitdigest.com/microcontroller-projects/making-arduino-based-hourglass-using-led-matrix-displays
+what: Grains of light fall like sand. A motion sensor knows when you turn it over.
+extra: an Arduino Pro Mini, a rechargeable battery and a cut case. The kit's UNO can run a one-panel version
+parts: led-matrix; mpu-6500
+idea: hourglass
+
+= The $25 drawing machine | Art and time | hard
+who: ShaynaTheMaker
+where: Made for a school English class
+link: https://www.instructables.com/25-Recycled-Polargraph/
+what: Two motors move a hanging pen across paper and draw pictures. Built mostly from recycled things.
+extra: a second stepper motor and driver
+parts: stepper; uln2003
+idea: stepper
+
+= FitnessCat, a drawing robot | Art and time | hard
+who: Daniel Osika and team
+where: Fab Academy at Benfica, 2025
+link: https://fabacademy.org/2025/labs/benfica/students/daniel-osika/WEEK12-13/
+what: Another hanging pen robot, with a diary of how the team designed and built it.
+extra: a second stepper motor and driver, belts and counterweights
+parts: stepper; uln2003; servo
+idea: stepper; servo
+
+= A table that draws in sand | Art and time | hard
+who: Printerforge
+link: https://www.instructables.com/Mini-Sisyphus-Sand-Table/
+what: A machine under the table moves a ball through sand, leaving slow, careful patterns.
+extra: sand, a ball, a magnet and the moving parts
+parts: stepper; uln2003
+idea: stepper
+
+= Flood warning | Help and protect | easy
+who: appu22
+link: https://github.com/appu22/smart-flood-warning-system
+what: A distance sensor looks down at the water. When the water gets too close, a light and a buzzer come on.
+extra:
+parts: hc-sr04; led; active-buzzer
+idea: too-close; water
+
+= Is this water clean? | Help and protect | easy
+who: Caio Fiorotti, Henrique Caetano and Matheus Schreiber
+where: With help from a teacher at UFES, Brazil
+link: https://github.com/matheusschreiber/Arduino-based-turbidity-sensor
+what: Shine a torch through a cup of water onto a light sensor. Five LEDs show how cloudy it is, for far less than a shop-bought sensor.
+extra:
+parts: photoresistor; led; resistor
+idea: photocell
+
+= Parking assistant | Help and protect | easy
+who: Michael Klements, The DIY Life
+where: Made with the smaller ELEGOO UNO kit, 2020
+link: https://the-diy-life.com/elegoo-uno-project-super-starter-kit-unboxing-review/
+what: Shows the distance on the screen, with a light that changes color as you get close.
+extra:
+parts: hc-sr04; lcd1602; rgb-led; push-button
+idea: too-close; ultrasonic
+
+= Tap-in attendance | Help and protect | medium
+who: Muneeb Ur Rehman Sidhar
+where: UET Taxila, Pakistan
+link: https://github.com/muneebsidhar/smart_attendance_system-arduino_project
+what: A student taps a card and their name appears on the screen. Unknown cards are turned away.
+extra:
+parts: rc522; lcd1602; active-buzzer; led
+idea: rfid; lcd
+
+= Card-controlled door | Help and protect | medium
+who: retroBoy97
+link: https://github.com/retroBoy97/Smart-Door-Control-System-Arduino
+what: The right card turns a servo like a door bolt, with a green light and a happy sound. The wrong one gets red.
+extra:
+parts: rc522; servo; lcd1602; led; passive-buzzer
+idea: lock; rfid
+
+= Smart blind stick | Help and protect | hard
+who: Nuratiqah Shamsuddin and Muhammad Mahadi Abdul Jamil
+where: Universiti Tun Hussein Onn Malaysia, 2021
+link: https://doi.org/10.30880/eeee.2021.02.02.022
+what: A walking stick that warns of obstacles with sound and can report where its owner is.
+extra: GPS and phone-network modules. A copy made at home is not a safety device
+parts: hc-sr04; active-buzzer
+idea: too-close
+
+= An earthquake detector for the classroom | Help and protect | hard
+who: Liceo Paschini, with scientists from OGS
+where: Tolmezzo, Italy, 2016
+link: https://meetingorganizer.copernicus.org/ESC2016/ESC2016-629.pdf
+what: A school in the area hit by the 1976 Friuli earthquake built its own seismograph, to show how real ones work.
+extra: an ADXL345 motion sensor. The kit's own sensor can stand in for a first try
+parts: mpu-6500
+idea: gyro
+
+= Weather logger | Science and nature | easy
+who: lefteris1993
+link: https://projecthub.arduino.cc/lefteris1993/temperature-and-humidity-logger-per-hour-a78db2
+what: Samples the air every 15 minutes and averages each hour, so you can graph a whole day.
+extra: an SD card module. Copying from the Serial Monitor works too
+parts: dht11; lcd1602; potentiometer
+idea: dht; two-thermometers
+
+= A panel that follows the sun | Science and nature | medium
+who: Clean Energy Institute, University of Washington
+where: United States
+link: https://www.cei.washington.edu/wp-content/uploads/2018/10/arduino-tracker.pdf
+what: Two light sensors with a small wall between them. The servo turns until both see the same light.
+extra:
+parts: photoresistor; servo; resistor
+idea: light-follower
+
+= Measure gravity with a pendulum | Science and nature | medium
+who: Fausto Casaburo
+where: Sapienza University of Rome, Italy, 2021
+link: https://arxiv.org/abs/2107.10792
+what: A home experiment for students who couldn't go to the lab during COVID-19. Time the swings with a light beam and work out g.
+extra: an infrared sender and receiver pair
+parts: uno; breadboard; jumper-wires
+idea: serial; photocell
+
+= Camera that waits for animals | Science and nature | hard
+who: Andrew Quitmeyer
+where: 2017
+link: https://blog.arduino.cc/2017/03/28/arduino-controlled-360-camera-trap-for-animal-photography/
+what: Motion sensors set off a 360° camera when an animal walks past.
+extra: a 360° camera and more motion sensors
+parts: hc-sr501
+idea: motion
+
+= Float things on sound | Science and nature | hard
+who: Ulrich Schmerold
+where: Bavaria, Germany
+link: https://makezine.com/projects/micro-ultrasonic-levitator
+what: Two ultrasonic transmitters face each other, and tiny light objects hang in the still points between them.
+extra: an Arduino Nano, and an HC-SR04 that you take apart for good. Buy a spare one
+parts: hc-sr04; l293d
+idea: ultrasonic; sound-ruler
+
+= Follow the stars | Science and nature | hard
+who: Gerald Gattringer
+where: 2018
+link: https://hackaday.com/2018/05/16/arduino-star-tracker-raises-the-bar
+what: The kit's kind of motor turns a camera to keep up with the sky, so long photos show sharp stars.
+extra: an Arduino Nano, a camera, and three metal plates to cut and drill
+parts: stepper; uln2003
+idea: stepper
+
+= Camera with one pixel | Science and nature | hard
+who: Tucker Shannon
+link: https://hackaday.com/tag/tcs34725/
+what: One light sensor looks at one spot at a time, and the picture builds up very slowly.
+extra: a TCS34725 color sensor and a turning mount
+parts: stepper; uln2003
+idea: radar; stepper
+
+= Joystick throttle for a fan | Robots and tools | easy
+who: Michael Klements, The DIY Life
+where: Made with the smaller ELEGOO UNO kit, 2020
+link: https://the-diy-life.com/elegoo-uno-project-super-starter-kit-unboxing-review/
+what: One direction of the joystick sets the fan's speed and which way it turns. It's just two kit lessons joined together.
+extra:
+parts: joystick; l293d; dc-motor
+idea: motor; joystick
+
+= Binary adding machine | Robots and tools | easy
+who: Luke Jennings
+link: https://github.com/LukeJenningsMQ/Arduino-binary-adder
+what: Set two numbers in ones and zeros with four buttons. The screen shows them in decimal and hexadecimal and adds them.
+extra:
+parts: push-button; led; lcd1602
+idea: buttons; shift
+
+= Pocket calculator | Robots and tools | easy
+who: Mrinnovative
+where: 2022
+link: https://hackaday.io/project/185509-diy-calculator-using-arduino
+what: The keypad and the screen become a working calculator.
+extra:
+parts: keypad; lcd1602; potentiometer
+idea: keypad; lcd
+
+= Room radar | Robots and tools | medium
+who: Dejan Nedelkovski, HowToMechatronics
+link: https://howtomechatronics.com/projects/arduino-radar-project/
+what: A distance sensor sweeps on a servo while the computer draws a radar screen.
+extra:
+parts: hc-sr04; servo
+idea: radar
+
+= Radar that measures speed | Robots and tools | medium
+who: A student group at RUET
+where: Rajshahi University of Engineering & Technology, Bangladesh, 2026
+link: https://github.com/Raiyan2064/arduino-based-radar
+what: The same idea with a second, fixed sensor that works out how fast something is coming.
+extra: a second distance sensor and a microwave motion sensor
+parts: hc-sr04; servo
+idea: radar
+
+= Armduino, a joystick robot arm | Robots and tools | hard
+who: RJN, age 16
+link: https://www.instructables.com/Armduino-a-Controllable-Robotic-Arm-System-Using-M/
+what: A small arm that you steer with the joystick, with a colored light on board.
+extra: more micro servos, and material for the arm
+parts: servo; joystick; rgb-led
+idea: servo; joystick
+
+= Ball that won't roll off | Robots and tools | hard
+who: somniumLux
+where: A bachelor's thesis in electrical engineering
+link: https://github.com/somniumLux/Ball-and-Beam-System-with-PID-control
+what: An ultrasonic sensor watches a ping-pong ball, and a servo tilts the beam to bring it back to the middle.
+extra: a beam and a ping-pong ball
+parts: hc-sr04; servo
+idea: ball-beam
+
+= Walking wind creature | Robots and tools | hard
+who: Maker 101
+link: https://hackaday.com/tag/strandbeest/
+what: A small version of Theo Jansen's walking machines, driven from an ordinary remote control.
+extra: 3D-printed legs, two gear motors and a battery pack
+parts: l293d; ir-receiver; remote-control; dc-motor
+idea: motor; infrared
+
+= A cart that reads its path | Robots and tools | hard
+who: Students at KGiSL Institute of Technology
+where: Coimbatore, India
+link: https://github.com/Vickymith/rfid-agv-obstacle-avoidance
+what: Tags on the floor tell the cart to turn, stop or wait, and an ultrasonic sensor stops it before it hits anything.
+extra: a wheeled chassis with motors
+parts: rc522; hc-sr04; lcd1602
+idea: rfid; ultrasonic

@@ -24,7 +24,7 @@ def words(end, spec):
 
 def color(wire, n):
     a, b = wire
-    low = lambda e: "GND" in e[1] or e[0] == "ground" or e[1] == "−"
+    low = lambda e: "GND" in e[1] or e[0].endswith("ground") or e[1] == "−"
     high = lambda e: e[0] == "plus" or e[1] in ("5V", "3.3V", "VCC", "+5V") or (e[1] == "+" and e[0] != "buzzer")
     if low(a) or low(b): return "#15264b"
     if high(a) or high(b): return "#d92b21"
@@ -44,7 +44,7 @@ for name, c in circuits.make().items():
             colors.append(color(w, n)); n += colors[-1] in picture.COLORS
         try: (OUT / f"{name}-picture.svg").write_text(picture.draw(name, c["parts"], wires, colors), encoding="utf-8", newline="\n")
         except RuntimeError as e: print("FAILED", name, e); failed = True
-    for key, end in (("schematic", ""), ("second", "-2")):
+    for key, end in (("schematic", ""), ("second", "-2"), ("third", "-3")):
         if c.get(key): (OUT / f"{name}-schematic{end}.svg").write_text(schematic.draw(c[key]), encoding="utf-8", newline="\n")
     print(name, len(wires), flush=True)
 (OUT / "wires.json").write_text(json.dumps(captions, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")

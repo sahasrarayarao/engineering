@@ -134,4 +134,55 @@ def make():
     C["steady-hand"] = dict(parts={"uno": UNO, "servo": ("servo", 560, -60), "motion_sensor": ("mpu", 200, 450), "power": ("power", 900, 260), "plus": ("rail+5", 560, 250), "ground": ("rail-5", 560, 360)},
         wires=["power.5V > plus.t5", "power.GND > ground.t5", "uno.GND.3 > ground.t1", "uno.9 > servo.signal", "plus.t2 > servo.5V", "ground.t2 > servo.GND", "uno.5V > motion_sensor.VCC", "uno.GND.2 > motion_sensor.GND", "uno.A4 > motion_sensor.SDA", "uno.A5 > motion_sensor.SCL"],
         schematic=["UNO", [("9", [], "signal"), ("@+5V module", [], "+"), ("GND", [], "−")], "Servo\nSG90"], second=["UNO", [("A4", [], "SDA"), ("A5", [], "SCL"), ("5V", [], "VCC"), ("GND", [], "GND")], "Motion sensor\nMPU-6500"])
+    # Ideas inspired by builds around the world
+    p = {"uno": UNO, "buzzer": ("buzzer", -190, -20), "ground": ("rail-16", 520, 60), "button_ground": ("rail-8x86.4", -120, -120)}
+    w = ["uno.GND.3 > ground.b1", "uno.GND.1 > button_ground.b5"]; lights, keys = [], []
+    for k, (c, led, btn) in enumerate((("red", 2, 9), ("yellow", 3, 10), ("blue", 4, 11), ("green", 5, 12))):
+        p[f"{c}_resistor"] = ("r220", 560 + k * 170, -240, 90); p[f"{c}_LED"] = (f"led-{c}", 531 + k * 170, -110)
+        p[f"{c}_button"] = ("button", 320 - k * 160, -260)
+        w += [f"uno.{led} > {c}_resistor.1", f"{c}_resistor.2 > {c}_LED.A", f"{c}_LED.C > ground.t{1 + 4 * k}"]
+        lights.append((str(led), ["R:220 Ω", f"LED:{c}"], G)); keys.append((str(btn), [f"SW:{c} button"], G))
+    for k, (c, btn) in enumerate((("red", 9), ("yellow", 10), ("blue", 11), ("green", 12))):
+        w += [f"uno.{btn} > {c}_button.2.r", f"{c}_button.1.l > button_ground.t{(6, 4, 2, 1)[k]}"]
+    w += ["uno.8 > buzzer.+", "uno.GND.2 > buzzer.-"]
+    C["memory-game"] = dict(parts=p, wires=w, schematic=["UNO", lights + keys + [("8", ["BUZ:passive buzzer"], G), ("GND", [], G)], ""])
+    sonar = ["uno.11 > distance_sensor.TRIG", "uno.12 > distance_sensor.ECHO"]
+    echo = ["UNO", [("11", [], "Trig"), ("12", [], "Echo"), ("5V", [], "VCC"), ("GND", [], "GND")], "Distance sensor\nHC-SR04"]
+    turn = ["UNO", [("9", [], "signal"), ("5V", [], "+"), ("GND", [], "−")], "Servo\nSG90"]
+    C["too-close"] = dict(parts={"uno": UNO, "distance_sensor": ("sonar", 60, -290), "resistor": ("r220", 520, -110), "LED": ("led-red", 660, -190), "buzzer": ("buzzer", 560, 60), "ground": ("rail-6", 540, 260)},
+        wires=["uno.5V > distance_sensor.VCC", *sonar, "uno.GND.1 > distance_sensor.GND", "uno.GND.3 > ground.t1", "uno.6 > resistor.1", "resistor.2 > LED.A", "LED.C > ground.t6", "uno.8 > buzzer.+", "buzzer.- > ground.t2"],
+        schematic=echo, second=["UNO", [("6", ["R:220 Ω", "LED:red"], G), ("8", ["BUZ:active buzzer"], G), ("GND", [], G)], ""])
+    C["air-theremin"] = dict(parts={"uno": UNO, "distance_sensor": ("sonar", 60, -290), "buzzer": ("buzzer", 560, 0)},
+        wires=["uno.5V > distance_sensor.VCC", *sonar, "uno.GND.1 > distance_sensor.GND", "uno.8 > buzzer.+", "uno.GND.3 > buzzer.-"],
+        schematic=echo, second=["UNO", [("8", ["BUZ:passive buzzer"], G), ("GND", [], G)], ""])
+    d = C["seven-segment"]
+    C["dice"] = dict(parts=dict(d["parts"], tilt_switch=("tilt", 120, -190)), wires=["uno.2 > tilt_switch.2", "uno.GND.1 > tilt_switch.1", *d["wires"]], schematic=d["schematic"],
+        second=["UNO", [("2", ["TILT:tilt switch"], G), ("GND", [], G)], ""])
+    p, w = lcd()
+    p.update({"button": ("button", 40, -190), "resistor": ("r220", 230, -330), "LED": ("led-red", 380, -440)})
+    C["reaction"] = dict(parts=p, wires=w + ["uno.2 > button.2.r", "button.1.l > uno.GND.1", "uno.6 > resistor.1", "resistor.2 > LED.A", "LED.C > ground.b4"],
+        schematic=["UNO", lcd_links(), "LCD1602"], second=["UNO", [("2", ["SW:button"], G), ("6", ["R:220 Ω", "LED:red"], G), ("GND", [], G)], ""])
+    C["radar"] = dict(parts={"computer": ("laptop", -420, 0), "uno": UNO, "distance_sensor": ("sonar", 60, -290), "servo": ("servo", 560, -80), "plus": ("rail+4", 540, 200), "ground": ("rail-4", 540, 290)},
+        wires=["computer.USB > uno.USB", "uno.5V > plus.t1", "uno.GND.3 > ground.t1", *sonar, "plus.t4 > distance_sensor.VCC", "uno.GND.1 > distance_sensor.GND", "uno.9 > servo.signal", "plus.t2 > servo.5V", "ground.t2 > servo.GND"],
+        schematic=echo, second=turn)
+    C["light-follower"] = dict(parts={"uno": UNO, "servo": ("servo", 600, -60), "left_photoresistor": ("ldr", 330, 480), "left_10_kΩ_resistor": ("r10k", 130, 510), "right_photoresistor": ("ldr", 760, 480), "right_10_kΩ_resistor": ("r10k", 560, 510), "plus": ("rail+6", 560, 250), "ground": ("rail-6", 560, 340)},
+        wires=["uno.5V > plus.t1", "uno.GND.3 > ground.b1", "uno.9 > servo.signal", "plus.t2 > servo.5V", "ground.t2 > servo.GND",
+               "plus.b1 > left_photoresistor.2", "left_photoresistor.1 > left_10_kΩ_resistor.2", "uno.A0 > left_photoresistor.1", "ground.b2 > left_10_kΩ_resistor.1",
+               "plus.b6 > right_photoresistor.2", "right_photoresistor.1 > right_10_kΩ_resistor.2", "uno.A1 > right_photoresistor.1", "ground.b3 > right_10_kΩ_resistor.1"],
+        schematic=["UNO", [("A0", ["div:LDR:left|R:10 kΩ"], "@"), ("A1", ["div:LDR:right|R:10 kΩ"], "@")], ""], second=turn)
+    C["lock"] = dict(parts={"uno": UNO, "dial": ("encoder", 600, -260), "servo": ("servo", 600, 0), "buzzer": ("buzzer", 170, -250), "plus": ("rail+4", 560, 250), "ground": ("rail-4", 560, 340)},
+        wires=["uno.5V > plus.t1", "uno.GND.3 > ground.t1", "uno.2 > dial.CLK", "uno.3 > dial.DT", "uno.4 > dial.SW", "plus.t2 > dial.+", "ground.t2 > dial.GND", "uno.9 > servo.signal", "plus.t4 > servo.5V", "ground.t4 > servo.GND", "uno.8 > buzzer.+", "uno.GND.1 > buzzer.-"],
+        schematic=["UNO", [("2", [], "CLK"), ("3", [], "DT"), ("4", [], "SW"), ("5V", [], "+"), ("GND", [], "GND")], "Rotary\nencoder"], second=turn, third=["UNO", [("8", ["BUZ:passive buzzer"], G), ("GND", [], G)], ""])
+    show = ["uno.12 > lights.DIN", "uno.11 > lights.CS", "uno.10 > lights.CLK", "plus.t3 > lights.VCC", "ground.t3 > lights.GND"]
+    look = ["UNO", [("12", [], "DIN"), ("11", [], "CS"), ("10", [], "CLK"), ("5V", [], "VCC"), ("GND", [], "GND")], "64 lights\nMAX7219"]
+    both = {"uno": UNO, "lights": ("matrix", 620, -60), "plus": ("rail+4", 560, 180), "ground": ("rail-4", 560, 260)}
+    C["pong"] = dict(parts=dict(both, joystick=("joystick", 640, 360)), wires=["uno.5V > plus.t1", "uno.GND.3 > ground.t1", *show, "plus.b4 > joystick.+5V", "ground.b2 > joystick.GND", "uno.A0 > joystick.VRx"],
+        schematic=look, second=["UNO", [("A0", [], "VRx"), ("5V", [], "+5V"), ("GND", [], "GND")], "Joystick"])
+    C["hourglass"] = dict(parts=dict(both, motion_sensor=("mpu", 640, 420)), wires=["uno.5V > plus.t1", "uno.GND.3 > ground.t1", *show, "plus.b4 > motion_sensor.VCC", "ground.b2 > motion_sensor.GND", "uno.A4 > motion_sensor.SDA", "uno.A5 > motion_sensor.SCL"],
+        schematic=look, second=["UNO", [("A4", [], "SDA"), ("A5", [], "SCL"), ("5V", [], "VCC"), ("GND", [], "GND")], "Motion sensor\nMPU-6500"])
+    C["led-sensor"] = dict(parts={"uno": UNO, "resistor": ("r220", 420, -130), "LED": ("led-red", 570, -210)}, wires=["uno.3 > resistor.1", "resistor.2 > LED.A", "LED.C > uno.2"],
+        schematic=["UNO\npin 3 side", [("3", ["R:220 Ω", "LED:red"], "2")], "UNO\npin 2 side"])
+    C["ball-beam"] = dict(parts={"uno": UNO, "distance_sensor": ("sonar", 60, -290), "servo": ("servo", 600, -80), "power": ("power", 940, 220), "plus": ("rail+5", 560, 220), "ground": ("rail-5", 560, 320)},
+        wires=["power.5V > plus.t5", "power.GND > ground.t5", "uno.GND.3 > ground.t1", "uno.9 > servo.signal", "plus.t2 > servo.5V", "ground.t2 > servo.GND", "uno.5V > distance_sensor.VCC", *sonar, "uno.GND.1 > distance_sensor.GND"],
+        schematic=echo, second=["UNO", [("9", [], "signal"), ("@+5V module", [], "+"), ("GND", [], "−")], "Servo\nSG90"])
     return C

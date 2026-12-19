@@ -8,11 +8,12 @@ Open the [progress sheet](https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd
 Don't change the ids in column A: the site uses them to match rows to pages.
 
 ## Change the words
-- `src/ideas.txt`: the ideas, simplest first
+- `src/ideas.txt`: the ideas
 - `src/concepts.txt`: the concept pages and their sliders
+- `src/world.txt`: things other people built, by interest and difficulty. They show up on "Built around the world" and on the matching idea and component pages. Credit the builder and link their page
 - `src/notes.txt`: the technical terms, shown as hover notes and in the dictionary
 
-Then run `python build.py` and commit. To add an idea, also add a row to the sheet with the same id, in the same position.
+Then run `python build.py` and commit. To add an idea, put it at the end of `src/ideas.txt` and add a row with the same id at the end of the sheet. The site sorts ideas by level, and the order in the file must match the rows in the sheet.
 
 `learn/` and `projects/mystery-part-meter.html` are lab pages written by hand. `projects/template.html` is a blank one to copy.
 

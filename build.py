@@ -37,8 +37,19 @@ concepts = blocks("concepts.txt", ["id", "title"])
 components = blocks("components.txt", ["id", "title", "group", "art"])
 split = lambda text: [x.strip() for x in text.split(";") if x.strip()]
 by_component = {c["id"]: c for c in components}
+for n, i in enumerate(ideas):
+    i["row"] = n + 2            # its row in the Google Sheet
+ideas.sort(key=lambda i: int(i["level"]))
+HARD = ["easy", "medium", "hard"]
+world = blocks("world.txt", ["title", "group", "hard"])
+for w in world:
+    w["parts"], w["idea"] = split(w["parts"]), split(w["idea"])
+    assert w["hard"] in HARD and w["link"].startswith("https://"), w["title"]
+    for x in w["parts"]: assert x in by_component, f"{w['title']}: unknown part {x}"
+    for x in w["idea"]: assert any(i["id"] == x for i in ideas), f"{w['title']}: unknown idea {x}"
+world.sort(key=lambda w: HARD.index(w["hard"]))
 by_art = {c["art"]: c["id"] for c in components if c["art"]}
-by_art.update({"led-green": "led", "r1k": "resistor", "r10k": "resistor", "buzzer": ""})
+by_art.update({"led-green": "led", "led-yellow": "led", "led-blue": "led", "r1k": "resistor", "r10k": "resistor", "buzzer": ""})
 for c in components:
     c["names"], c["concepts"] = split(c["names"]), split(c["concepts"])
 wiring = json.loads((ROOT / "diagrams/wires.json").read_text(encoding="utf-8"))
@@ -127,7 +138,7 @@ def bench(i):
     w, out = wiring[i["id"]], ""
     if (ROOT / "diagrams" / f"{i['id']}-picture.svg").exists():
         # The active and passive buzzers look the same, so the idea decides which page to open.
-        buzz = i["id"] if "buzzer" in i["id"] else ""
+        buzz = next((c for c in i["components"] if "buzzer" in c), "")
         parts = {}
         for key, kind in w["parts"].items():
             c = by_art.get(kind) or (buzz if kind == "buzzer" else "jumper-wires" if kind == "laptop" else "breadboard" if kind.startswith("rail") else "resistor")
@@ -147,7 +158,7 @@ def bench(i):
 <details><summary>All {len(w["wires"])} wires, in order</summary><ol class="steps">{steps}</ol></details>
 <script type="application/json">{data}</script></div>
 '''
-    sch = [n for n in ("", "-2") if (ROOT / "diagrams" / f"{i['id']}-schematic{n}.svg").exists()]
+    sch = [n for n in ("", "-2", "-3") if (ROOT / "diagrams" / f"{i['id']}-schematic{n}.svg").exists()]
     if sch:
         intro = ("The plan as blocks. Which parts and pins go in each block is your design." if not out else
                  "The same circuit as engineers draw it. Every ground symbol is the same point, and so is every +5V.")
@@ -182,6 +193,11 @@ def rows(items, root):
     return "".join(f'<li data-idea="{i["id"]}"><h3><a href="{root}/ideas/{i["id"]}.html">{esc(i["title"])}</a></h3><p>{esc(i["ask"])}</p></li>\n' for i in items)
 
 
+def built(items):
+    """A short list of things other people built, each linked to its source."""
+    return "<ul>" + "".join(f'<li><a href="{w["link"]}">{esc(w["title"])}</a> by {esc(re.sub("^A (?=student)", "a ", w["who"]).replace("Students at", "students at"))} ({w["hard"]}). {esc(w["what"])}</li>' for w in items) + "</ul>"
+
+
 # One page for each idea
 for n, i in enumerate(ideas):
     t = Text("..")
@@ -195,8 +211,11 @@ for n, i in enumerate(ideas):
             f"<tr><td>{esc(a.strip())}</td><td>{t(b.strip())}</td></tr>" for a, b in pins) + "</tbody></table>"
     else:
         pin_table = f"<p>{esc(i['pins'][:1].upper() + i['pins'][1:] + '.') if i['pins'] else 'No wiring. Plug in the USB cable.'}</p>"
+    lessons = i["guide"].split()[1:]
     source = ("<p>This one is not in the kit's guides. Design it yourself.</p>" if i["guide"] == "own" else
+              f"<p>There is no finished program for this one. Lessons {' and '.join(lessons)} of the <a href=\"{KIT}\">ELEGOO kit download</a> (500 MB) show how to use {'the other parts' if i['id'] == 'lock' else 'each part'}. Joining them is your job.</p>" if lessons else
               f"<p>The example program is in lesson {i['guide']} of the <a href=\"{KIT}\">ELEGOO kit download</a> (500 MB).</p>")
+    theirs = [w for w in world if i["id"] in w["idea"]]
     body = f'''<div class="wrap"><div class="text">
 <p class="crumb"><a href="index.html">Ideas</a>, number {n+1} of {len(ideas)}</p>
 <h1 class="page">{esc(i["title"])}</h1>
@@ -217,18 +236,54 @@ for n, i in enumerate(ideas):
 <h2>Do the experiment</h2>
 <dl class="steps"><dt>Predict</dt><dd>{t(i["predict"])}</dd><dt>Build and measure</dt><dd>{t(i["measure"])}</dd><dt>You're done when</dt><dd>{t(i["done"])}</dd><dt>Go further</dt><dd>{t(i["twist"])}</dd></dl>
 {f'<p><a href="../{i["writeup"]}">Open the full lab page</a></p>' if i.get("writeup") else ""}
+{"<h2>People have built things like this</h2>" + built(theirs) if theirs else ""}
 <h2>Ideas behind it</h2>
 <ul>{"".join(f'<li><a href="../concepts/{u}.html">{esc(by_concept[u]["title"])}</a>: {esc(by_concept[u]["gist"])}</li>' for u in i["uses"])}</ul>
-<p class="mark" data-mark="{i["id"]}"><a href="{SHEET}#gid=0&amp;range=C{n+2}">Sahasra: mark this as done</a></p>
+<p class="mark" data-mark="{i["id"]}"><a href="{SHEET}#gid=0&amp;range=C{i["row"]}">Sahasra: mark this as done</a></p>
 <nav class="pager">{before}{after}</nav>
 </div></div>'''
     page(f"ideas/{i['id']}.html", f"{i['title']}: electronics idea", i["ask"], body, "..", ("sims", "bench") if "data-bench" in body else ())
 
-page("ideas/index.html", "Ideas: 36 electronics experiments", "Electronics experiments from simplest to hardest.", f'''<div class="wrap">
+page("ideas/index.html", f"Ideas: {len(ideas)} electronics experiments", "Electronics experiments from simplest to hardest.", f'''<div class="wrap">
 <h1 class="page">Ideas</h1>
-<p class="text">{len(ideas)} things to build, from the simplest to the hardest. The first {sum(i["guide"] != "own" for i in ideas)} follow the ELEGOO UNO R3 kit. When one is done, it moves to <a href="../projects/index.html">Projects</a>.</p>
+<p class="text">{len(ideas)} things to build, from the simplest to the hardest. {sum(i["guide"][0].isdigit() for i in ideas)} follow the lessons of the ELEGOO UNO R3 kit, and the rest use the same parts. When one is done, it moves to <a href="../projects/index.html">Projects</a>.</p>
+<p class="text"><a href="world.html">See {len(world)} things people around the world have built with parts like these</a></p>
 <p class="count" data-count></p>
 ''' + "".join(f'<section data-level><h2>{k}. {esc(name)}</h2>\n<ul class="list">\n{rows([i for i in ideas if int(i["level"]) == k], "..")}</ul></section>\n' for k, name in LEVELS.items()) + "</div>", "..")
+
+def build_card(w):
+    kit = not w["extra"]
+    ours = [next(i for i in ideas if i["id"] == x) for x in w["idea"]]
+    return f'''<li{"" if kit else " data-extra"}><h4><a href="{w["link"]}">{esc(w["title"])}</a></h4>
+<p>{esc(w["what"])}</p>
+<p class="small">{esc(w["who"])}{". " + esc(w["where"]) if w.get("where") else ""}</p>
+<p class="small">{"The kit is enough." if kit else "Also needs " + esc(w["extra"]) + "."} Uses: {", ".join(f'<a href="../components/{x}.html">{esc(by_component[x]["title"])}</a>' for x in w["parts"])}</p>
+<p class="small">Start with: {", ".join(f'<a href="{i["id"]}.html">{esc(i["title"])}</a>' for i in ours)}</p></li>
+'''
+
+
+interests = list(dict.fromkeys(w["group"] for w in blocks("world.txt", ["title", "group", "hard"])))
+slug = lambda text: re.sub(r"[^a-z]+", "-", text.lower())
+page("ideas/world.html", "Built around the world with Arduino starter kits", f"{len(world)} real projects built with starter kit parts, from easy to hard.", f'''<div class="wrap">
+<p class="crumb"><a href="index.html">Ideas</a></p>
+<h1 class="page">Built around the world</h1>
+<p class="text">{len(world)} real things that people made with this kit or with parts like the ones in it. Pick something you find interesting, then read from easy to hard. Every title opens the builder's own page or an article about it.</p>
+<p class="text">Go to: {", ".join(f'<a href="#{slug(g)}">{esc(g)}</a>' for g in interests)}, <a href="#people">where to meet other builders</a></p>
+<p><label class="only"><input type="checkbox" id="kit-only"> Show only what the kit is enough for</label></p>
+<p class="count" id="built-count" role="status">{len(world)} builds, {sum(not w["extra"] for w in world)} of them with nothing extra</p>
+''' + "".join(f'<section data-interest id="{slug(g)}"><h2>{esc(g)}</h2><div class="rise">' + "".join(
+    f'<div data-hard><h3>{h.capitalize()}</h3><ul class="built">' + "".join(build_card(w) for w in world if w["group"] == g and w["hard"] == h) + "</ul></div>" for h in HARD) + "</div></section>\n" for g in interests) + '''<section id="people" class="text"><h2>Where to meet other builders</h2>
+<ul>
+<li><a href="https://github.com/adamstirtan/arduino-course">A course for this very kit</a> by Adam Stirtan, written as a story. Each part teaches one hardware idea and needs nothing extra.</li>
+<li><a href="https://github.com/rmorenojr/ElegooTutorial">Better programs for the kit's lessons</a> by Ricardo Moreno Jr., with extra material and a video series.</li>
+<li><a href="https://forum.arduino.cc/t/elegoo-most-complete-starter-kit-project-ideas/1332841">Arduino Forum</a>: people there answer beginners, and this thread is about what to build with this kit.</li>
+<li><a href="https://projecthub.arduino.cc/">Arduino Project Hub</a> and <a href="https://www.instructables.com/circuits/arduino/projects/">Instructables</a>: thousands of builds with steps and code. They're also good places to publish your own.</li>
+<li><a href="https://sscs.ieee.org/education/sscs-arduino-contest/">IEEE SSCS Arduino Contest</a>: open to high school and undergraduate students worldwide, in teams of up to three. The 2026 deadline was August 1, so check the page for the next one.</li>
+</ul>
+<h2>Before you build one</h2>
+<p>We matched each build to the kit by reading its parts list, and haven't built them ourselves. Some use a screen with four pins. The kit's screen does the same job with more wires. If you use someone's code, check its license and say whose it is.</p>
+</section></div>
+''', "..", ("world",))
 
 page("projects/index.html", "Projects Sahasra has finished", "Finished electronics projects with measurements.", f'''<div class="wrap">
 <h1 class="page">Projects</h1>
@@ -332,6 +387,8 @@ for n, c in enumerate(ordered):
     t.seen |= {note["slug"] for note in notes if note.get("component") == c["id"]}
     paras = lambda text: "".join(f"<p>{t(p.strip())}</p>" for p in text.split("|"))
     used = [i for i in ideas if c["id"] in i["components"]]
+    theirs = [w for w in world if c["id"] in w["parts"]]
+    people = (f'<p>Nearly everything in <a href="../ideas/world.html">Built around the world</a>.</p>' if c["id"] in ("uno", "breadboard", "jumper-wires", "resistor") else built(theirs) if theirs else "")
     if c["id"] == "uno":
         used_list = f'<p>Every one of the <a href="../ideas/index.html">{len(ideas)} ideas</a>.</p>'
     elif used:
@@ -369,6 +426,7 @@ for n, c in enumerate(ordered):
 {paras(c["try"])}
 <h2>Ideas that use it</h2>
 {used_list}
+{"<h2>What people have built with it</h2>" + people if people else ""}
 <h2>Concepts behind it</h2>
 <ul>{"".join(f'<li><a href="../concepts/{u}.html">{esc(by_concept[u]["title"])}</a>: {esc(by_concept[u]["gist"])}</li>' for u in c["concepts"])}</ul>
 <nav class="pager">{before}{after}</nav>
@@ -407,6 +465,7 @@ page("index.html", "Sahasra Rayarao: electrical engineering", "Simple, hands-on 
 <div data-has-finished hidden><h2>Finished projects</h2><ul class="list" data-finished="3"></ul><p><a href="projects/index.html">See all finished projects</a></p></div>
 <h2>Understand it</h2>
 <ul class="list">
+<li><h3><a href="ideas/world.html">Built around the world</a></h3><p>{len(world)} real projects by people everywhere, grouped by interest, from easy to hard.</p></li>
 <li><h3><a href="components/index.html">Components</a></h3><p>{len(components)} parts explained in detail: what's inside, how to wire them and how to test them.</p></li>
 <li><h3><a href="concepts/index.html">Concepts</a></h3><p>{len(concepts)} ideas explained with everyday comparisons and sliders.</p></li>
 <li><h3><a href="dictionary.html">Dictionary</a></h3><p>{len(notes)} technical terms in plain words.</p></li>

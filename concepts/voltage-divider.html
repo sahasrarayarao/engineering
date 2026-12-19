@@ -26,7 +26,7 @@
 <h2>Parts that use it</h2>
 <ul><li><a href="../components/resistor.html">Resistor</a></li><li><a href="../components/potentiometer.html">Potentiometer</a></li><li><a href="../components/photoresistor.html">Photoresistor</a></li><li><a href="../components/thermistor.html">Thermistor</a></li><li><a href="../components/lcd1602.html">LCD1602 display</a></li><li><a href="../components/joystick.html">Joystick module</a></li></ul>
 <h2>See it working</h2>
-<ul><li><a href="../ideas/joystick.html">Turn a thumb into numbers</a></li><li><a href="../ideas/lcd.html">Put your words on a screen</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li></ul>
+<ul><li><a href="../ideas/joystick.html">Turn a thumb into numbers</a></li><li><a href="../ideas/lcd.html">Put your words on a screen</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/light-follower.html">Follow the light like a sunflower</a></li><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li></ul>
 </div></div>
 <script src="../assets/calc.js"></script>
 <script>calc([{"name": "a", "label": "Top resistor", "min": 100.0, "max": 20000.0, "step": 100.0, "start": 10000.0, "unit": "Ω"}, {"name": "b", "label": "Bottom resistor", "min": 100.0, "max": 20000.0, "step": 100.0, "start": 10000.0, "unit": "Ω"}], (v, f) => "From 5 V, the middle sits at " + f(5 * v.b / (v.a + v.b)) + " V. analogRead gives about " + Math.round(1023 * v.b / (v.a + v.b)) + ".");</script>

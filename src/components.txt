@@ -231,7 +231,7 @@ try: Mark the knob every 30° and plot the readings. Is it a straight line?
 concepts: voltage-divider; analog-to-digital
 
 = photoresistor | Photoresistor | Sensors | ldr
-names: photoresistor; photocell
+names: photoresistor; photoresistors; photocell
 one: A resistor whose value falls when light hits it.
 what: In the dark it resists a lot. In bright light it resists little. Put it in a voltage divider and the UNO can read the light.
 spot: A small flat disc with a wavy orange or brown line on its face, and two legs.
@@ -721,10 +721,10 @@ try: Bounce the signal off a wall or a mirror. What reflects it well, and what s
 concepts: infrared-remotes
 
 = mpu-6500 | MPU-6500 motion sensor | Sensors | mpu
-names: MPU-6500 motion sensor module; MPU-6500 module; MPU-6500; accelerometer; gyroscope
+names: MPU-6500 motion sensor module; GY-521; MPU-6500 module; MPU-6500; accelerometer; gyroscope
 one: A chip that feels tilt and turning in three directions.
 what: It's two sensors in one. The accelerometer feels pushes, including gravity, so it knows which way is down. The gyroscope feels how fast it's turning. | Each has a weakness. The accelerometer is shaky, and the gyroscope slowly drifts. Together they're good.
-spot: A tiny blue board with eight pins and one small square chip.
+spot: A tiny blue board with eight pins and one small square chip. | The list inside the kit's lid calls it a GY-521, the name of the board. Boards sold as GY-521 often carry the older MPU-6050 chip. To find out which you have, read register 0x75: 0x68 means MPU-6050, and 0x70 means MPU-6500.
 inside: The chip holds silicon parts thinner than a hair. In the accelerometer, a tiny weight on springs shifts when pushed. In the gyroscope, a vibrating piece is nudged sideways when it turns. Both movements change a capacitance, and the chip turns that into numbers.
 pins: VCC > 5V, if your module has a regulator. Check, because the chip itself needs about 3.3 V; GND > Ground; SDA > A4; SCL > A5; AD0 > Changes the address from 0x68 to 0x69; INT > Can tell the UNO that new data is ready; The others > Not used here
 numbers: Address > 0x68; At rest, flat > 0, 0 and 1 g; Finest acceleration range > ±2 g, at 16,384 counts for each g; Finest turning range > ±250° a second, at 131 counts for each degree a second; Temperature > counts ÷ 333.87 + 21 °C. The formula in the kit's program is for the MPU-6050
@@ -936,3 +936,65 @@ mistakes: Measuring voltage with the red probe still in the mA socket. That's a 
 world: Electricians, mechanics and engineers use one every day.
 try: Measure your UNO's 5V pin. If it's 4.9 V, every analogRead calculation that assumes 5.0 V is 2% off.
 concepts: measurement-error; ohms-law
+
+= rotary-encoder | Rotary encoder | Inputs you press | encoder
+names: rotary encoder; rotary encoder module; encoder module; encoder
+one: A knob that turns forever and clicks at every step.
+what: It looks like a potentiometer, but it works differently. A potentiometer tells you where it points. An encoder only tells you that it moved one click, and which way. The program does the counting. | Push the shaft down and it's a button too.
+spot: A silver shaft on a small board with five pins marked CLK, DT, SW, + and GND. Turn it: if it clicks and never stops, it's the encoder.
+inside: A disc with metal patches turns under two springy contacts. The contacts are slightly out of step, so one always switches before the other. If CLK changes first, you turned one way. If DT changes first, you turned the other.
+pins: CLK > First contact, to a digital pin; DT > Second contact, to a digital pin; SW > The push button, to a digital pin with a pull-up; + > 5V; GND > Ground
+numbers: Clicks in one turn > usually 20; Turning limit > none; Button reads when pressed > LOW; Contact bounce > up to a few milliseconds
+wire: CLK to 2, DT to 3, SW to 4. Pins 2 and 3 can interrupt the program, which helps catch fast turns.
+code:
+    const int CLK = 2, DT = 3, SW = 4;
+    int count = 0, last;
+    void setup() {
+      pinMode(CLK, INPUT_PULLUP); pinMode(DT, INPUT_PULLUP); pinMode(SW, INPUT_PULLUP);
+      Serial.begin(9600); last = digitalRead(CLK);
+    }
+    void loop() {
+      int now = digitalRead(CLK);
+      if (now != last && now == LOW) {        // one click
+        count += digitalRead(DT) == HIGH ? 1 : -1;
+        Serial.println(count);
+        delay(2);                             // let the contacts settle
+      }
+      last = now;
+      if (digitalRead(SW) == LOW) count = 0;
+    }
+check: Turn it one full turn and watch the count. Then turn it back. It should return to where it began.
+mistakes: Expecting analogRead to work on it; Long delays in the loop, so clicks are missed; Counting bounces as clicks; Swapping CLK and DT, which only reverses the direction
+world: Volume knobs, 3D printers, oscilloscopes and computer mouse wheels. Motors use encoders to know how far they have turned.
+try: Spin it as fast as you can for five turns. How many clicks went missing?
+concepts: digital-inputs
+
+= prototype-shield | Prototype expansion shield | Brain and power | shield
+names: prototype expansion module; prototype expansion shield; prototype shield; expansion shield
+one: A board that sits on top of the UNO with a tiny breadboard on it.
+what: A shield plugs straight into the UNO's sockets and passes them through to its own top. This one adds space for a small circuit, so a finished project can stay in one piece.
+spot: A blue board the same shape as the UNO, with long pins underneath and room for a small breadboard.
+inside: Mostly copper tracks and sockets. Each pin goes straight up to the socket above it.
+pins: The sockets along the edges > The same pins as the UNO below; Rows marked 5V and GND > More places to connect power and ground
+numbers: Tiny breadboard > about 170 holes; Largest current > still whatever the UNO can give
+wire: Line up every pin before you press, then push evenly. Build on it as you would on the UNO.
+check: Load the Blink program with the shield on. If it still works, nothing is bent or shorted.
+mistakes: One row of pins shifted by a place; A bent pin under the board; The metal USB socket touching the shield from below; Expecting it to add more pins. It only gives you room
+world: Shields are how people add motors, screens and networks to an UNO without loose wires.
+try: Move a finished project from the big breadboard to the shield. Which is easier to carry, and which is easier to fix?
+concepts: digital-inputs
+
+= battery | 9 V battery and clip | Brain and power | battery
+names: 9 V battery; 9V battery; battery clip
+one: Power for a project that has to leave the desk.
+what: A chemical reaction pushes electrons out of one terminal and takes them in at the other. The clip ends in a round plug that fits the UNO.
+spot: A small rectangular block with two snaps on top, and a clip with a red wire, a black wire and a barrel plug.
+inside: Usually six small cells in a row, 1.5 V each. Small cells hold little energy and can't deliver much current.
+pins: Smaller snap > Plus, the red wire; Larger snap > Minus, the black wire
+numbers: Voltage > 9 V when new; Energy > often near 500 mAh; Running just the UNO > around 10 hours; Running a motor or servo > not for long, and not well
+wire: Plug the clip into the UNO's round socket. The UNO makes its own 5 V from it.
+check: Measure it with the multimeter. Below about 7 V the UNO becomes unreliable.
+mistakes: Using it for servos and motors. Its voltage sags and the UNO restarts; Storing it loose with keys or coins, which can short it and make it hot; Leaving it connected overnight
+world: Smoke alarms, guitar pedals and multimeters. Most robots use rechargeable cells, which give far more current.
+try: Log the battery's voltage every ten minutes while the UNO runs. Does it fall in a straight line?
+concepts: ohms-law

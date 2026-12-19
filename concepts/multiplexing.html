@@ -26,7 +26,7 @@
 <h2>Parts that use it</h2>
 <ul><li><a href="../components/74hc595.html">74HC595 shift register</a></li><li><a href="../components/four-digit-display.html">4-digit 7-segment display</a></li><li><a href="../components/led-matrix.html">MAX7219 LED matrix</a></li><li><a href="../components/keypad.html">Membrane keypad</a></li></ul>
 <h2>See it working</h2>
-<ul><li><a href="../ideas/keypad.html">Read 16 keys with 8 wires</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li><li><a href="../ideas/matrix.html">Draw on 64 lights</a></li></ul>
+<ul><li><a href="../ideas/keypad.html">Read 16 keys with 8 wires</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li><li><a href="../ideas/matrix.html">Draw on 64 lights</a></li><li><a href="../ideas/pong.html">Pong on 64 lights</a></li><li><a href="../ideas/hourglass.html">An hourglass made of light</a></li></ul>
 </div></div>
 <script src="../assets/calc.js"></script>
 <script>calc([{"name": "d", "label": "Digits", "min": 1.0, "max": 8.0, "step": 1.0, "start": 4.0, "unit": ""}, {"name": "t", "label": "Time for each digit", "min": 1.0, "max": 50.0, "step": 1.0, "start": 5.0, "unit": "ms"}], (v, f) => f(1000 / (v.d * v.t)) + " rounds a second. " + (1000 / (v.d * v.t) >= 50 ? "Your eye should see a steady display." : "You will probably see flicker."));</script>

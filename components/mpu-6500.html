@@ -116,7 +116,7 @@
 <p>It&#x27;s two <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html" data-part="">sensors</a> in one. The accelerometer feels pushes, including gravity, so it knows which way is down. The gyroscope feels how fast it&#x27;s turning.</p><p>Each has a weakness. The accelerometer is shaky, and the gyroscope slowly drifts. Together they&#x27;re good.</p>
 <h2>Play with it</h2><p><a href="../ideas/gyro.html#try">Try it in a circuit: Feel movement in three directions</a></p>
 <h2>How to recognize it</h2>
-<p>A tiny blue board with eight <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> and one small square chip.</p>
+<p>A tiny blue board with eight <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> and one small square chip.</p><p>The list inside the kit&#x27;s lid calls it a GY-521, the name of the board. Boards sold as GY-521 often carry the older MPU-6050 chip. To find out which you have, read register 0x75: <a class="term" href="../dictionary.html#0x68" data-note="An I2C address, written in hexadecimal. It equals 104." data-more="../concepts/chips-talking.html" data-part="">0x68</a> means MPU-6050, and 0x70 means MPU-6500.</p>
 <h2>What's inside</h2>
 <p>The chip holds silicon parts thinner than a hair. In the accelerometer, a tiny weight on springs shifts when pushed. In the gyroscope, a vibrating piece is nudged sideways when it turns. Both movements change a capacitance, and the chip turns that into numbers.</p>
 <h2>Its connections</h2>
@@ -148,7 +148,8 @@ void loop() {
 <h2>Try this</h2>
 <p>Leave it still for ten minutes and add up the gyroscope. How many degrees does it think it turned?</p>
 <h2>Ideas that use it</h2>
-<ul><li><a href="../ideas/gyro.html">Feel movement in three directions</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+<ul><li><a href="../ideas/gyro.html">Feel movement in three directions</a></li><li><a href="../ideas/hourglass.html">An hourglass made of light</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+<h2>What people have built with it</h2><ul><li><a href="https://circuitdigest.com/microcontroller-projects/making-arduino-based-hourglass-using-led-matrix-displays">Hourglass made of light</a> by Prathamesh Barik, Circuit Digest (medium). Grains of light fall like sand. A motion sensor knows when you turn it over.</li><li><a href="https://meetingorganizer.copernicus.org/ESC2016/ESC2016-629.pdf">An earthquake detector for the classroom</a> by Liceo Paschini, with scientists from OGS (hard). A school in the area hit by the 1976 Friuli earthquake built its own seismograph, to show how real ones work.</li></ul>
 <h2>Concepts behind it</h2>
 <ul><li><a href="../concepts/motion-sensing.html">Feeling tilt and turning</a>: One sensor is steady but shaky. The other is smooth but drifts. Use both.</li><li><a href="../concepts/chips-talking.html">How chips talk: I2C and SPI</a>: I2C shares two wires by using addresses. SPI is faster but needs more wires.</li><li><a href="../concepts/feedback.html">Feedback: measure, compare, correct</a>: A machine that checks its own result can fix its own mistakes.</li></ul>
 <nav class="pager"><a href="ir-receiver.html">Previous: Infrared receiver</a><a href="rc522.html">Next: RC522 card reader</a></nav>

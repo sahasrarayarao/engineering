@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotary encoder: what it is and how to use it</title>
+<meta name="description" content="A knob that turns forever and clicks at every step.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../components/index.html">Components</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Components</a>, inputs you press</p>
+<h1 class="page">Rotary encoder</h1>
+<p class="ask">A knob that turns forever and clicks at every step.</p>
+<div class="portrait"><svg viewBox="-14 -26 248 202" style="max-width:248px" role="group" aria-label="Drawing of the Rotary encoder"><rect width="220" height="150" rx="7" fill="#2b2f36" stroke="#15264b" stroke-width="2"/><g class="shaft" style="transform-origin:140px 75px"><circle cx="140" cy="75" r="46" fill="#b9c0cb" stroke="#15264b" stroke-width="2"/><circle cx="140" cy="75" r="26" fill="#e6e9ef" stroke="#15264b" stroke-width="2"/><path d="M140 75V51" stroke="#15264b" stroke-width="6" stroke-linecap="round"/></g><text x="9.0" y="35.8" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >CLK</text><circle cx="0" cy="31.799999999999997" r="4" fill="#e8c24a" stroke="#15264b"/><text x="9.0" y="57.4" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >DT</text><circle cx="0" cy="53.4" r="4" fill="#e8c24a" stroke="#15264b"/><text x="9.0" y="79.0" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >SW</text><circle cx="0" cy="75.0" r="4" fill="#e8c24a" stroke="#15264b"/><text x="9.0" y="100.6" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >+</text><circle cx="0" cy="96.6" r="4" fill="#e8c24a" stroke="#15264b"/><text x="9.0" y="122.2" font-size="12" fill="#fff" text-anchor="start" font-family="Atkinson Hyperlegible,Verdana,sans-serif" >GND</text><circle cx="0" cy="118.2" r="4" fill="#e8c24a" stroke="#15264b"/><circle class="spot" data-row="0" data-name="CLK" cx="0.0" cy="31.8" r="7" tabindex="0" role="button" aria-label="Pin CLK"/><circle class="spot" data-row="1" data-name="DT" cx="0.0" cy="53.4" r="7" tabindex="0" role="button" aria-label="Pin DT"/><circle class="spot" data-row="2" data-name="SW" cx="0.0" cy="75.0" r="7" tabindex="0" role="button" aria-label="Pin SW"/><circle class="spot" data-row="3" data-name="+" cx="0.0" cy="96.6" r="7" tabindex="0" role="button" aria-label="Pin +"/><circle class="spot" data-row="4" data-name="GND" cx="0.0" cy="118.2" r="7" tabindex="0" role="button" aria-label="Pin GND"/></svg></div><p class="say" id="pin-say" role="status">Tap a pin to see what it's for.</p>
+<p>It looks like a <a class="term" href="../dictionary.html#potentiometer" data-note="A resistor with a knob. Its middle leg gives an adjustable share of the voltage." data-more="../concepts/voltage-divider.html" data-part="../components/potentiometer.html">potentiometer</a>, but it works differently. A potentiometer tells you where it points. An encoder only tells you that it moved one click, and which way. The program does the counting.</p><p>Push the shaft down and it&#x27;s a button too.</p>
+<h2>Play with it</h2>
+<div class="lab model" data-model="rotary-encoder"></div><p><a href="../ideas/lock.html#try">Try it in a circuit: Crack your own safe</a></p>
+<h2>How to recognize it</h2>
+<p>A silver shaft on a small board with five <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html" data-part="">pins</a> marked <a class="term" href="../dictionary.html#clock-pulse" data-note="A steady tick on a wire that tells a chip when to read the next bit." data-more="../concepts/binary-and-shift-registers.html" data-part="">CLK</a>, DT, SW, + and <a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html" data-part="">GND</a>. Turn it: if it clicks and never stops, it&#x27;s the encoder.</p>
+<h2>What's inside</h2>
+<p>A disc with metal patches turns under two springy contacts. The contacts are slightly out of step, so one always switches before the other. If CLK changes first, you turned one way. If DT changes first, you turned the other.</p>
+<h2>Its connections</h2>
+<div id="pins"><div class='scroll'><table><thead><tr><th>Leg or pin</th><th>What it's for</th></tr></thead><tbody><tr><td>CLK</td><td>First contact, to a digital pin</td></tr><tr><td>DT</td><td>Second contact, to a digital pin</td></tr><tr><td>SW</td><td>The push button, to a digital pin with a pull-up</td></tr><tr><td>+</td><td>5V</td></tr><tr><td>GND</td><td>Ground</td></tr></tbody></table></div></div>
+<h2>Numbers to know</h2>
+<div class='scroll'><table><thead><tr><th>What</th><th>Typical value</th></tr></thead><tbody><tr><td>Clicks in one turn</td><td>usually 20</td></tr><tr><td>Turning limit</td><td>none</td></tr><tr><td>Button reads when pressed</td><td>LOW</td></tr><tr><td>Contact bounce</td><td>up to a few milliseconds</td></tr></tbody></table></div>
+<p class="small">These are typical values. The datasheet for your exact part always wins.</p>
+<h2>How to wire it</h2>
+<p>CLK to 2, DT to 3, SW to 4. Pins 2 and 3 can interrupt the program, which helps catch fast turns.</p>
+<h2>Code to start with</h2><pre><code>const int CLK = 2, DT = 3, SW = 4;
+int count = 0, last;
+void setup() {
+  pinMode(CLK, INPUT_PULLUP); pinMode(DT, INPUT_PULLUP); pinMode(SW, INPUT_PULLUP);
+  Serial.begin(9600); last = digitalRead(CLK);
+}
+void loop() {
+  int now = digitalRead(CLK);
+  if (now != last &amp;&amp; now == LOW) {        // one click
+    count += digitalRead(DT) == HIGH ? 1 : -1;
+    Serial.println(count);
+    delay(2);                             // let the contacts settle
+  }
+  last = now;
+  if (digitalRead(SW) == LOW) count = 0;
+}</code></pre>
+<h2>Is it working?</h2>
+<p>Turn it one full turn and watch the count. Then turn it back. It should return to where it began.</p>
+<h2>Common mistakes</h2>
+<ul><li>Expecting <a class="term" href="../dictionary.html#analogread" data-note="The command that measures the voltage on an analog pin and returns 0 to 1023." data-more="../concepts/analog-to-digital.html" data-part="">analogRead</a> to work on it.</li><li>Long delays in the loop, so clicks are missed.</li><li>Counting bounces as clicks.</li><li>Swapping CLK and DT, which only reverses the direction.</li></ul>
+<h2>In the real world</h2>
+<p>Volume knobs, 3D printers, oscilloscopes and computer mouse wheels. Motors use encoders to know how far they have turned.</p>
+<h2>Try this</h2>
+<p>Spin it as fast as you can for five turns. How many clicks went missing?</p>
+<h2>Ideas that use it</h2>
+<ul><li><a href="../ideas/lock.html">Crack your own safe</a></li></ul>
+<h2>What people have built with it</h2><ul><li><a href="https://github.com/mddub/theremax">Theremax, a hand-waving instrument</a> by mddub (medium). Move your hand to play a C major scale across six octaves. A dial sets the octave, and it can record a loop.</li></ul>
+<h2>Concepts behind it</h2>
+<ul><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li></ul>
+<nav class="pager"><a href="keypad.html">Previous: Membrane keypad</a><a href="active-buzzer.html">Next: Active buzzer</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+<script src="../assets/explore.js"></script>
+</body>
+</html>

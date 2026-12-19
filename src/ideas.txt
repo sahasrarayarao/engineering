@@ -415,3 +415,146 @@ measure: The platform's angle over time, at two speeds.
 done: A coin stays on the platform while you tilt the base 20°.
 twist: Tune it until it is as quick as possible without shaking.
 uses: motion-sensing; feedback; servo-control
+
+# Ideas inspired by things people built around the world (src/world.txt). The kit has no finished program for these.
+# guide "mix A B": the lessons that show how to use each part. New ideas go at the end, so the sheet rows stay in place.
+# The site sorts them by level.
+
+= memory-game | 2 | mix 2.3 2.6 | The memory game
+ask: How long a pattern of lights can you remember?
+parts: one LED each in red, yellow, blue and green; four 220 Ω resistors; 4 push buttons; passive buzzer; breadboard; jumper wires
+pins: 2, 3, 4, 5 > the four lights, each through its own resistor; 9, 10, 11, 12 > the four buttons; 8 > buzzer plus leg
+how: The program keeps a list of random numbers. Each round it adds one, plays the whole list as lights and tones, then checks your presses against it. A list in a program is called an array.
+predict: How many steps will you reach? What about someone else in your family?
+measure: The longest pattern for five people, three games each.
+done: The game ends on a wrong press and starts again without pressing reset.
+twist: Play it with the sound off, then with the lights covered. Which do people remember better?
+careful: Random numbers come out the same every time unless you seed them. Call randomSeed with a reading from an unconnected analog pin.
+uses: digital-inputs; sound-and-frequency
+
+= too-close | 2 | mix 2.9 2.5 | Beep when something is too close
+ask: Can a sound tell you how far away something is, without looking?
+parts: HC-SR04 sensor; active buzzer; red LED; 220 Ω resistor; breadboard; jumper wires
+pins: 11 > Trig; 12 > Echo; 8 > buzzer plus leg; 6 > the light, through its resistor
+how: Measure the distance, then wait a time that depends on it before the next beep. Near means short waits and fast beeps. Cars do this when they park, and builders around the world use it in walking sticks and flood alarms.
+predict: Close your eyes. How near can you stop your hand to 10 cm by sound alone?
+measure: Ten tries with your eyes closed. Write down where your hand stopped each time.
+done: You can stop within 3 cm of the target most of the time.
+twist: Point it down into a bucket and make it a flood alarm.
+careful: This is an experiment, not a safety device. Soft things such as clothes and curtains can swallow the echo.
+uses: time-of-flight; measurement-error
+
+= air-theremin | 2 | mix 2.9 2.6 | Play music in the air
+ask: Can you play a tune without touching anything?
+parts: HC-SR04 sensor; passive buzzer; breadboard; jumper wires
+pins: 11 > Trig; 12 > Echo; 8 > buzzer plus leg
+how: The distance to your hand chooses the note. A smooth slide sounds like a ghost. If the program rounds to the nearest note of a scale, nearly everything you play sounds good.
+predict: Which is easier to play a song on: a smooth slide or a five-note scale?
+measure: The width in centimeters of each note, and how steady the reading is when your hand is still.
+done: Someone else recognizes the tune.
+twist: Average three readings. The notes get steadier, but slower. Where is the best balance?
+uses: time-of-flight; sound-and-frequency
+
+= dice | 3 | mix 2.7 3.2 | Dice you roll by tilting
+ask: Is an electronic dice really fair?
+parts: tilt ball switch; 1-digit 7-segment display; 74HC595 chip; eight 220 Ω resistors; breadboard; jumper wires
+pins: 2 > tilt switch; 8 > DS (data); 9 > STCP (latch); 10 > SHCP (clock)
+how: Shaking rattles the ball in the switch. The program picks a number from 1 to 6 and draws it with seven lines. The exact microsecond when you stop shaking is the part that nobody can control.
+predict: In 120 rolls, how many sixes should you get? How far off would make you suspicious?
+measure: 120 rolls, counted by number. Let the Serial Monitor keep the tally.
+done: You have a bar chart of the six counts and an opinion about whether it's fair.
+twist: Use random without seeding it. Restart the board twice and compare the first ten rolls.
+uses: digital-inputs; binary-and-shift-registers; measurement-error
+
+= reaction | 3 | mix 2.3 2.25 | How fast are you?
+ask: How long does it take from seeing a light to moving a finger?
+parts: LCD1602 display; push button; red LED; 220 Ω resistor; potentiometer; breadboard; jumper wires
+pins: 2 > button; 6 > the light, through its resistor; 7, 8, 9, 10, 11, 12 > display RS, E, D4, D5, D6, D7
+how: Wait a random time, switch the light on, and note the time from millis. When the button goes LOW, note it again. The difference is you.
+predict: Your time in milliseconds. A blink takes about a third of a second.
+measure: 20 tries. Work out the average, and look at the spread too.
+done: The screen shows the last time and the best one, and it catches people who press too early.
+twist: Test it morning and night, or light against sound. Change one thing at a time.
+uses: digital-inputs; measurement-error
+
+= radar | 4 | mix 2.8 2.9 | Build a room radar
+ask: Can one sensor draw a map of the room?
+parts: HC-SR04 sensor; SG90 servo; USB cable; tape to fix the sensor to the servo; breadboard; jumper wires
+pins: 9 > servo signal; 11 > Trig; 12 > Echo
+how: The servo turns a few degrees, the sensor measures, and the UNO sends both numbers to the computer. An angle and a distance together are one point on a map.
+predict: The sensor hears echoes from a cone about 15° wide. What will a thin chair leg look like?
+measure: Put a box at three known places and compare them with the map.
+done: You can point to the walls and one piece of furniture on your drawing.
+twist: Draw it live on the computer with the free Processing program, as Dejan Nedelkovski did.
+careful: If the board restarts when the servo moves, the servo is pulling too much current. Power it from the power supply module and join the grounds.
+uses: time-of-flight; servo-control; serial
+
+= light-follower | 4 | mix 2.8 3.3 | Follow the light like a sunflower
+ask: How can a machine tell which way the light is coming from?
+parts: 2 photoresistors; two 10 kΩ resistors; SG90 servo; a small piece of card; breadboard; jumper wires
+pins: A0 > the left light sensor; A1 > the right light sensor; 9 > servo signal
+how: Stand a card between two light sensors. If the light is off to one side, the card shades the other sensor. The servo turns toward the brighter one until both agree. Some solar panels follow the sun this way.
+predict: If you move a torch 30° to the side, how long will it take to catch up?
+measure: The two readings when it has settled. Are they equal? The sensors aren't twins, so why not?
+done: It follows a torch from side to side and then holds still.
+twist: Make it ignore small differences. How big must the gap be before it stops trembling?
+uses: voltage-divider; resistive-sensors; feedback; servo-control
+
+= lock | 4 | mix 2.8 2.6 | Crack your own safe
+ask: How many guesses would a thief need?
+parts: rotary encoder; SG90 servo; passive buzzer; a cardboard box; breadboard; jumper wires
+pins: 2 > encoder CLK; 3 > encoder DT; 4 > encoder SW; 8 > buzzer plus leg; 9 > servo signal
+how: Each click of the dial sends two pulses, one just before the other. Which comes first tells you the direction. Count the clicks, press to enter each number, and turn the servo when all three are right.
+predict: With 20 positions and three numbers, how many codes are there? How long to try them all?
+measure: Turn the dial 100 clicks, slowly and then fast. How many does the program count?
+done: Your family can't open the box, and you can.
+twist: Use the keypad or the card reader in place of the dial. Which is safest, and which is easiest to use?
+careful: The kit's guides don't cover the rotary encoder. Read its component page first.
+uses: digital-inputs; servo-control; sound-and-frequency
+
+= pong | 5 | mix 2.12 2.22 | Pong on 64 lights
+ask: How do you make a game feel fair on a screen of 8 by 8 dots?
+parts: MAX7219 dot matrix module; joystick module; breadboard; jumper wires
+pins: 12 > DIN; 11 > CS; 10 > CLK; A0 > joystick VRx
+how: The program repeats three steps: read the joystick, move the ball, draw the picture. Most games work like this. The ball has a position and a speed in each direction, and hitting a wall flips one of them.
+predict: At how many steps a second does the ball become too fast for you?
+measure: The longest rally at four speeds.
+done: The ball bounces correctly off the bat and three walls, and the game notices when you miss.
+twist: Turn it into Snake. What does the program need to remember now?
+careful: Avoid delay for timing, because it stops the joystick from being read. Compare millis instead.
+uses: analog-to-digital; multiplexing; chips-talking
+
+= hourglass | 5 | mix 2.14 2.22 | An hourglass made of light
+ask: Can dots of light fall like sand?
+parts: MPU-6500 module; MAX7219 dot matrix module; breadboard; jumper wires
+pins: A4 > SDA; A5 > SCL; 12 > DIN; 11 > CS; 10 > CLK
+how: The motion sensor says which way is down. Each grain tries to move one dot that way. If that dot is taken, it tries to slide to one side. That one rule makes the heaps.
+predict: If 20 grains start at the top, what shape will the heap have?
+measure: Time how long 20 grains take to settle, ten times. How steady is it as a timer?
+done: Turn the board any way you like and the sand falls to the lowest side.
+twist: Add one grain a second and make it a one-minute timer. Check it against a real clock.
+uses: motion-sensing; chips-talking; multiplexing
+
+= led-sensor | 6 | own | The light that sees
+ask: Can an LED, which makes light, also measure it?
+parts: red LED; 220 Ω resistor; breadboard; jumper wires
+pins: 3 > the LED's long leg, through its resistor; 2 > the LED's short leg
+how: Connect an LED backward and it stores a tiny charge, like a very small capacitor. Light lets that charge leak away. Charge it, switch pin 2 to an input, and time how long it takes to read LOW. Researchers published this trick in 2003.
+predict: Which color of light will a red LED notice most?
+measure: The time in microseconds in the dark, in room light and under a torch. Take ten readings of each.
+done: Your graph separates dark, room and torch without any overlap.
+twist: Let the same LED shine and sense in turn. Can you make a light that comes on when it gets dark, using one part?
+careful: The current is tiny, so even your finger near the wires can change the reading. Keep the legs short.
+uses: rc-time; resistive-sensors; measurement-error
+
+= ball-beam | 6 | own | The ball that won't roll off
+ask: Can a machine balance something that never wants to stay still?
+parts: HC-SR04 sensor; SG90 servo; power supply module; a light beam with sides; a ping-pong ball; breadboard; jumper wires
+pins: 9 > servo signal; 11 > Trig; 12 > Echo
+how: The sensor looks along the beam and measures where the ball is. The servo tilts the beam to send it back. Correcting only for distance makes the ball swing back and forth, so you must also correct for its speed.
+predict: What will happen if the correction is twice as strong?
+measure: The ball's position ten times a second after a push. Graph it for three settings.
+done: After a push, the ball settles within 3 cm of the middle and stays there.
+twist: Add a third correction for a small error that never goes away. Engineers call all three together PID.
+careful: The sensor can't measure closer than about 2 cm, so leave a gap at its end.
+uses: feedback; time-of-flight; servo-control

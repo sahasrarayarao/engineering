@@ -102,6 +102,16 @@ def make(kind, label=""):
     if kind == "laptop":
         return dict(w=230, h=170, pins={"USB": (230, 110)}, svg=f'<rect x="22" width="186" height="122" rx="8" fill="#2b2f36"/><rect x="32" y="10" width="166" height="102" fill="#e9f1fa"/>' + text(44, 36, "Serial Monitor", 13, INK, "start") + text(44, 62, "> on", 14, BOARD, "start") + text(44, 84, "Light is on", 14, INK, "start") + f'<path d="M0 130H230L212 150H18Z" fill="#9aa3b2" stroke="{INK}" stroke-width="2"/>')
     if kind in ("led-red", "led-green"): return wokwi(kind)
+    if kind in ("led-yellow", "led-blue"):
+        p = wokwi("led-red"); p["svg"] = p["svg"].replace('fill="red"', f'fill="{"#ffc400" if kind == "led-yellow" else "#2f6fe0"}"').replace("led-red-", kind + "-"); return p
+    if kind == "encoder":
+        return board("", ["CLK", "DT", "SW", "+", "GND"], 220, 150, "left", "#2b2f36", art=f'<g class="shaft" style="transform-origin:140px 75px"><circle cx="140" cy="75" r="46" fill="#b9c0cb" stroke="{INK}" stroke-width="2"/><circle cx="140" cy="75" r="26" fill="#e6e9ef" stroke="{INK}" stroke-width="2"/><path d="M140 75V51" stroke="{INK}" stroke-width="6" stroke-linecap="round"/></g>')
+    if kind == "shield":
+        s = f'<path d="M0 0H330L342 14V216L330 230H0Z" fill="#1f5fa8" stroke="{INK}" stroke-width="2"/><rect x="110" y="50" width="190" height="120" rx="5" fill="#f3f4f6" stroke="{INK}"/><rect x="112" y="106" width="186" height="8" fill="#d5d9e0"/>'
+        for x in range(17): s += f'<rect x="{50 + x * 16}" y="10" width="13" height="13" fill="#14171c"/><rect x="{50 + x * 16}" y="207" width="13" height="13" fill="#14171c"/>' + "".join(f'<circle cx="{121 + x * 10.5:.1f}" cy="{y}" r="2.2" fill="#333b49"/>' for y in (*range(60, 106, 10), *range(120, 166, 10)))
+        return dict(w=342, h=230, pins={}, svg=s + f'<rect x="28" y="60" width="32" height="32" rx="4" fill="#e6e9ef" stroke="{INK}"/><circle cx="44" cy="76" r="9" fill="#d92b21"/><rect x="36" y="130" width="16" height="10" fill="#ffc928"/><rect x="36" y="150" width="16" height="10" fill="#8fd6a3"/>')
+    if kind == "battery":
+        return dict(w=330, h=190, pins={}, svg=f'<path d="M66 22C66 -8 170 0 190 60S250 150 282 150" fill="none" stroke="#d92b21" stroke-width="5"/><path d="M110 22C120 0 165 20 180 74S240 162 282 158" fill="none" stroke="#22262d" stroke-width="5"/><rect x="50" y="12" width="76" height="20" rx="5" fill="#22262d"/><rect x="30" y="30" width="116" height="156" rx="8" fill="#1f5fa8" stroke="{INK}" stroke-width="2"/><rect x="30" y="30" width="116" height="40" rx="8" fill="#ffc928" stroke="{INK}" stroke-width="2"/>' + text(58, 58, "+", 24) + text(118, 58, "−", 24) + text(88, 135, "9 V", 34, "#fff", extra='font-weight="700"') + '<rect x="278" y="142" width="32" height="24" rx="5" fill="#22262d"/><rect x="308" y="146" width="20" height="16" fill="#b9c0cb"/>')
     if kind in ("r220", "r1k", "r10k"): return wokwi(kind)
     if kind == "rx": return dict(w=88.8, h=20, pins={"1": (0, 10), "2": (88.8, 10)}, svg=f'<path d="M0 10H88.8" stroke="#8d95a3" stroke-width="3"/><rect x="18" width="53" height="20" rx="9" fill="#ecd9b0" stroke="{INK}" stroke-width="2"/>' + text(44.4, 15, "?", 14, INK, extra='font-weight="700"'))
     if kind == "button": return wokwi("button", 1.5)

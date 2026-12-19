@@ -90,6 +90,13 @@ const MODELS = {
     d.tap(cap, "Press or release the button", () => set(on = !on)); const b = k.button("Press it", () => { set(on = !on); b.textContent = on ? "Let go" : "Press it"; });
     k.button("Show the bounce", () => { k.say("Contact, gap, contact, gap, contact. All that takes a few thousandths of a second, and a fast program can count it as several presses."); if (still.matches) return; [1, 0, 1, 0, 1].forEach((v, i) => setTimeout(() => bridge.setAttribute("opacity", v), i * 400)); setTimeout(() => bridge.setAttribute("opacity", on ? 1 : 0), 2600); });
   },
+  "rotary-encoder"(k) {
+    const d = k.draw(560, 230, "A knob and the two signals it makes"); d.dot(100, 115, 70, "#b9c0cb"); const g = d.add("path", { d: "M100 115V60", stroke: INK, "stroke-width": 10, "stroke-linecap": "round" }); g.style.transformOrigin = "100px 115px";
+    d.text(230, 72, "CLK", 16, BLUE); d.text(230, 162, "DT", 16, RED); const top = d.line("", BLUE, 4), low = d.line("", RED, 4); let count = 0, past = [];
+    const draw = () => { g.style.transform = `rotate(${count * 18}deg)`; const wave = (base, lag) => { let p = `M260 ${base}`; past.forEach((w, i) => { const x = 265 + i * 47, first = (w > 0) === lag ? 0 : 9; p += `H${x + first}V${base + 40}H${x + first + 20}V${base}`; }); return p + "H545"; }; top.setAttribute("d", wave(50, true)); low.setAttribute("d", wave(140, false)); };
+    const go = w => { count += w; past = [...past, w].slice(-6); draw(); k.say(`Count: ${count}. ${w > 0 ? "CLK (blue) dropped first, so it turned right." : "DT (red) dropped first, so it turned left."}`); };
+    k.button("One click left", () => go(-1)); k.button("One click right", () => go(1)); k.button("Set the count to zero", () => { count = 0; past = []; draw(); k.say("Count: 0. The knob has no zero of its own. The program decides."); }); draw(); k.say("Click the knob round and watch which signal drops first.");
+  },
   potentiometer(k) {
     const d = k.draw(420, 250, "Inside a potentiometer"), P = a => [210 + 85 * Math.cos(a), 130 + 85 * Math.sin(a)], arc = (a, b) => { const [x, y] = P(a), [q, r] = P(b); return `M${x} ${y}A85 85 0 ${b - a > Math.PI ? 1 : 0} 1 ${q} ${r}`; }, A = Math.PI * .75, B = Math.PI * 2.25;
     const l = d.line("", BLUE, 16), r = d.line("", RED, 16), w = d.line("", INK, 7); d.dot(210, 130, 12, INK); const tl = d.text(60, 120, "", 17, BLUE), tr = d.text(360, 120, "", 17, RED); d.text(135, 236, "ground", 15); d.text(288, 236, "5V", 15); d.text(210, 236, "middle", 15); d.line("M210 130V215", INK, 3);

@@ -26,7 +26,7 @@
 <h2>Parts that use it</h2>
 <ul><li><a href="../components/photoresistor.html">Photoresistor</a></li><li><a href="../components/thermistor.html">Thermistor</a></li><li><a href="../components/water-sensor.html">Water level sensor</a></li><li><a href="../components/dht11.html">DHT11 temperature and humidity sensor</a></li></ul>
 <h2>See it working</h2>
-<ul><li><a href="../ideas/water.html">How deep is the water?</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/two-thermometers.html">Which thermometer is lying?</a></li></ul>
+<ul><li><a href="../ideas/water.html">How deep is the water?</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/light-follower.html">Follow the light like a sunflower</a></li><li><a href="../ideas/two-thermometers.html">Which thermometer is lying?</a></li><li><a href="../ideas/led-sensor.html">The light that sees</a></li></ul>
 </div></div>
 <script src="../assets/calc.js"></script>
 <script>calc([{"name": "n", "label": "analogRead value", "min": 1.0, "max": 1022.0, "step": 1.0, "start": 512.0, "unit": ""}, {"name": "k", "label": "Fixed resistor", "min": 1000.0, "max": 100000.0, "step": 1000.0, "start": 10000.0, "unit": "Ω"}], (v, f) => "The sensor is at about " + Math.round(v.k * (1023 / v.n - 1)).toLocaleString("en-US") + " Ω.");</script>

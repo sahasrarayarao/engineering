@@ -216,5 +216,126 @@ window.SIMS = {
     let on = true, v = 20;
     const go = () => { a.tilt("motion_sensor", v); a.turn("servo", "horn", on ? -v : 0); a.say(on ? `The base leans ${v}°, so the servo turns ${-v}° and the platform stays level.` : `The base leans ${v}° and nothing corrects it.`); };
     a.slider("Tilt the base", -45, 45, 20, x => { v = x; go(); }, x => x + "°"); a.button("Switch the correction off", b => { on = !on; b.textContent = on ? "Switch the correction off" : "Switch the correction on"; go(); });
+  },
+  "memory-game"(a) {
+    const names = ["red", "yellow", "blue", "green"], paint = ["#d92b21", "#ffb700", "#2f6fe0", "#22a34a"], notes = [262, 330, 392, 523];
+    let list = [], at = 0, queue = [], lit = null, best = 0;
+    const dark = () => { if (lit != null) { a.glow(names[lit] + "_LED", paint[lit], 0); lit = null; } };
+    const flash = k => { dark(); lit = k; a.glow(names[k] + "_LED", paint[k], 1); a.tone(notes[k], 260); };
+    const next = () => { list.push(Math.floor(Math.random() * 4)); at = 0; queue = [null, ...list]; a.say(`Watch: ${list.length} step${list.length === 1 ? "" : "s"}.`); };
+    let gap = false;
+    a.every(330, () => { if (gap) { gap = false; return dark(); } if (!queue.length) return dark(); const k = queue.shift(); if (k != null) { flash(k); gap = true; } if (!queue.length) a.say(`Your turn. Repeat ${list.length} step${list.length === 1 ? "" : "s"}.`); });
+    const press = k => {
+      if (!list.length) return a.say("Press “New game” first."); if (queue.length) return;
+      flash(k); gap = true;
+      if (k !== list[at]) { best = Math.max(best, list.length - 1); a.say(`That was ${names[k]}, but it should have been ${names[list[at]]}. You remembered ${list.length - 1}. Your best is ${best}.`); list = []; return; }
+      if (++at === list.length) next();
+    };
+    const down = (n, v) => a.part(n).querySelector(".button-active-circle")?.setAttribute("opacity", v);
+    names.forEach((n, k) => a.hold(n + "_button", n[0].toUpperCase() + n.slice(1), () => { down(n + "_button", 1); press(k); }, () => down(n + "_button", 0)));
+    a.button("New game", () => { list = []; next(); }); a.say("Press “New game”, then repeat the lights. This makes a sound.");
+  },
+  "too-close"(a) {
+    let cm = 60, wait = 0, sound = false;
+    const gap = () => Math.max(.12, Math.min(1.2, cm / 60));
+    a.slider("Distance", 3, 100, 60, v => { cm = v; a.bubble("distance_sensor", cm + " cm"); a.say(cm < 10 ? `Only ${cm} cm away. The beeps run together and the light stays on.` : `${cm} cm away, so it waits ${(gap() * 1000).toFixed(0)} ms between beeps.`); }, v => v + " cm");
+    a.button("Turn the sound on", b => { sound = !sound; b.textContent = sound ? "Turn the sound off" : "Turn the sound on"; });
+    a.frame(dt => { wait -= dt; if (cm < 10) a.glow("LED", a.RED, 1); else a.glow("LED", a.RED, gap() < .4 ? .5 : wait > gap() - .15 ? 1 : 0); if (wait <= 0) { wait = gap(); if (sound) a.tone(2300, cm < 10 ? 110 : 60); } });
+  },
+  "air-theremin"(a) {
+    const five = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880]; let cm = 30, scale = true, last = 0;
+    const go = play => { const f = scale ? five[Math.min(9, Math.floor((cm - 5) / 5))] : Math.round(880 * Math.pow(262 / 880, (cm - 5) / 50)), real = scale ? five[9 - five.indexOf(f)] : f; a.bubble("distance_sensor", cm + " cm"); a.bubble("buzzer", real + " Hz"); a.say(scale ? `Your hand is at ${cm} cm. The nearest note of the scale is ${real} waves a second.` : `Your hand is at ${cm} cm. Every tiny move changes the pitch.`); if (play && real !== last) a.tone(real, 220); last = real; };
+    let ready = false; a.slider("Height of your hand", 5, 55, 30, v => { cm = v; go(ready); }, v => v + " cm");
+    a.pick("Notes", [["Five-note scale", true], ["Smooth slide", false]], v => { scale = v; go(false); }); ready = true;
+  },
+  dice(a) {
+    const count = Array(6).fill(0); let n = 4;
+    const roll = k => { for (let i = 0; i < k; i++) { n = 1 + Math.floor(Math.random() * 6); count[n - 1]++; } a.seven("digit", lines7(n)); const all = count.reduce((x, y) => x + y); a.say(`You rolled ${n}. After ${all} roll${all === 1 ? "" : "s"}: ${count.map((c, i) => `${i + 1} came ${c}×`).join(", ")}.`); };
+    const shake = () => { a.tilt("tilt_switch", 25 * (Math.random() < .5 ? -1 : 1)); roll(1); };
+    a.tap("tilt_switch", shake); a.button("Shake it", shake); a.button("Roll 120 times", () => roll(120));
+    a.restore(() => a.seven("digit", lines7(4))); a.say("Shake the tilt switch. A fair dice gives each number about 20 times in 120 rolls.");
+  },
+  reaction(a) {
+    let state = "idle", left = 0, start = 0, best = Infinity;
+    const down = v => a.part("button").querySelector(".button-active-circle")?.setAttribute("opacity", v);
+    const begin = () => { state = "wait"; left = 1.5 + Math.random() * 2.5; a.glow("LED", a.RED, 0); a.screen("Wait for it...", ""); a.say("Keep your finger ready. Press the button when the light comes on."); };
+    a.screen("Press to start", "");
+    a.hold("button", "Press the button", () => {
+      down(1);
+      if (state === "wait") { state = "idle"; a.screen("Too early!", ""); return a.say("You pressed before the light. A good program has to catch that."); }
+      if (state !== "go") return begin();
+      const ms = Math.round(performance.now() - start); best = Math.min(best, ms); state = "idle"; a.glow("LED", a.RED, 0); a.screen(`Time   ${ms} ms`, `Best   ${best} ms`); a.say(`${ms} milliseconds. Sound takes that long to travel ${(ms * .343).toFixed(0)} m. Your browser adds a little delay of its own.`);
+    }, () => down(0));
+    a.frame(dt => { if (state === "wait" && (left -= dt) <= 0) { state = "go"; start = performance.now(); a.glow("LED", a.RED, 1); a.screen("NOW!", ""); } });
+    a.say("Press the button to start.");
+  },
+  radar(a) {
+    let box = 60, angle = 15, way = 1, acc = 0; const X = 115, Y = 108, at = (d, r) => [X - r * Math.cos(d * Math.PI / 180), Y - r * Math.sin(d * Math.PI / 180)];
+    a.add("computer", "rect", { x: 32, y: 10, width: 166, height: 102, fill: "#0f2a1c" });
+    for (const r of [30, 60, 90]) a.add("computer", "path", { d: `M${X - Math.min(r, 80)} ${r > 80 ? Y - Math.sqrt(r * r - 6400) : Y}A${r} ${r} 0 0 1 ${X + Math.min(r, 80)} ${r > 80 ? Y - Math.sqrt(r * r - 6400) : Y}`, fill: "none", stroke: "#2f7d52", "stroke-width": 1.5 });
+    const beam = a.add("computer", "path", { stroke: "#8fe6b0", "stroke-width": 2 }), dots = {};
+    const far = d => Math.abs(d - box) < 13 ? 45 : Math.min(150, 130 / Math.max(Math.sin(d * Math.PI / 180), .87));
+    const look = () => { const d = Math.round(angle / 5) * 5, cm = Math.round(far(d)), [x, y] = at(d, cm * .6); const e = dots[d] ||= a.add("computer", "circle", { r: 3.2, fill: "#d6ff8a" }); e.setAttribute("cx", Math.max(36, Math.min(194, x))); e.setAttribute("cy", Math.max(14, y)); a.bubble("distance_sensor", cm + " cm"); a.say(`At ${d}° the echo says ${cm} cm. ${cm < 100 ? "Something is there." : "That's the wall."}`); };
+    const place = () => { a.turn("servo", "horn", angle - 90); const [x, y] = at(angle, 78); beam.setAttribute("d", `M${X} ${Y}L${x} ${y}`); };
+    a.slider("Move the box", 30, 150, 60, v => { box = v; }, v => v + "°");
+    place(); look(); a.frame(dt => { acc += dt; if (acc < .12) return; acc = 0; angle += 5 * way; if (angle >= 165 || angle <= 15) way = -way; place(); look(); });
+  },
+  "light-follower"(a) {
+    let torch = 140, angle = 90, acc = 0;
+    const read = side => { const off = (torch - angle) * side, shade = Math.max(0, Math.min(1, (off + 30) / 60)); return Math.round(250 + 600 * shade); };
+    a.slider("Where the torch is", 10, 170, 140, v => torch = v, v => v + "°"); a.say("Move the torch and watch the servo follow it.");
+    a.frame(dt => { const l = read(-1), r = read(1), d = torch - angle; if (Math.abs(d) > 1) angle += Math.sign(d) * Math.min(Math.abs(d), 60 * dt); a.turn("servo", "horn", angle - 90); if ((acc += dt) > .15) { acc = 0; a.bubble("left_photoresistor", "A0 " + l); a.bubble("right_photoresistor", "A1 " + r); a.say(Math.abs(l - r) < 25 ? `Both sensors agree, so the servo holds still at ${Math.round(angle)}°.` : `The ${l > r ? "left" : "right"} sensor is brighter, so the servo turns that way.`); } });
+  },
+  lock(a) {
+    const code = Array.from({ length: 3 }, () => Math.floor(Math.random() * 20)); let n = 0, turn = 0, tries = [], open = false;
+    const show = () => a.bubble("dial", String(n));
+    const go = d => { n = (n + d + 20) % 20; turn += d * 18; a.turn("dial", "shaft", turn); a.tone(1200, 12); show(); a.say(d > 0 ? "CLK changed before DT, so the program counts up." : "DT changed before CLK, so the program counts down."); };
+    a.button("Turn left", () => go(-1)); a.button("Turn right", () => go(1));
+    a.button("Press the dial", () => {
+      if (open) { open = false; tries = []; a.turn("servo", "horn", 0); return a.say("Locked again."); }
+      tries.push(n); if (tries.length < 3) return a.say(`${tries.length} of 3 numbers entered.`);
+      open = tries.every((t, i) => t === code[i]); const said = tries.join(", "); tries = []; a.turn("servo", "horn", open ? 90 : 0); a.tone(open ? 880 : 160, 250);
+      a.say(open ? "Open! There are 20 × 20 × 20 = 8,000 codes, and you only needed one." : `${said} is wrong. The servo doesn't move.`);
+    });
+    a.turn("servo", "horn", 0); show(); a.say(`Your secret code is ${code.join(", ")}. Turn the dial to each number and press.`);
+  },
+  pong(a) {
+    const dots = [...a.part("lights").querySelectorAll(".dot")], old = dots.map(e => e.getAttribute("fill")); let x = 3, y = 1, vx = 1, vy = 1, bat = 3, hits = 0, best = 0, aim = 0, speed = 4, acc = 0;
+    const stick = a.add("joystick", "circle", { r: 34, cy: 75, fill: "#3a3f49", stroke: "#9aa3b2", "stroke-width": 3 });
+    const push = v => { aim = Math.max(-1, Math.min(1, v)); stick.setAttribute("cx", 128 + aim * 22); bat = Math.round((aim + 1) / 2 * 5); draw(); };
+    const draw = () => dots.forEach((e, i) => { const c = Math.floor(i / 8), r = i % 8; e.setAttribute("fill", (c === x && r === y) || (r === 7 && c >= bat && c < bat + 3) ? "#ff5a4d" : "#5b2a2a"); });
+    a.drag("joystick", (p, q, back) => { if (!back) push(p); }); a.slider("Joystick, left and right", -100, 100, 0, v => push(v / 100), v => v + "%"); a.slider("Steps a second", 2, 12, 4, v => speed = v);
+    a.restore(() => dots.forEach((e, i) => e.setAttribute("fill", old[i]))); a.say("Keep the ball up. Drag the joystick or use the slider.");
+    a.frame(dt => {
+      acc += dt; if (acc < 1 / speed) return; acc = 0;
+      if (x + vx < 0 || x + vx > 7) vx = -vx; if (y + vy < 0) vy = 1; x += vx;
+      if (y + vy === 7) { if (x >= bat - 1 && x <= bat + 3) { vy = -1; hits++; best = Math.max(best, hits); a.say(`${hits} in a row. Your best is ${best}.`); } else { a.say(`Missed after ${hits}. Your best is ${best}.`); hits = 0; y = 0; x = Math.floor(Math.random() * 8); vy = 1; return draw(); } }
+      y += vy; draw();
+    });
+  },
+  hourglass(a) {
+    const dots = [...a.part("lights").querySelectorAll(".dot")], old = dots.map(e => e.getAttribute("fill")); let deg = 0; const on = Array(64).fill(false);
+    const pour = () => { on.fill(false); for (let i = 0; i < 20; i++) on[(i % 7) * 8 + Math.floor(i / 7)] = true; draw(); }, draw = () => dots.forEach((e, i) => e.setAttribute("fill", on[i] ? "#ff5a4d" : "#5b2a2a"));
+    const way = d => { const t = Math.round(d / 45) * 45 * Math.PI / 180; return [Math.round(Math.sin(t)), Math.round(Math.cos(t))]; };
+    a.slider("Turn the board", 0, 360, 0, v => { deg = v; a.tilt("motion_sensor", v); a.say(`The sensor feels ${Math.sin(v * Math.PI / 180).toFixed(2)} g sideways and ${Math.cos(v * Math.PI / 180).toFixed(2)} g down the board.`); }, v => v + "°");
+    a.button("Pour the sand again", pour); pour(); a.restore(() => dots.forEach((e, i) => e.setAttribute("fill", old[i])));
+    a.every(130, () => {
+      const [gx, gy] = way(deg), side = Math.random() < .5 ? 45 : -45, tries = [[gx, gy], way(deg + side), way(deg - side)];
+      [...on.keys()].filter(i => on[i]).sort((p, q) => (Math.floor(q / 8) * gx + q % 8 * gy) - (Math.floor(p / 8) * gx + p % 8 * gy)).forEach(i => { const x = Math.floor(i / 8), y = i % 8; for (const [dx, dy] of tries) { const u = x + dx, v = y + dy; if (u >= 0 && u < 8 && v >= 0 && v < 8 && !on[u * 8 + v]) { on[i] = false; on[u * 8 + v] = true; break; } } }); draw();
+    });
+  },
+  "led-sensor"(a) {
+    a.slider("Light falling on the LED", 0, 100, 30, v => { const us = Math.round(40000 / Math.pow(10, v / 40) / 10) * 10; a.bubble("LED", us.toLocaleString("en-US") + " µs"); a.say(`Pin 2 took ${us.toLocaleString("en-US")} µs to fall to LOW. ${v < 25 ? "In the dark the charge leaks away slowly." : v < 70 ? "More light, so the charge leaks faster." : "Bright light empties it almost at once."}`); }, v => v < 25 ? "dark" : v < 70 ? "room" : "torch");
+    a.button("Switch it back to shining", b => { const on = b.textContent !== "Switch it back to sensing"; a.glow("LED", a.RED, on ? 1 : 0); b.textContent = on ? "Switch it back to sensing" : "Switch it back to shining"; a.say(on ? "Pin 3 is HIGH and pin 2 is LOW, so it's an ordinary LED again." : "Pin 2 is an input once more, timing the charge."); });
+  },
+  "ball-beam"(a) {
+    let x = 12, v = 0, p = 3, d = 3, acc = 0, calm = 0;
+    a.slider("Correct for distance", 0, 8, 3, n => p = n); a.slider("Correct for speed", 0, 8, 3, n => d = n);
+    a.button("Push the ball", () => { v += 25 * (x > 0 ? -1 : 1); calm = 0; }); a.say("The ball starts off to one side.");
+    a.frame(dt => {
+      const tilt = Math.max(-30, Math.min(30, -(p * x + d * v * .6))); v += tilt * 2.2 * dt; x += v * dt; if (Math.abs(x) > 15) { x = 15 * Math.sign(x); v *= -.3; }
+      a.turn("servo", "horn", tilt); calm = Math.abs(x) < 1 && Math.abs(v) < 1 ? calm + dt : 0;
+      if ((acc += dt) > .12) { acc = 0; a.bubble("distance_sensor", `ball at ${(x + 18).toFixed(0)} cm`); a.say(calm > .5 ? "Settled in the middle, 18 cm from the sensor." : !d && p ? "With no speed correction, the ball swings past the middle again and again." : !p ? "Nothing pulls it back to the middle." : `The ball is ${Math.abs(x).toFixed(0)} cm from the middle, so the beam tilts ${Math.abs(tilt).toFixed(0)}°.`); }
+    });
   }
 };
