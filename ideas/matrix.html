@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw on 64 lights: electronics idea</title>
+<meta name="description" content="How do you control 64 lights with 3 pins?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 26 of 36</p>
+<h1 class="page">Draw on 64 lights</h1>
+<p class="ask">How do you control 64 lights with 3 pins?</p>
+<div class="result" data-result="matrix" hidden></div>
+<h2>How it works</h2>
+<p>The <a class="term" href="../dictionary.html#max7219" data-note="A chip that runs 64 lights by itself, so the UNO only sends changes." data-more="../concepts/multiplexing.html">MAX7219</a> chip remembers which lights should be on and scans the rows for you. The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a> only sends changes. Each row is one <a class="term" href="../dictionary.html#byte" data-note="Eight bits together, which can hold a number from 0 to 255." data-more="../concepts/binary-and-shift-registers.html">byte</a>, so a picture is just eight numbers.</p>
+<h2>What you need</h2>
+<ul><li>MAX7219 <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html">LED</a> matrix module</li><li>5 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>12</td><td>DIN</td></tr><tr><td>11</td><td><a class="term" href="../dictionary.html#chip-select" data-note="The SPI wire that tells one chip &quot;this message is for you&quot;." data-more="../concepts/chips-talking.html">CS</a></td></tr><tr><td>10</td><td><a class="term" href="../dictionary.html#clock-pulse" data-note="A steady tick on a wire that tells a chip when to read the next bit." data-more="../concepts/binary-and-shift-registers.html">CLK</a></td></tr><tr><td>5V</td><td><a class="term" href="../dictionary.html#vcc" data-note="The pin where a chip or module gets its power." data-more="">VCC</a></td></tr><tr><td>GND</td><td><a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html">GND</a></td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.22 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>The eight numbers for a smiley face, drawn on graph paper first.</dd><dt>Build and measure</dt><dd>Compare the picture with your drawing. Is it mirrored or turned?</dd><dt>You're done when</dt><dd>It shows a picture you drew, then scrolls your initials.</dd><dt>Go further</dt><dd>Make a moving dot that you steer with the joystick.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/chips-talking.html">How chips talk: I2C and SPI</a>: I2C shares two wires by using addresses. SPI is faster but needs more wires.</li><li><a href="../concepts/multiplexing.html">Multiplexing: sharing wires</a>: Take turns quickly enough and everyone seems to have their own wire.</li><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li></ul>
+<p class="mark" data-mark="matrix"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C27">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="four-digits.html">Previous: Trick the eye with four digits</a><a href="clock.html">Next: Keep time with the power off</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

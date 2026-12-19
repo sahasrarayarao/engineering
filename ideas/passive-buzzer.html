@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play a tune with square waves: electronics idea</title>
+<meta name="description" content="What is a musical note, to a circuit?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 6 of 36</p>
+<h1 class="page">Play a tune with square waves</h1>
+<p class="ask">What is a musical note, to a circuit?</p>
+<div class="result" data-result="passive-buzzer" hidden></div>
+<h2>How it works</h2>
+<p>A <a class="term" href="../dictionary.html#passive-buzzer" data-note="A buzzer that needs a changing signal, so it can play different notes." data-more="../concepts/sound-and-frequency.html">passive buzzer</a> has no <a class="term" href="../dictionary.html#oscillator" data-note="A circuit that repeats the same signal over and over." data-more="../concepts/sound-and-frequency.html">oscillator</a>, so the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a> has to push it back and forth itself. Switch a <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pin</a> 523 times a second and you hear a C. Change the speed and you change the note.</p>
+<h2>What you need</h2>
+<ul><li>passive buzzer</li><li>2 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>8</td><td>one buzzer pin</td></tr><tr><td>GND</td><td>the other</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.6 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>How many <a class="term" href="../dictionary.html#microseconds" data-note="Millionths of a second." data-more="">microseconds</a> is the pin <a class="term" href="../dictionary.html#high" data-note="The &quot;on&quot; level of a digital pin, about 5 volts on the UNO." data-more="../concepts/digital-inputs.html">HIGH</a> in each cycle of a 440 <a class="term" href="../dictionary.html#hertz" data-note="Times per second. 1 Hz is once a second." data-more="../concepts/sound-and-frequency.html">Hz</a> note?</dd><dt>Build and measure</dt><dd>Compare three notes with a tuner app.</dd><dt>You're done when</dt><dd>It plays a tune that someone else can name.</dd><dt>Go further</dt><dd>Play a note one <a class="term" href="../dictionary.html#octave" data-note="The gap between a note and the one with twice its frequency." data-more="../concepts/sound-and-frequency.html">octave</a> higher. What happens to the number?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/sound-and-frequency.html">Sound and frequency</a>: A note is a push repeated many times a second.</li></ul>
+<p class="mark" data-mark="passive-buzzer"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C7">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="active-buzzer.html">Previous: The buzzer that only needs power</a><a href="rgb.html">Next: Mix any color from three lights</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

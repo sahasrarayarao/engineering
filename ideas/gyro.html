@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feel movement in three directions: electronics idea</title>
+<meta name="description" content="How does a phone know which way is up?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 29 of 36</p>
+<h1 class="page">Feel movement in three directions</h1>
+<p class="ask">How does a phone know which way is up?</p>
+<div class="result" data-result="gyro" hidden></div>
+<h2>How it works</h2>
+<p>Inside the chip are tiny weights on springs, made of silicon. Gravity and movement shift them, and the chip reports acceleration in three directions and rotation around three axes.</p>
+<h2>What you need</h2>
+<ul><li><a class="term" href="../dictionary.html#mpu-6500" data-note="The kit&#x27;s motion chip, with an accelerometer and a gyroscope inside." data-more="../concepts/motion-sensing.html">MPU-6500</a> motion <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html">sensor</a> module</li><li>4 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>A4</td><td><a class="term" href="../dictionary.html#sda" data-note="The data wire of I2C. On the UNO it is A4. On the RC522 card reader, the pin marked SDA is the chip select instead." data-more="../concepts/chips-talking.html">SDA</a></td></tr><tr><td>A5</td><td><a class="term" href="../dictionary.html#scl" data-note="The clock wire of I2C. On the UNO it is A5." data-more="../concepts/chips-talking.html">SCL</a></td></tr><tr><td>5V</td><td><a class="term" href="../dictionary.html#vcc" data-note="The pin where a chip or module gets its power." data-more="">VCC</a></td></tr><tr><td>GND</td><td><a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html">GND</a></td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.14 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+<p class="safe">The program&#x27;s temperature formula belongs to the older MPU-6050. Check the MPU-6500 <a class="term" href="../dictionary.html#datasheet" data-note="The maker&#x27;s document that gives a part&#x27;s limits, pins and exact behaviour." data-more="">datasheet</a> and correct it. Finding that yourself is good engineering.</p>
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>Which number should show gravity when the board lies flat? About how big is it?</dd><dt>Build and measure</dt><dd>All six numbers with the board on each of its six sides.</dd><dt>You're done when</dt><dd>Your program prints the tilt angle within 3° of a phone level.</dd><dt>Go further</dt><dd>Combine both sensors with a <a class="term" href="../dictionary.html#complementary-filter" data-note="A way to blend a fast, drifting sensor with a slow, steady one." data-more="../concepts/motion-sensing.html">complementary filter</a> for an angle that is steady and quick.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/motion-sensing.html">Feeling tilt and turning</a>: One sensor is steady but shaky. The other is smooth but drifts. Use both.</li><li><a href="../concepts/chips-talking.html">How chips talk: I2C and SPI</a>: I2C shares two wires by using addresses. SPI is faster but needs more wires.</li></ul>
+<p class="mark" data-mark="gyro"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C30">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="infrared.html">Previous: Read a secret flash of light</a><a href="rfid.html">Next: A card with no battery</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

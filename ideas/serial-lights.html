@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control lights by typing: electronics idea</title>
+<meta name="description" content="Can your keyboard switch on a real light?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 19 of 36</p>
+<h1 class="page">Control lights by typing</h1>
+<p class="ask">Can your keyboard switch on a real light?</p>
+<div class="result" data-result="serial-lights" hidden></div>
+<h2>How it works</h2>
+<p>You type a number, and the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a> receives one character. A character is itself a number, so &#x27;3&#x27; arrives as 51. Subtracting the code for &#x27;0&#x27; turns it back into 3, and that light goes on.</p>
+<h2>What you need</h2>
+<ul><li>the same circuit as &quot;Eight lights from three <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pins</a>&quot;</li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>12</td><td>data</td></tr><tr><td>9</td><td>clock</td></tr><tr><td>11</td><td><a class="term" href="../dictionary.html#latch" data-note="The signal that makes a shift register show all its bits at once." data-more="../concepts/binary-and-shift-registers.html">latch</a></td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.18 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>What does the UNO receive when you type 7?</dd><dt>Build and measure</dt><dd>Print the raw number for five different keys.</dd><dt>You're done when</dt><dd>Typing 0 to 7 switches on the right light, and x clears them all.</dd><dt>Go further</dt><dd>Type a number from 0 to 255 and show it in <a class="term" href="../dictionary.html#binary" data-note="Counting with only 0 and 1." data-more="../concepts/binary-and-shift-registers.html">binary</a>.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/serial.html">Serial: sending text down a wire</a>: Two devices agree on a speed, then send bits one after another.</li><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li></ul>
+<p class="mark" data-mark="serial-lights"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C20">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="shift.html">Previous: Eight lights from three pins</a><a href="photocell.html">Next: A light meter made of lights</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

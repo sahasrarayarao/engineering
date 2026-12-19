@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady Hand: electronics idea</title>
+<meta name="description" content="Can a motor and a motion sensor keep a platform level while its base tilts?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 36 of 36</p>
+<h1 class="page">Steady Hand</h1>
+<p class="ask">Can a motor and a motion sensor keep a platform level while its base tilts?</p>
+<div class="result" data-result="steady-hand" hidden></div>
+<h2>How it works</h2>
+<p>The <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html">sensor</a> measures the tilt, a <a class="term" href="../dictionary.html#filter" data-note="A calculation or circuit that keeps the useful part of a signal and removes noise." data-more="../concepts/motion-sensing.html">filter</a> cleans it up, and the <a class="term" href="../dictionary.html#servo" data-note="A motor that turns to an angle you ask for and holds it." data-more="../concepts/servo-control.html">servo</a> turns the other way to cancel it. Drones and camera gimbals are built on the same loop.</p>
+<h2>What you need</h2>
+<ul><li><a class="term" href="../dictionary.html#sg90" data-note="The kit&#x27;s small servo." data-more="../concepts/servo-control.html">SG90</a> servo</li><li><a class="term" href="../dictionary.html#mpu-6500" data-note="The kit&#x27;s motion chip, with an accelerometer and a gyroscope inside." data-more="../concepts/motion-sensing.html">MPU-6500</a> module</li><li><a class="term" href="../dictionary.html#power-supply-module" data-note="The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V." data-more="../concepts/motor-drivers.html">power supply module</a></li><li>a light platform</li><li><a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>9</td><td>servo signal</td></tr><tr><td>A4</td><td><a class="term" href="../dictionary.html#sda" data-note="The data wire of I2C. On the UNO it is A4. On the RC522 card reader, the pin marked SDA is the chip select instead." data-more="../concepts/chips-talking.html">SDA</a></td></tr><tr><td>A5</td><td><a class="term" href="../dictionary.html#scl" data-note="The clock wire of I2C. On the UNO it is A5." data-more="../concepts/chips-talking.html">SCL</a></td></tr></tbody></table>
+<p>This one is not in the kit's guides. Design it yourself.</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>How far off level will it be when you tilt the base slowly? And quickly?</dd><dt>Build and measure</dt><dd>The platform&#x27;s angle over time, at two speeds.</dd><dt>You're done when</dt><dd>A coin stays on the platform while you tilt the base 20°.</dd><dt>Go further</dt><dd>Tune it until it is as quick as possible without shaking.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/motion-sensing.html">Feeling tilt and turning</a>: One sensor is steady but shaky. The other is smooth but drifts. Use both.</li><li><a href="../concepts/feedback.html">Feedback: measure, compare, correct</a>: A machine that checks its own result can fix its own mistakes.</li><li><a href="../concepts/servo-control.html">How a servo knows its angle</a>: The length of a pulse tells the servo where to go.</li></ul>
+<p class="mark" data-mark="steady-hand"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C37">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="thinking-fan.html">Previous: The Fan That Thinks</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

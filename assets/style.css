@@ -46,3 +46,24 @@ footer{margin-top:4rem;padding:1.5rem 0 2.5rem;border-top:2px solid var(--grid);
 @media(max-width:760px){.bench{padding:2rem 0}.bench .wrap,.list>li{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.flow{animation:none}}
 .page{font-size:clamp(1.9rem,5vw,2.6rem);margin-top:2.5rem;max-width:none}
+[hidden]{display:none!important}
+.crumb{margin:2rem 0 0;color:var(--soft)}
+.crumb+.page{margin-top:.5rem}
+.ask{font-size:1.35rem;line-height:1.45}
+.count{font-weight:700}
+.term{color:inherit;text-decoration:underline dotted var(--board) 2px}
+#note{position:absolute;z-index:5;width:min(20rem,calc(100vw - 24px));padding:.9rem 1.1rem;background:#fff;border:3px solid var(--ink);border-radius:14px 4px 18px 6px;font-size:1rem;line-height:1.5}
+#note p{margin:0 0 .5rem}
+#note a{margin-right:1rem}
+.calc{padding:1.2rem;background:#f7fafd;border:2px solid var(--grid);border-radius:14px 4px 18px 6px}
+.calc label{display:grid;grid-template-columns:11rem 1fr 7.5rem;gap:1rem;align-items:center;margin-bottom:.8rem}
+.calc input{width:100%;font:inherit;accent-color:var(--board)}
+.calc input[type=number],#find{padding:.3rem .5rem;border:2px solid var(--ink);border-radius:6px;font:inherit}
+.answer{margin:0;font-weight:700;min-height:3.2em}
+.result{border:3px solid var(--jumper);border-radius:14px 4px 18px 6px;padding:1rem 1.3rem;margin:1.5rem 0}
+.result h2{margin-top:0}
+.result p{margin:0 0 .4rem}
+.mark{margin-top:2.5rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:2px solid var(--grid);padding-top:1rem}
+dt:target{background:var(--jumper)}
+@media(max-width:600px){.calc label{grid-template-columns:1fr 7rem}.calc input[type=range]{grid-row:2;grid-column:1/-1}}

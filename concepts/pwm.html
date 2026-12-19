@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWM: dimming by blinking, in plain words</title>
+<meta name="description" content="Switch something on and off fast enough and it looks half on.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">PWM: dimming by blinking</h1>
+<p class="ask">Switch something on and off fast enough and it looks half on.</p>
+<p>Flick a light switch very fast, on half the time, and the room looks half as bright. A <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html">digital</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pin</a> can only be fully on or fully off, so it uses the same trick hundreds of times a second.</p><p>The share of time spent on is the <a class="term" href="../dictionary.html#duty-cycle" data-note="The share of time that a PWM signal is on." data-more="../concepts/pwm.html">duty cycle</a>. <a class="term" href="../dictionary.html#analogwrite" data-note="The command that sets PWM on a pin, from 0 to 255." data-more="../concepts/pwm.html">analogWrite</a> takes a number from 0 (never on) to 255 (always on).</p>
+<p class="formula">average voltage = 5 V × duty cycle</p>
+<h2>Try it</h2>
+<div class="calc" id="calc"></div>
+<h2>Where the comparison breaks down</h2>
+<p>The pin never really gives 2.5 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">volts</a>. Some parts care about that difference.</p>
+<h2>Watch out</h2>
+<p class="safe">On the <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a>, only pins 3, 5, 6, 9, 10 and 11 can do this.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/rgb.html">Mix any color from three lights</a></li><li><a href="../ideas/servo.html">Point to an exact angle</a></li><li><a href="../ideas/motor.html">Spin a fan both ways</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+</div></div>
+<script src="../assets/calc.js"></script>
+<script>calc([{"name": "n", "label": "analogWrite value", "min": 0.0, "max": 255.0, "step": 1.0, "start": 128.0, "unit": ""}], (v, f) => "On for " + Math.round(v.n / 2.55) + "% of the time, which averages " + f(5 * v.n / 255) + " V.");</script>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

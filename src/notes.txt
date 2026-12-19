@@ -1,0 +1,123 @@
+# Short notes for technical words. Each is shown as a hover card and listed in the dictionary.
+# Title ; other spellings | concept page (optional) | plain meaning
+0x68 | chips-talking | An I2C address, written in hexadecimal. It equals 104.
+accelerometer | motion-sensing | A sensor that measures acceleration, including the pull of gravity.
+active buzzer | sound-and-frequency | A buzzer that makes its own tone as soon as it has power.
+adapter | | A plug that turns wall electricity into a safe, low voltage. The kit's gives 9 volts.
+ampere ; amp ; amps ; milliamps ; mA | ohms-law | The unit of current. A milliamp (mA) is a thousandth of an amp.
+analog | analog-to-digital | Able to take any value in a range, like a dimmer knob.
+analog-to-digital converter ; ADC | analog-to-digital | The part of the UNO that turns a voltage into a number.
+analogRead | analog-to-digital | The command that measures the voltage on an analog pin and returns 0 to 1023.
+analogWrite | pwm | The command that sets PWM on a pin, from 0 to 255.
+baud rate ; baud | serial | The speed of a serial connection. Both sides must use the same one.
+binary | binary-and-shift-registers | Counting with only 0 and 1.
+bit ; bits | binary-and-shift-registers | One yes-or-no answer: a 0 or a 1.
+breadboard | | A plastic board with hidden metal strips that join parts together without solder.
+byte ; bytes | binary-and-shift-registers | Eight bits together, which can hold a number from 0 to 255.
+calibration | measurement-error | Comparing a sensor with something you trust, then correcting it.
+capacitor ; capacitors | rc-time | A part that stores a little energy and gives it back. Measured in farads.
+chip select ; CS | chips-talking | The SPI wire that tells one chip "this message is for you".
+clock pulse ; CLK ; SCK | binary-and-shift-registers | A steady tick on a wire that tells a chip when to read the next bit.
+coil ; coils | motor-drivers | Wire wound in loops. Current through it makes a magnetic field.
+common cathode | | A display or RGB LED in which all the minus legs are joined. They go to ground.
+common anode | | A display or RGB LED in which all the plus legs are joined. They go to 5 V.
+complementary filter | motion-sensing | A way to blend a fast, drifting sensor with a slow, steady one.
+contrast | | The difference between the dark and light parts of a display.
+current | ohms-law | How much charge flows past a point each second. Measured in amps.
+DC motor | motor-drivers | A motor that keeps spinning while it has power. Swap its wires and it reverses.
+dead zone | | A range around the center where small movements are ignored.
+debouncing ; switch bounce | digital-inputs | Ignoring the quick false presses that metal contacts make when they touch.
+digital | digital-inputs | Having only two states: HIGH or LOW, on or off.
+diode | | A one-way street for current.
+direction pin ; direction pins | motor-drivers | A pin that tells a motor driver which way to turn.
+drift | measurement-error | A slow change in a reading when nothing has really changed.
+driver chip ; driver board ; motor driver | motor-drivers | A part that lets a weak signal control a strong current.
+duty cycle | pwm | The share of time that a PWM signal is on.
+echo | time-of-flight | Sound that bounced off something and came back.
+feedback | feedback | Using the result you measured to decide what to do next.
+filter | motion-sensing | A calculation or circuit that keeps the useful part of a signal and removes noise.
+floating ; floating input | digital-inputs | A pin connected to nothing, so its reading is random.
+flyback diode | motor-drivers | A diode that gives a coil's leftover energy a safe path when it switches off.
+frequency | sound-and-frequency | How many times something repeats each second. Measured in hertz.
+gain | feedback | How strongly a system reacts to an error.
+ground ; GND | ohms-law | The point in a circuit we agree to call 0 volts. Current returns here.
+gyroscope | motion-sensing | A sensor that measures how fast something is turning.
+H-bridge | motor-drivers | Four switches around a motor that let it run both ways.
+hertz ; Hz | sound-and-frequency | Times per second. 1 Hz is once a second.
+hexadecimal | binary-and-shift-registers | Counting in sixteens, with the digits 0 to 9 and then A to F. A short way to write binary.
+HIGH | digital-inputs | The "on" level of a digital pin, about 5 volts on the UNO.
+humidity | | How much water vapour the air holds, as a share of the most it could hold.
+hysteresis | feedback | Using one level to switch on and a different one to switch off, so things don't flicker.
+I2C | chips-talking | A way for many chips to share two wires, each with its own address.
+infrared | infrared-remotes | Light just beyond red, which eyes can't see. Warm things give it off.
+INPUT_PULLUP | digital-inputs | The setting that switches on a pin's built-in pull-up resistor.
+L293D | motor-drivers | The kit's motor driver chip. It can run two small motors, both ways.
+latch | binary-and-shift-registers | The signal that makes a shift register show all its bits at once.
+LED ; LEDs | ohms-law | A light-emitting diode. It glows when current passes through it in the right direction.
+library | | Code that someone has already written and shared, so you can use it in your program.
+LOW | digital-inputs | The "off" level of a digital pin, about 0 volts.
+microseconds ; microsecond ; µs | | Millionths of a second.
+MOSI | chips-talking | The SPI wire that carries data from the UNO to the chip.
+MISO | chips-talking | The SPI wire that carries data from the chip to the UNO.
+multimeter | measurement-error | A tool that measures voltage, resistance and current.
+multiplexing | multiplexing | Sharing wires by taking turns very quickly.
+octave | sound-and-frequency | The gap between a note and the one with twice its frequency.
+Ohm's law | ohms-law | For a resistor, voltage = current × resistance.
+oscillator | sound-and-frequency | A circuit that repeats the same signal over and over.
+passive buzzer | sound-and-frequency | A buzzer that needs a changing signal, so it can play different notes.
+photoresistor | resistive-sensors | A resistor whose resistance falls when light shines on it.
+PIR | | Passive infrared: a sensor that notices warm things moving.
+potentiometer ; potentiometers | voltage-divider | A resistor with a knob. Its middle leg gives an adjustable share of the voltage.
+power supply module ; power module | motor-drivers | The kit's small board that gives the breadboard its own 5 V or 3.3 V.
+pull-up resistor ; pull-up | digital-inputs | A resistor that gently holds a pin HIGH until something pulls it LOW.
+pulse | servo-control | A signal that goes on for a short time and then off.
+PWM | pwm | Pulse-width modulation: switching quickly on and off to control the average power.
+relay | motor-drivers | A switch moved by an electromagnet.
+resistance | ohms-law | How strongly a part holds back current. Measured in ohms (Ω).
+resistor ; resistors | ohms-law | A part that limits current by a known amount.
+RFID | wireless-power | Reading a tag by radio field, often with no battery in the tag.
+SCL | chips-talking | The clock wire of I2C. On the UNO it is A5.
+SDA | chips-talking | The data wire of I2C. On the UNO it is A4. On the RC522 card reader, the pin marked SDA is the chip select instead.
+segment ; segments | | One bar of a digit on a 7-segment display.
+Serial Monitor | serial | The window in the Arduino software that shows text from the board and sends text back.
+Serial Plotter | serial | The window in the Arduino software that draws the board's numbers as a live graph.
+servo | servo-control | A motor that turns to an angle you ask for and holds it.
+shift register | binary-and-shift-registers | A chip that takes bits one at a time and shows them all together.
+SPI | chips-talking | A fast way for chips to talk, with separate wires for sending, receiving and timing.
+Steinhart–Hart equation | resistive-sensors | A formula that turns a thermistor's resistance into a temperature.
+stepper motor ; stepper | stepper-motors | A motor that turns in small, equal steps.
+thermistor | resistive-sensors | A resistor whose resistance changes a lot with temperature.
+threshold | feedback | The level at which something switches.
+time constant | rc-time | Resistance × capacitance: the time to charge to about 63%.
+transistor | motor-drivers | An electronic switch or amplifier. A small signal controls a larger current.
+ULN2003 | stepper-motors | The kit's stepper driver chip: a set of strong electronic switches.
+ultrasonic | time-of-flight | Sound too high for people to hear, above about 20,000 Hz.
+UNO | | The board in the kit: a small computer that reads inputs, runs your program and controls outputs.
+voltage ; volts ; volt | ohms-law | The push that moves charge, always measured between two points.
+voltage divider | voltage-divider | Two resistors that share a voltage, giving you a smaller one in the middle.
+28BYJ-48 | stepper-motors | The kit's small stepper motor, with gears inside. About 2048 steps make one turn.
+74HC595 | binary-and-shift-registers | The kit's shift register chip. Three pins control eight outputs.
+datasheet | | The maker's document that gives a part's limits, pins and exact behaviour.
+delay() | multiplexing | A command that makes the program stop and wait. Nothing else happens meanwhile.
+DHT11 | | The kit's temperature and humidity sensor. It sends its readings as digital data.
+DS1307 | chips-talking | The kit's clock chip. It keeps time from a coin battery when the power is off.
+electromagnet ; magnet | motor-drivers | A magnet made by current in a coil. Switch the current off and the pull stops.
+farad | rc-time | The unit of capacitance. Real parts are tiny fractions of it: µF, nF and pF.
+HC-SR04 | time-of-flight | The kit's ultrasonic distance sensor.
+HC-SR501 | | The kit's PIR motion sensor.
+jumper wires ; jumper wire ; female-to-male wires ; female-to-male | | Wires with ready-made ends that push into a breadboard, a board or a module.
+LCD1602 ; LCD | | The kit's screen. It shows 2 rows of 16 characters.
+MAX7219 | multiplexing | A chip that runs 64 lights by itself, so the UNO only sends changes.
+MIFARE_SetUid | | A library command that writes a new ID onto some cards. Leave it out: these projects only read.
+millivolts ; millivolt | analog-to-digital | Thousandths of a volt.
+MPU-6500 | motion-sensing | The kit's motion chip, with an accelerometer and a gyroscope inside.
+MSBFIRST ; LSBFIRST | binary-and-shift-registers | Which end of the byte to send first: the biggest bit (MSB) or the smallest (LSB).
+NEC code | infrared-remotes | A common way for remote controls to turn button presses into flashes.
+pins ; pin | digital-inputs | A connection point on a board or chip.
+quartz crystal | | A tiny slice of crystal that vibrates at a very steady rate when powered. Clocks count its vibrations.
+RC522 | wireless-power | The kit's card reader module.
+RST | | Reset: a signal that restarts a chip.
+rtc.adjust | | The library command that sets the clock module's time.
+sensor ; sensors | resistive-sensors | A part that turns something real, such as light or heat, into an electrical signal.
+SG90 | servo-control | The kit's small servo.
+VCC | | The pin where a chip or module gets its power.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a thumb into numbers: electronics idea</title>
+<meta name="description" content="How does a game controller know how far you pushed?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 10 of 36</p>
+<h1 class="page">Turn a thumb into numbers</h1>
+<p class="ask">How does a game controller know how far you pushed?</p>
+<div class="result" data-result="joystick" hidden></div>
+<h2>How it works</h2>
+<p>Under the stick are two <a class="term" href="../dictionary.html#potentiometer" data-note="A resistor with a knob. Its middle leg gives an adjustable share of the voltage." data-more="../concepts/voltage-divider.html">potentiometers</a>, one for each direction. Each one is a <a class="term" href="../dictionary.html#voltage-divider" data-note="Two resistors that share a voltage, giving you a smaller one in the middle." data-more="../concepts/voltage-divider.html">voltage divider</a> you can move. The <a class="term" href="../dictionary.html#analog" data-note="Able to take any value in a range, like a dimmer knob." data-more="../concepts/analog-to-digital.html">analog</a> inputs turn the two voltages into numbers from 0 to 1023.</p>
+<h2>What you need</h2>
+<ul><li>joystick module</li><li>5 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>A0</td><td>VRx</td></tr><tr><td>A1</td><td>VRy</td></tr><tr><td>2</td><td>SW</td></tr><tr><td>5V</td><td>+5V</td></tr><tr><td>GND</td><td><a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html">GND</a></td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.12 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>The reading when you let go. Will it be exactly 512?</dd><dt>Build and measure</dt><dd>The resting value 10 times, and the value at each edge.</dd><dt>You're done when</dt><dd>Your program prints &quot;left&quot;, &quot;right&quot;, &quot;up&quot;, &quot;down&quot; or &quot;center&quot; without flickering.</dd><dt>Go further</dt><dd>Add a <a class="term" href="../dictionary.html#dead-zone" data-note="A range around the center where small movements are ignored." data-more="">dead zone</a> so tiny movements are ignored. How big does it need to be?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li><li><a href="../concepts/analog-to-digital.html">Turning voltage into numbers</a>: The UNO measures a voltage by placing it on a ladder with 1024 rungs.</li></ul>
+<p class="mark" data-mark="joystick"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C11">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="sound-sensor.html">Previous: See how loud the room is</a><a href="motion.html">Next: Catch someone walking by</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make the board talk to you: electronics idea</title>
+<meta name="description" content="How can a board with no screen tell you what it&#x27;s thinking?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 2 of 36</p>
+<h1 class="page">Make the board talk to you</h1>
+<p class="ask">How can a board with no screen tell you what it&#x27;s thinking?</p>
+<div class="result" data-result="serial" hidden></div>
+<h2>How it works</h2>
+<p>The <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a> sends text to your computer through the USB cable, one <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html">bit</a> at a time. The <a class="term" href="../dictionary.html#serial-monitor" data-note="The window in the Arduino software that shows text from the board and sends text back." data-more="../concepts/serial.html">Serial Monitor</a> shows it. This is the tool you&#x27;ll use to look inside every later project.</p>
+<h2>What you need</h2>
+<ul><li>only the UNO and its USB cable</li></ul>
+<h2>Wiring</h2>
+<p>No wiring. Plug in the USB cable.</p>
+<p>The wiring diagram and program are in lesson 2.4 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+<p class="safe">The guide&#x27;s example prints a menu but leaves the loop empty. Writing the part that reads your command is the real exercise.</p>
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>At 9600 <a class="term" href="../dictionary.html#baud-rate" data-note="The speed of a serial connection. Both sides must use the same one." data-more="../concepts/serial.html">baud</a>, how long does it take to send 960 characters?</dd><dt>Build and measure</dt><dd>Print a counter that goes up once a second, then time 60 of them with a stopwatch.</dd><dt>You're done when</dt><dd>Typing &quot;on&quot; and &quot;off&quot; in the Serial Monitor switches the light on the board.</dd><dt>Go further</dt><dd>Set the monitor to the wrong baud rate and look at the garbage. Why does that happen?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/serial.html">Serial: sending text down a wire</a>: Two devices agree on a speed, then send bits one after another.</li></ul>
+<p class="mark" data-mark="serial"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C3">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="led.html">Previous: Change a light with one resistor</a><a href="buttons.html">Next: One button on, one button off</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

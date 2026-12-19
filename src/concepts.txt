@@ -1,0 +1,181 @@
+# One block per concept, simplest first. idea: short paragraphs separated by "|".
+# calc: inputs "name, label, min, max, step, start, unit" separated by ";". out: JavaScript that returns the sentence to show.
+
+= ohms-law | Ohm's law
+gist: Voltage pushes, resistance holds back, and current is what you get.
+idea: Think of water in a pipe. Voltage is the pressure, resistance is how narrow the pipe is, and current is how much water flows. More pressure gives more flow; a narrower pipe gives less. | For a resistor the rule is exact: double the voltage and the current doubles. An LED doesn't follow this rule, which is why it needs a resistor beside it.
+formula: voltage = current × resistance
+calc: v, Voltage, 1, 12, 0.5, 5, V; r, Resistance, 100, 10000, 10, 220, Ω
+out: "Current = " + f(v.v / v.r * 1000) + " mA, and the resistor turns " + f(v.v * v.v / v.r * 1000) + " mW into heat."
+breaks: Water spills out of a cut pipe. Electricity doesn't: cut the loop and the current stops everywhere at once.
+trap: Use ohms and amps together. 10 kΩ is 10,000 Ω, and 5 mA is 0.005 A.
+
+= voltage-divider | The voltage divider
+gist: Two resistors in a row share the voltage in proportion to their size.
+idea: Two people carry a 5 kg bag. The stronger one takes more of the weight. Two resistors share 5 volts the same way: the bigger one takes the bigger share. | Read the point between them and you know how they compare. Swap one for a part that changes with light or heat, and you've built a sensor.
+formula: middle voltage = supply × bottom ÷ (top + bottom)
+calc: a, Top resistor, 100, 20000, 100, 10000, Ω; b, Bottom resistor, 100, 20000, 100, 10000, Ω
+out: "From 5 V, the middle sits at " + f(5 * v.b / (v.a + v.b)) + " V. analogRead gives about " + Math.round(1023 * v.b / (v.a + v.b)) + "."
+breaks: The sharing changes if something else draws current from the middle point.
+trap: A divider makes a signal, not a power supply. Connect a motor to the middle and the voltage collapses.
+
+= digital-inputs | Buttons and pull-ups
+gist: A pin must always be connected to something, or it reads nonsense.
+idea: A digital pin answers one question: HIGH or LOW? If nothing is connected, it has no answer and picks up stray signals, like a door swinging in the wind. That is a floating input. | A pull-up resistor is a light spring holding the door open: it keeps the pin HIGH. Press the button and the pin joins ground, so it reads LOW. INPUT_PULLUP switches on a resistor that is already inside the UNO.
+formula: pinMode(pin, INPUT_PULLUP) → not pressed = HIGH, pressed = LOW
+breaks: A door moves slowly. A pin can change millions of times a second, so it even sees the contacts bounce.
+trap: One press can look like several, because metal contacts bounce for a few milliseconds. Ignoring those extra changes is called debouncing.
+
+= pwm | PWM: dimming by blinking
+gist: Switch something on and off fast enough and it looks half on.
+idea: Flick a light switch very fast, on half the time, and the room looks half as bright. A digital pin can only be fully on or fully off, so it uses the same trick hundreds of times a second. | The share of time spent on is the duty cycle. analogWrite takes a number from 0 (never on) to 255 (always on).
+formula: average voltage = 5 V × duty cycle
+calc: n, analogWrite value, 0, 255, 1, 128,
+out: "On for " + Math.round(v.n / 2.55) + "% of the time, which averages " + f(5 * v.n / 255) + " V."
+breaks: The pin never really gives 2.5 volts. Some parts care about that difference.
+trap: On the UNO, only pins 3, 5, 6, 9, 10 and 11 can do this.
+
+= analog-to-digital | Turning voltage into numbers
+gist: The UNO measures a voltage by placing it on a ladder with 1024 rungs.
+idea: A ramp has every height, but a staircase only has steps. The real world is a ramp and a computer needs steps. The analog-to-digital converter finds the nearest step. | On the UNO, 0 to 5 volts becomes 0 to 1023. Each step is about 4.9 millivolts, and anything smaller can't be seen.
+formula: reading = voltage ÷ 5 V × 1023
+calc: x, Voltage on the pin, 0, 5, 0.01, 2.5, V
+out: "analogRead gives about " + Math.round(v.x / 5 * 1023) + "."
+breaks: The steps are measured against the 5 V supply. If USB gives 4.8 V, every reading shifts.
+trap: Never put more than 5 volts on an analog pin.
+
+= serial | Serial: sending text down a wire
+gist: Two devices agree on a speed, then send bits one after another.
+idea: Imagine tapping a message through a wall. It works only if you both agree how long each tap lasts. That agreed speed is the baud rate. | Each character travels as 10 bits: a start bit, 8 bits of data and a stop bit.
+formula: characters per second = baud rate ÷ 10
+calc: b, Baud rate, 300, 115200, 300, 9600, ; c, Characters to send, 1, 2000, 1, 100,
+out: "That takes " + f(v.c * 10 / v.b * 1000) + " milliseconds."
+breaks: Tapping needs one listener at a time. Serial sends and receives at once, on two separate wires.
+trap: Garbage on the screen almost always means that the two baud rates don't match. Leave pins 0 and 1 free, because USB serial uses them.
+
+= sound-and-frequency | Sound and frequency
+gist: A note is a push repeated many times a second.
+idea: Push a swing 440 times a second and you'd hear an A. A buzzer is a small disc that pushes the air each time its voltage changes. | Frequency counts the pushes each second, in hertz. Double it and the note rises by one octave.
+formula: time for one cycle = 1 ÷ frequency
+calc: h, Frequency, 100, 4000, 1, 440, Hz
+out: "One cycle takes " + Math.round(1e6 / v.h) + " microseconds: half of it HIGH, half of it LOW."
+breaks: A swing moves smoothly. A pin jumps between two levels, which is why buzzers sound harsh.
+trap: An active buzzer plays its own note. Only a passive one can play a tune.
+
+= resistive-sensors | Sensors that change resistance
+gist: Light, heat and water can all become a voltage you can read.
+idea: Some materials resist less when they are warm, and others when they are bright. Put one in a voltage divider and the change becomes a voltage. | The choice of the fixed resistor matters. The sensor responds best around the point where the two resistances are equal.
+formula: sensor resistance = fixed resistor × (1023 ÷ reading − 1), with the sensor on the 5 V side
+calc: n, analogRead value, 1, 1022, 1, 512, ; k, Fixed resistor, 1000, 100000, 1000, 10000, Ω
+out: "The sensor is at about " + Math.round(v.k * (1023 / v.n - 1)).toLocaleString("en-US") + " Ω."
+breaks: These sensors don't change in a straight line. Twice the light isn't half the resistance.
+trap: Current warms a thermistor slightly, so it can heat itself and read high.
+
+= measurement-error | How wrong is it?
+gist: Every measurement is a little wrong. Engineers say by how much.
+idea: Throw five darts. If they land close together but far from the center, you are precise but not accurate. If they scatter evenly around it, you are accurate on average but not precise. | A steady offset can be corrected, which is called calibration. Random scatter can be averaged down.
+formula: error = (measured − true) ÷ true × 100%
+calc: m, Measured, 1, 200, 0.5, 104, ; t, True value, 1, 200, 0.5, 100,
+out: "The error is " + f((v.m - v.t) / v.t * 100) + "%."
+breaks: With darts you can see the center. In real life the "true" value is only a better instrument, and it has an error too.
+trap: More decimal places don't mean more accuracy.
+
+= time-of-flight | Measuring with an echo
+gist: If you know the speed and the time, you know the distance.
+idea: Shout at a cliff and count until the echo comes back. The sound went there and returned, so the cliff is half as far as the sound travelled. | The ultrasonic sensor does this at 40,000 hertz, far above what you can hear. Sound moves faster in warm air, so temperature matters.
+formula: distance = speed of sound × echo time ÷ 2
+calc: e, Echo time, 100, 12000, 10, 2900, µs; c, Air temperature, -10, 40, 1, 20, °C
+out: "Distance = " + f((331.3 + 0.606 * v.c) * v.e / 20000) + " cm."
+breaks: A cliff is large and flat. Soft or tilted things send little sound back.
+trap: Forgetting to divide by two makes everything look twice as far away.
+
+= servo-control | How a servo knows its angle
+gist: The length of a pulse tells the servo where to go.
+idea: It's like a rule with a friend: one clap means left, a longer clap means right. About 50 times a second, the UNO sends a pulse. Its length sets the angle. | The servo compares the target with its own position sensor and keeps moving until they match.
+formula: the Arduino library uses 544 µs for 0° up to 2400 µs for 180°
+calc: a, Angle, 0, 180, 1, 90, °
+out: "Pulse length = " + Math.round(544 + v.a / 180 * 1856) + " microseconds."
+breaks: Cheap servos don't all agree. Yours may reach 0° a little early or late.
+trap: A servo pushing against something it can't move draws a lot of current and gets hot.
+
+= binary-and-shift-registers | Binary and the shift register
+gist: Eight yes-or-no answers make one number from 0 to 255.
+idea: Binary counts with only 0 and 1. Each place is worth twice the one to its right: 1, 2, 4, 8, 16, 32, 64, 128. Eight places make a byte. | A shift register is a line of eight seats. Each clock pulse moves everyone along by one and seats a new bit. The latch then shows the whole row at once.
+formula: 37 = 32 + 4 + 1 = 00100101
+calc: n, Number, 0, 255, 1, 37,
+out: v.n + " in binary is " + v.n.toString(2).padStart(8, "0") + ", and in hexadecimal is " + v.n.toString(16).toUpperCase().padStart(2, "0") + "."
+breaks: People in seats can skip ahead. Bits can't: they always move in order.
+trap: If your pattern comes out backwards, swap MSBFIRST and LSBFIRST.
+
+= multiplexing | Multiplexing: sharing wires
+gist: Take turns quickly enough and everyone seems to have their own wire.
+idea: One waiter can serve four tables by moving quickly between them. A display lights one digit at a time, then the next, so fast that your eye sees them all. | A keypad uses the same idea in reverse: it checks one row at a time to find the pressed key.
+formula: rounds per second = 1000 ÷ (digits × milliseconds each)
+calc: d, Digits, 1, 8, 1, 4, ; t, Time for each digit, 1, 50, 1, 5, ms
+out: f(1000 / (v.d * v.t)) + " rounds a second. " + (1000 / (v.d * v.t) >= 50 ? "Your eye should see a steady display." : "You will probably see flicker.")
+breaks: Each digit is off most of the time, so the display is dimmer than if every digit had its own wires.
+trap: One long delay() in your program freezes the display on a single digit.
+
+= motor-drivers | Driving motors safely
+gist: The UNO gives the orders. Something stronger does the work.
+idea: A conductor doesn't play every instrument. An UNO pin should give no more than about 20 milliamps, and a small motor can need hundreds. A transistor, driver chip or relay lets that tiny signal switch a much bigger current. | An H-bridge is four switches around a motor. Closing one pair or the other sends current through it in either direction.
+formula: one direction pin HIGH and one LOW = turn; swap them = reverse; both the same = stop
+breaks: An orchestra can play on without the conductor. A motor without a signal may do anything, so set the pins early in setup.
+trap: A coil fights any change in its current. Switch it off and it kicks back with a high voltage. A flyback diode gives that energy a safe path; the L293D and ULN2003 have them built in.
+
+= stepper-motors | Stepper motors
+gist: Switch the coils on in order and the shaft follows, one step at a time.
+idea: Picture a compass needle with magnets around it. Switch them on one after another and the needle follows. A stepper works like that, with gears to make every step smaller. | The kit's motor takes about 2048 steps for a full turn. You know the angle because you counted the steps.
+formula: angle = steps ÷ 2048 × 360°
+calc: s, Steps, 0, 4096, 1, 512, ; r, Speed, 1, 15, 1, 10, turns a minute
+out: "That turns the shaft " + f(v.s / 2048 * 360) + "° in " + f(v.s / 2048 / v.r * 60) + " seconds."
+breaks: The motor has no idea whether it really moved. If it's blocked, it misses steps and the count is wrong.
+trap: Asking for too much speed makes it buzz and stay still.
+
+= chips-talking | How chips talk: I2C and SPI
+gist: I2C shares two wires by using addresses. SPI is faster but needs more wires.
+idea: I2C is a group chat. Everyone shares the same two wires, so each message starts with the name of the chip it's for. The motion sensor answers to 0x68. | SPI is more like a row of phone lines. The data wires are shared, but each chip has its own "I'm talking to you" wire, called chip select. It needs more wires and runs faster.
+formula: on the UNO, I2C uses A4 (SDA) and A5 (SCL); SPI uses 11 (MOSI), 12 (MISO) and 13 (SCK)
+breaks: In a group chat anyone can start talking. Here the UNO starts every conversation.
+trap: The clock module and the motion sensor both use address 0x68. To use them together, change the sensor's address by connecting its AD0 pin to HIGH.
+
+= infrared-remotes | How a remote control works
+gist: Flashes of invisible light, with the message hidden in the gaps.
+idea: Two people signal with torches at night. To stand out from every other light, the remote flickers its beam 38,000 times a second, and the receiver listens only for that flicker. | The message is in the timing. After each short flash, a short gap means 0 and a long gap means 1. Thirty-two of them make one button's code.
+formula: NEC code: a gap of about 0.56 ms = 0, a gap of about 1.69 ms = 1
+breaks: A torch signal can be slow. A whole button code takes less than a tenth of a second.
+trap: Bright sunlight is full of infrared and can drown out the remote.
+
+= wireless-power | Power through the air
+gist: A changing magnetic field can push current through a nearby coil.
+idea: Move a magnet past a coil of wire and a small current flows. The card reader does the same with no moving parts, by changing its magnetic field 13.56 million times a second. | The card's coil catches enough energy to wake its chip. The chip answers by changing how much energy it takes, and the reader notices.
+formula: a changing magnetic field makes a voltage in a coil (Faraday's law)
+breaks: It isn't like radio across a city. The effect fades within a few centimetres.
+trap: A card's ID number isn't a secret. Anyone with a reader can see it, so it's a poor lock for anything important.
+
+= rc-time | Filling a capacitor
+gist: A capacitor fills quickly at first, then ever more slowly.
+idea: Fill a tank from a pipe at the bottom. At first water rushes in, but as the level rises it pushes back and the flow slows. A capacitor charging through a resistor does the same. | After one time constant it is about 63% full. After five it is more than 99% full.
+formula: time constant = resistance × capacitance
+calc: r, Resistance, 100, 100000, 100, 10000, Ω; c, Capacitance, 1, 1000, 1, 100, µF
+out: "Time constant = " + f(v.r * v.c / 1000) + " ms. It is nearly full after " + f(v.r * v.c * 5 / 1000) + " ms."
+breaks: A tank can overflow. A capacitor simply stops when it reaches the supply voltage.
+trap: Electrolytic capacitors have a minus side, marked by the stripe. Connecting one backwards can destroy it.
+
+= motion-sensing | Feeling tilt and turning
+gist: One sensor is steady but shaky. The other is smooth but drifts. Use both.
+idea: An accelerometer feels gravity, so it knows which way is down, but every bump confuses it. A gyroscope feels turning smoothly, but its small errors add up, like walking with your eyes shut. | A complementary filter trusts the gyroscope from moment to moment, and lets the accelerometer correct it slowly.
+formula: angle = 0.98 × (angle + turn rate × time) + 0.02 × accelerometer angle
+calc: x, Sideways reading, -16384, 16384, 64, 4096, ; z, Upward reading, 1, 16384, 64, 15872,
+out: "Tilt = " + f(Math.atan2(v.x, v.z) * 180 / Math.PI) + "°."
+breaks: The two numbers, 0.98 and 0.02, are a choice. You tune them by testing.
+trap: At the chip's starting setting, gravity reads about 16384, not 9.8. Divide by 16384 to get g.
+
+= feedback | Feedback: measure, compare, correct
+gist: A machine that checks its own result can fix its own mistakes.
+idea: In the shower you feel the water, turn the tap, and feel it again. That loop of measuring, comparing and correcting is feedback. It runs thermostats, cruise control and drones. | Two thresholds help. Switch the fan on at 27° and off at 25°, and it won't flicker around a single number. That gap is called hysteresis.
+formula: correction = gain × (target − measured)
+calc: t, Target, 15, 35, 0.5, 25, °C; m, Measured, 15, 35, 0.5, 28, °C; g, Gain, 1, 100, 1, 30,
+out: "Error = " + f(v.m - v.t) + " °C, so the fan gets " + Math.max(0, Math.min(255, Math.round(v.g * (v.m - v.t)))) + " out of 255."
+breaks: Pipes take time to respond, and so do machines. React too strongly to old news and you overshoot.
+trap: More gain isn't always better. Too much makes the system swing back and forth.

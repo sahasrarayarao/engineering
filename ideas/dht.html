@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny weather station: electronics idea</title>
+<meta name="description" content="What is the air like where you&#x27;re sitting?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 13 of 36</p>
+<h1 class="page">A tiny weather station</h1>
+<p class="ask">What is the air like where you&#x27;re sitting?</p>
+<div class="result" data-result="dht" hidden></div>
+<h2>How it works</h2>
+<p>The <a class="term" href="../dictionary.html#dht11" data-note="The kit&#x27;s temperature and humidity sensor. It sends its readings as digital data." data-more="">DHT11</a> measures temperature and <a class="term" href="../dictionary.html#humidity" data-note="How much water vapour the air holds, as a share of the most it could hold." data-more="">humidity</a>, turns both into numbers itself, and sends them down a single wire. The timing of the pulses carries the data, and a <a class="term" href="../dictionary.html#library" data-note="Code that someone has already written and shared, so you can use it in your program." data-more="">library</a> reads it.</p>
+<h2>What you need</h2>
+<ul><li>DHT11 temperature and humidity module</li><li>3 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>2</td><td>data</td></tr><tr><td>5V</td><td>+</td></tr><tr><td>GND</td><td>−</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.11 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>How much will the humidity rise if you breathe on it?</dd><dt>Build and measure</dt><dd>One reading a minute for an hour, then draw the graph.</dd><dt>You're done when</dt><dd>You have an hour of real data and can explain one bump in it.</dd><dt>Go further</dt><dd>Compare it with a household thermometer. Which would you trust, and why?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li><li><a href="../concepts/serial.html">Serial: sending text down a wire</a>: Two devices agree on a speed, then send bits one after another.</li></ul>
+<p class="mark" data-mark="dht"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C14">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="ultrasonic.html">Previous: Measure distance with an echo</a><a href="servo.html">Next: Point to an exact angle</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

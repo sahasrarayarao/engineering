@@ -1,0 +1,417 @@
+# One block per idea, in order from simplest to hardest. "level" is 1 to 6.
+# guide: the lesson number in the ELEGOO guides. parts and pins: items separated by ";". pins are "UNO pin > part".
+
+= led | 1 | 2.1 | Change a light with one resistor
+ask: How much does a resistor change the brightness of an LED?
+parts: red LED; 220 Ω, 1 kΩ and 10 kΩ resistors; breadboard; 2 jumper wires
+pins: 5V > one end of the resistor; GND > the LED's short leg
+how: The resistor and the LED share the 5 volts. The LED keeps about 2 volts and the resistor gets the rest, so the resistor's value sets the current. There is no code here: the UNO only supplies power.
+predict: The current with each resistor, using Ohm's law.
+measure: The voltage across each resistor. Divide it by the resistance to get the current.
+done: Your three measured currents are within 10% of your predictions, or you can explain why not.
+twist: Put the resistor on the other side of the LED. Does anything change?
+careful: Never connect an LED to 5V without a resistor.
+uses: ohms-law; measurement-error
+writeup: learn/led-resistor.html
+
+= serial | 1 | 2.4 | Make the board talk to you
+ask: How can a board with no screen tell you what it's thinking?
+parts: only the UNO and its USB cable
+pins:
+how: The UNO sends text to your computer through the USB cable, one bit at a time. The Serial Monitor shows it. This is the tool you'll use to look inside every later project.
+predict: At 9600 baud, how long does it take to send 960 characters?
+measure: Print a counter that goes up once a second, then time 60 of them with a stopwatch.
+done: Typing "on" and "off" in the Serial Monitor switches the light on the board.
+twist: Set the monitor to the wrong baud rate and look at the garbage. Why does that happen?
+careful: The guide's example prints a menu but leaves the loop empty. Writing the part that reads your command is the real exercise.
+uses: serial
+
+= buttons | 1 | 2.3 | One button on, one button off
+ask: How does a computer know you pressed something?
+parts: red LED; 220 Ω resistor; 2 push buttons; breadboard; 7 jumper wires
+pins: 5 > resistor, then the LED's long leg; 9 > button A, then GND; 8 > button B, then GND; GND > the LED's short leg
+how: Each input has a pull-up resistor inside the UNO that holds it HIGH. Pressing a button connects the pin to ground, so it reads LOW. Pressed means LOW, which feels backwards at first.
+predict: What will the LED do if you hold both buttons?
+measure: The voltage on pin 9 with the button up, and then pressed.
+done: One button turns the LED on, the other turns it off, and you can say why pressed reads LOW.
+twist: Use one button for both jobs. You'll meet switch bounce, and need debouncing to fix it.
+uses: digital-inputs; ohms-law
+
+= tilt | 1 | 2.7 | A switch that feels gravity
+ask: Can a circuit notice that it's being tipped over?
+parts: tilt ball switch; breadboard; 2 jumper wires
+pins: 2 > one leg of the tilt switch; GND > the other leg
+how: A small metal ball rolls inside the switch. At some angles it touches both contacts and closes the circuit. It's a button that gravity presses.
+predict: The angle at which it switches.
+measure: The real angle, 10 times, with a phone level app. Note the average and the spread.
+done: The light on the board changes when you tip the switch, and you have an average angle.
+twist: Make an alarm that only sounds if the switch stays tipped for two seconds.
+careful: The guide's code uses INPUT, which can leave pin 2 floating when the switch is open. Change it to INPUT_PULLUP so the reading is steady.
+uses: digital-inputs; measurement-error
+
+= active-buzzer | 1 | 2.5 | The buzzer that only needs power
+ask: How can a part make sound when you only switch it on?
+parts: active buzzer; 2 jumper wires
+pins: 12 > buzzer +; GND > buzzer −
+how: An active buzzer has its own oscillator inside. Give it 5 volts and it makes its one tone. You control when it sounds, but not the note.
+predict: Will switching it on and off very fast change the sound?
+measure: Find the tone's frequency with a free sound analyser app.
+done: It beeps in a pattern you designed, such as SOS in Morse code.
+twist: Make it beep faster the longer a button is held.
+uses: sound-and-frequency; digital-inputs
+
+= passive-buzzer | 1 | 2.6 | Play a tune with square waves
+ask: What is a musical note, to a circuit?
+parts: passive buzzer; 2 jumper wires
+pins: 8 > one buzzer pin; GND > the other
+how: A passive buzzer has no oscillator, so the UNO has to push it back and forth itself. Switch a pin 523 times a second and you hear a C. Change the speed and you change the note.
+predict: How many microseconds is the pin HIGH in each cycle of a 440 Hz note?
+measure: Compare three notes with a tuner app.
+done: It plays a tune that someone else can name.
+twist: Play a note one octave higher. What happens to the number?
+uses: sound-and-frequency
+
+= rgb | 1 | 2.2 | Mix any color from three lights
+ask: How does a screen make orange when it only has red, green and blue?
+parts: RGB LED; three 220 Ω resistors; breadboard; 4 jumper wires
+pins: 6 > resistor, then red; 5 > resistor, then green; 3 > resistor, then blue; GND > the longest leg (common cathode)
+how: Three LEDs sit in one case. PWM switches each one on and off so fast that your eye sees a brightness between off and full. Mix the three brightnesses and you get a color.
+predict: The three numbers, from 0 to 255, that will make orange.
+measure: Adjust until it matches something orange, and write down the numbers.
+done: You can make five named colors on request.
+twist: Read the color wheel as a painter would. Why is mixing light different from mixing paint?
+uses: pwm; ohms-law
+
+= water | 2 | 2.21 | How deep is the water?
+ask: Can water be part of a circuit?
+parts: water level sensor; cup of water; 3 jumper wires
+pins: A0 > S (signal); 5V > +; GND > −
+how: Water with minerals in it lets a little current pass between the sensor's metal lines. The deeper the water, the more of the lines it covers, and the higher the reading.
+predict: Will double the depth give double the reading?
+measure: The reading at every 5 mm. Draw the graph.
+done: You have a graph, and your program prints "low", "medium" or "full" correctly.
+twist: Compare tap water with salty water. What does that say about trusting this sensor?
+careful: Only the striped part goes in the water. Keep the UNO and the top of the sensor dry. The lines corrode if left powered in water.
+uses: analog-to-digital; resistive-sensors
+
+= sound-sensor | 2 | 2.24 | See how loud the room is
+ask: What does a clap look like as numbers?
+parts: sound sensor module; 4 jumper wires
+pins: A0 > AO; 3 > DO; 5V > +; GND > G
+how: The microphone turns air pressure into a changing voltage. The analog output shows the wave. The digital output only says whether it passed a threshold, which you set with the small screw.
+predict: Which makes a bigger swing, a clap or a whistle?
+measure: Watch the Serial Plotter and record the highest and lowest readings for three sounds.
+done: A clap turns the light on and talking doesn't.
+twist: Make two claps switch it on and one clap switch it off.
+uses: analog-to-digital; digital-inputs
+
+= joystick | 2 | 2.12 | Turn a thumb into numbers
+ask: How does a game controller know how far you pushed?
+parts: joystick module; 5 jumper wires
+pins: A0 > VRx; A1 > VRy; 2 > SW; 5V > +5V; GND > GND
+how: Under the stick are two potentiometers, one for each direction. Each one is a voltage divider you can move. The analog inputs turn the two voltages into numbers from 0 to 1023.
+predict: The reading when you let go. Will it be exactly 512?
+measure: The resting value 10 times, and the value at each edge.
+done: Your program prints "left", "right", "up", "down" or "center" without flickering.
+twist: Add a dead zone so tiny movements are ignored. How big does it need to be?
+uses: voltage-divider; analog-to-digital
+
+= motion | 2 | 2.15 | Catch someone walking by
+ask: How does a light know that you came into the room?
+parts: HC-SR501 PIR sensor; LED; 220 Ω resistor; breadboard; jumper wires
+pins: 6 > OUT; 2 > resistor, then the LED's long leg; 5V > VCC; GND > GND and the LED's short leg
+how: Warm things give off infrared light. The PIR sensor compares two areas in front of it. When something warm crosses from one to the other, the two readings differ and the output goes HIGH.
+predict: How far away will it notice you?
+measure: The farthest distance, walking across it and then straight towards it.
+done: The LED lights when someone passes, and you know the sensor's real range.
+twist: Can you move slowly enough to fool it? Explain why that works.
+careful: Wait about a minute after power-up. The sensor gives false signals while it settles. Its delay and range are set with two small knobs.
+uses: digital-inputs; measurement-error
+
+= ultrasonic | 2 | 2.9 | Measure distance with an echo
+ask: How do bats, submarines and parking sensors judge distance?
+parts: HC-SR04 ultrasonic sensor; 4 jumper wires
+pins: 11 > Trig; 12 > Echo; 5V > VCC; GND > GND
+how: The sensor sends a burst of sound too high to hear and times the echo. Sound covers about 343 metres each second in a warm room. Half of the round trip is the distance.
+predict: How long does an echo take from a wall 1 metre away?
+measure: Compare with a tape measure at 10, 20, 50 and 100 cm, five times each.
+done: You have a table of real distance against measured distance, with the average error.
+twist: Try a pillow, a hard book and a tilted book. Which ones disappear?
+uses: time-of-flight; measurement-error
+
+= dht | 2 | 2.11 | A tiny weather station
+ask: What is the air like where you're sitting?
+parts: DHT11 temperature and humidity module; 3 jumper wires
+pins: 2 > data; 5V > +; GND > −
+how: The DHT11 measures temperature and humidity, turns both into numbers itself, and sends them down a single wire. The timing of the pulses carries the data, and a library reads it.
+predict: How much will the humidity rise if you breathe on it?
+measure: One reading a minute for an hour, then draw the graph.
+done: You have an hour of real data and can explain one bump in it.
+twist: Compare it with a household thermometer. Which would you trust, and why?
+uses: measurement-error; serial
+
+= servo | 3 | 2.8 | Point to an exact angle
+ask: How does a robot arm know where to stop?
+parts: SG90 servo; 3 jumper wires
+pins: 9 > orange (signal); 5V > red; GND > brown
+how: You send a pulse about 50 times a second. The length of the pulse is the angle you want. Inside, the servo measures its own position and keeps turning until the two agree.
+predict: The pulse length, in microseconds, for 90°.
+measure: Print a protractor, ask for five angles and record the real ones.
+done: Your servo points to a chosen angle within 5°.
+twist: Make it a dial that shows the temperature or the light level.
+careful: The guide mentions 3.3V for the red wire, but SG90 servos are usually rated from about 4.8 V, so use 5V. If the UNO resets when the servo moves, power the servo from the power module and join the grounds.
+uses: servo-control; pwm; feedback
+
+= keypad | 3 | 2.10 | Read 16 keys with 8 wires
+ask: How can 16 buttons work with only 8 wires?
+parts: membrane keypad; 8 jumper wires
+pins: 9, 8, 7, 6 > the four rows; 5, 4, 3, 2 > the four columns
+how: The keys sit on a grid. The UNO switches on one line at a time and checks the crossing lines. If line 2 answers while line 3 is active, only one key can be pressed. It does this far faster than you can type.
+predict: How many wires would 64 keys need in a grid?
+measure: Press every key and check the letter or number against the label.
+done: It accepts a four-digit code and prints "open" or "wrong".
+twist: Lock it for 10 seconds after three wrong codes.
+careful: The guide's parts list says 4 wires, but the program uses 8.
+uses: multiplexing; digital-inputs
+
+= lcd | 3 | 2.25 | Put your words on a screen
+ask: How does a screen know what the letter A looks like?
+parts: LCD1602 display; 10 kΩ potentiometer; breadboard; 16 jumper wires
+pins: 7 > RS; 8 > E; 9, 10, 11, 12 > D4, D5, D6, D7; potentiometer middle leg > VO; GND > RW
+how: The display has its own controller chip that already knows the letters. You send it a code for each character, half a byte at a time over four wires. The potentiometer sets the contrast.
+predict: How many wires would it save to send 4 bits at a time instead of 8?
+measure: Find the contrast voltage on VO that looks best.
+done: It shows your own message and a running timer.
+twist: Design your own character, 5 dots wide and 8 tall.
+careful: A blank screen is usually only the contrast. Turn the potentiometer before you rewire anything.
+uses: voltage-divider; chips-talking
+
+= thermometer | 3 | 3.1 | Build a real thermometer
+ask: How can a piece of metal oxide measure temperature?
+parts: thermistor; 10 kΩ resistor; LCD1602 display; potentiometer; breadboard; 18 jumper wires
+pins: A0 > where the thermistor and the 10 kΩ resistor meet; 5V > the thermistor's other leg; GND > the resistor's other leg; 7 to 12 > the LCD, as before
+how: A thermistor's resistance falls as it warms. Put it in a voltage divider and temperature becomes voltage. The program turns voltage into resistance, then resistance into temperature using a curve called the Steinhart–Hart equation.
+predict: Will the reading go up or down when you hold it?
+measure: Compare with a trusted thermometer at three temperatures.
+done: It agrees with the trusted thermometer within 1 °C, after you correct it.
+twist: Show the highest and lowest temperature of the day.
+uses: resistive-sensors; voltage-divider; analog-to-digital
+
+= shift | 3 | 2.17 | Eight lights from three pins
+ask: What do you do when you run out of pins?
+parts: 74HC595 chip; 8 LEDs; eight 220 Ω resistors; breadboard; 14 jumper wires
+pins: 12 > data; 9 > clock; 11 > latch
+how: A shift register takes bits in single file, one for each clock pulse. After eight, the latch shows them all at once on eight outputs. You trade a little time for a lot of pins.
+predict: Which lights turn on for the number 37?
+measure: Test 37, 128 and 255, and check them against your working.
+done: The lights count from 0 to 255 in binary.
+twist: Make the light bounce from side to side, like a scanner.
+uses: binary-and-shift-registers; ohms-law
+
+= serial-lights | 3 | 2.18 | Control lights by typing
+ask: Can your keyboard switch on a real light?
+parts: the same circuit as "Eight lights from three pins"
+pins: 12 > data; 9 > clock; 11 > latch
+how: You type a number, and the UNO receives one character. A character is itself a number, so '3' arrives as 51. Subtracting the code for '0' turns it back into 3, and that light goes on.
+predict: What does the UNO receive when you type 7?
+measure: Print the raw number for five different keys.
+done: Typing 0 to 7 switches on the right light, and x clears them all.
+twist: Type a number from 0 to 255 and show it in binary.
+uses: serial; binary-and-shift-registers
+
+= photocell | 3 | 3.3 | A light meter made of lights
+ask: How does a phone know when to dim its screen?
+parts: photoresistor; 1 kΩ resistor; 74HC595 chip; 8 LEDs; eight 220 Ω resistors; breadboard; 16 jumper wires
+pins: A0 > where the photoresistor and the 1 kΩ resistor meet; 12 > data; 9 > clock; 11 > latch
+how: A photoresistor's resistance drops in bright light. With a fixed resistor it makes a voltage divider, so light becomes voltage, then a number, and then a row of lit LEDs.
+predict: How many lights will a phone torch switch on at 30 cm?
+measure: The reading in the dark, in the room and under the torch.
+done: The bar of lights rises and falls smoothly as you move your hand over it.
+twist: Swap the 1 kΩ for 10 kΩ. Does it now work better in dim light or in bright light?
+uses: resistive-sensors; voltage-divider; binary-and-shift-registers
+
+= seven-segment | 3 | 3.2 | Draw numbers with seven lines
+ask: What is the fewest lights that can show every digit?
+parts: 1-digit 7-segment display; 74HC595 chip; eight 220 Ω resistors; breadboard; 26 jumper wires
+pins: 8 > data; 10 > clock; 9 > latch; GND > the display's common pins
+how: Each digit is a pattern of seven bars plus a dot: eight lights, or one byte. The program keeps a small table with the pattern for each number and sends the right one to the shift register.
+predict: Write the pattern for 4 before you look at the code.
+measure: Check all ten digits, and note any bar in the wrong place.
+done: It counts down from 9 to 0.
+twist: Add the letters A to F and count in hexadecimal.
+careful: The program is for a common cathode display. On a common anode one, every 1 and 0 is swapped.
+uses: binary-and-shift-registers; ohms-law
+
+= motor | 4 | 2.19 | Spin a fan both ways
+ask: Why can't the UNO run a motor by itself?
+parts: 3–6 V motor and fan blade; L293D chip; power supply module; 9 V adapter; breadboard; 5 jumper wires
+pins: 5 > L293D enable; 3 > direction A; 4 > direction B; GND > shared with the power module
+how: A motor needs far more current than a pin can safely give. The L293D acts as a set of strong switches called an H-bridge: the UNO gives the orders and the power module does the work. Swapping the two direction pins reverses the motor.
+predict: The lowest PWM value that will start the fan from rest.
+measure: That value, then the lowest value that keeps it spinning. Why are they different?
+done: The fan speeds up, slows down and reverses on command.
+twist: Control the speed and direction with the joystick.
+careful: Never connect the motor straight to a UNO pin. Set the power module's jumpers to 5V. Keep fingers and hair away from the blade.
+uses: motor-drivers; pwm
+
+= relay | 4 | 3.5 | A switch that clicks by itself
+ask: How can a tiny signal control something powerful?
+parts: 5 V relay; L293D chip; motor and fan; power supply module; breadboard
+pins: 5 > L293D enable; 3 > direction A; 4 > direction B
+how: Inside the relay is a coil of wire. Current turns it into a magnet, which pulls a metal contact across with a click. The two sides never touch electrically, so a small circuit can safely control a separate one.
+predict: How many times a second could it click?
+measure: The coil's resistance, then work out its current at 5 V.
+done: Your program switches the fan through the relay, and you can trace both separate circuits with your finger.
+twist: Compare the relay with a transistor for speed, noise and wear.
+careful: Low voltage only. Never connect this relay to a wall outlet.
+uses: motor-drivers; ohms-law
+
+= stepper | 4 | 2.20 | Turn exactly one step
+ask: How does a 3D printer move by less than a hair?
+parts: 28BYJ-48 stepper motor; ULN2003 driver board; power supply module; 9 V adapter; 6 female-to-male and 2 male-to-male wires
+pins: 8, 9, 10, 11 > IN1, IN2, IN3, IN4; GND > shared with the power module
+how: A stepper motor has several coils. Switching them on in order pulls the shaft round in small, equal steps. Count the steps and you know the angle, with no sensor. About 2048 steps make one full turn.
+predict: How many steps make 90°?
+measure: Run 10 full turns, and see how far off the mark it stops.
+done: It moves to any angle you ask for and back to its start.
+twist: Build a clock hand that makes one turn a minute.
+careful: Power the motor from the module, not from the UNO. The driver chip gets warm.
+uses: stepper-motors; motor-drivers
+
+= four-digits | 4 | 3.4 | Trick the eye with four digits
+ask: How can four digits share the same wires?
+parts: 4-digit 7-segment display; 74HC595 chip; four 220 Ω resistors; breadboard; 23 jumper wires
+pins: 8 > data; 10 > clock; 9 > latch
+how: All four digits share the same segment wires. Light one digit at a time and move on quickly. Above roughly 50 rounds a second your eye blends them together, and all four seem to be on. This is multiplexing.
+predict: If each digit is on for 5 milliseconds, how many full rounds fit in a second?
+measure: Slow it down until you see flicker. Note the speed.
+done: It shows four different digits at once with no flicker.
+twist: Turn it into a stopwatch with a start button.
+careful: The guide's program shows one pattern at a time. Showing four different digits means switching the digit pins too. Keep a 220 Ω resistor on each one.
+uses: multiplexing; binary-and-shift-registers
+
+= matrix | 4 | 2.22 | Draw on 64 lights
+ask: How do you control 64 lights with 3 pins?
+parts: MAX7219 LED matrix module; 5 jumper wires
+pins: 12 > DIN; 11 > CS; 10 > CLK; 5V > VCC; GND > GND
+how: The MAX7219 chip remembers which lights should be on and scans the rows for you. The UNO only sends changes. Each row is one byte, so a picture is just eight numbers.
+predict: The eight numbers for a smiley face, drawn on graph paper first.
+measure: Compare the picture with your drawing. Is it mirrored or turned?
+done: It shows a picture you drew, then scrolls your initials.
+twist: Make a moving dot that you steer with the joystick.
+uses: chips-talking; multiplexing; binary-and-shift-registers
+
+= clock | 4 | 2.23 | Keep time with the power off
+ask: How does a computer know the time after being unplugged?
+parts: DS1307 clock module; coin battery; 4 jumper wires
+pins: A4 > SDA; A5 > SCL; 5V > VCC; GND > GND
+how: A quartz crystal vibrates 32,768 times a second. Halve that 15 times and you get one tick a second. A coin battery keeps it going when the UNO is off, and the UNO reads the time over I2C.
+predict: How many seconds will it drift in a week?
+measure: Compare it with an internet clock every day for a week.
+done: It still shows the right time after a night unplugged.
+twist: Join it to the LCD and build a desk clock.
+careful: The program only reads the time. Set the clock once first, with rtc.adjust, and then take that line out.
+uses: chips-talking; measurement-error
+
+= infrared | 4 | 2.13 | Read a secret flash of light
+ask: What does your TV remote actually say?
+parts: IR receiver module; remote control; 3 jumper wires
+pins: 2 > signal; 5V > +; GND > −
+how: The remote flashes infrared light 38,000 times a second, in long and short gaps that stand for 1s and 0s. The receiver ignores other light and passes on the pattern. Each button sends its own 32-bit code.
+predict: Will it work if you bounce the signal off a wall?
+measure: The code for five buttons, and the greatest distance that works.
+done: Your program prints the name of each button you press.
+twist: Point your phone camera at the remote and press a button. What can the camera see that you can't?
+uses: infrared-remotes; binary-and-shift-registers
+
+= gyro | 5 | 2.14 | Feel movement in three directions
+ask: How does a phone know which way is up?
+parts: MPU-6500 motion sensor module; 4 jumper wires
+pins: A4 > SDA; A5 > SCL; 5V > VCC; GND > GND
+how: Inside the chip are tiny weights on springs, made of silicon. Gravity and movement shift them, and the chip reports acceleration in three directions and rotation around three axes.
+predict: Which number should show gravity when the board lies flat? About how big is it?
+measure: All six numbers with the board on each of its six sides.
+done: Your program prints the tilt angle within 3° of a phone level.
+twist: Combine both sensors with a complementary filter for an angle that is steady and quick.
+careful: The program's temperature formula belongs to the older MPU-6050. Check the MPU-6500 datasheet and correct it. Finding that yourself is good engineering.
+uses: motion-sensing; chips-talking
+
+= rfid | 5 | 2.16 | A card with no battery
+ask: How can a plastic card answer without any power?
+parts: RC522 RFID reader; card and key tag; 7 female-to-male wires
+pins: 9 > RST; 10 > SDA (SS); 11 > MOSI; 12 > MISO; 13 > SCK; 3.3V > 3.3V; GND > GND
+how: The reader makes a magnetic field that changes 13.56 million times a second. A coil in the card turns a little of it into power, wakes a chip and sends back an ID number. The card borrows its energy from the reader.
+predict: From how far away will it read the card?
+measure: The distance in air, through paper and through your hand.
+done: Your card switches on a green light and the other tag switches on a red one.
+twist: Add a servo that works a small lock, and a welcome message.
+careful: The guide's program tries to overwrite the card's ID. Delete the part with MIFARE_SetUid and only read. Use only the tags from the kit, never a school, bank or door card. The module needs 3.3V, not 5V.
+uses: chips-talking; wireless-power
+
+= remote-stepper | 5 | 3.6 | Move a motor from across the room
+ask: Can you join two projects into one machine?
+parts: stepper motor; ULN2003 driver board; IR receiver; remote control; power supply module; 9 V adapter; breadboard; 10 jumper wires
+pins: 12 > IR signal; 8, 9, 10, 11 > IN1, IN2, IN3, IN4; GND > shared by everything
+how: The UNO waits for a code from the remote. VOL+ turns the motor one full turn one way, and VOL− the other. Then it switches the coils off so the motor stays cool.
+predict: What happens if you press a button while the motor is moving?
+measure: The time from pressing a button to the first movement.
+done: Two buttons turn it both ways, and it returns to its start.
+twist: Make it respond while it's moving. You'll need to take one step at a time instead of waiting.
+uses: stepper-motors; infrared-remotes; motor-drivers
+
+= part-meter | 6 | own | Mystery Part Meter
+ask: Can a small board work out the value of an unknown resistor or capacitor?
+parts: known resistors; unknown resistors and capacitors; breadboard; jumper wires; multimeter to check against
+pins: A0 > where the known and unknown parts meet
+how: A voltage divider gives away an unknown resistor. The time a capacitor takes to charge gives away its size. The interesting part is finding where both methods stop working.
+predict: Your average error, in percent.
+measure: At least 10 parts against a multimeter.
+done: You have an error graph and know the meter's smallest and largest useful values.
+twist: Choose the best known resistor automatically.
+uses: voltage-divider; rc-time; measurement-error
+writeup: projects/mystery-part-meter.html
+
+= two-thermometers | 6 | own | Which thermometer is lying?
+ask: Two sensors, one room, two answers. Which is closer to the truth?
+parts: thermistor; 10 kΩ resistor; DHT11 module; trusted thermometer; breadboard; jumper wires
+pins: A0 > the thermistor divider; 2 > DHT11 data
+how: Every sensor is a little wrong. Compare both with something you trust, find the pattern in the error, and correct it. That is calibration.
+predict: Which one will be closer, and by how much?
+measure: Both sensors and the trusted thermometer at five temperatures.
+done: You have a correction for each sensor and a graph showing that it helped.
+twist: Which one reacts faster? Move them from a cool room to a warm one.
+careful: Keep both sensors dry. Change the air temperature, not the water's.
+uses: resistive-sensors; measurement-error
+
+= sound-ruler | 6 | own | Sound Ruler
+ask: Does an ultrasonic sensor get more accurate if it knows the air temperature?
+parts: HC-SR04 sensor; DHT11 module; tape measure; jumper wires
+pins: 11 > Trig; 12 > Echo; 2 > DHT11 data
+how: Sound travels faster in warm air, by about 0.6 metres a second for each degree. A ruler that assumes one fixed speed is wrong on hot and cold days. Measure the air and correct for it.
+predict: The error at 1 metre on a 5 °C day if you assume 20 °C.
+measure: The same distance in a cool place and a warm place, with and without the correction.
+done: Your data shows whether the correction really helps.
+twist: Average several readings. How many are worth taking?
+uses: time-of-flight; measurement-error
+
+= thinking-fan | 6 | own | The Fan That Thinks
+ask: Can a fan hold a steady temperature without switching on and off all the time?
+parts: motor and fan; L293D chip; thermistor or DHT11; LCD1602 display; power supply module; breadboard; jumper wires
+pins: you choose. Draw the pin plan before you wire anything
+how: Measure, compare with the target, act, then measure again. That loop is feedback. A gap between the "on" and "off" temperatures stops it switching too often.
+predict: How many times will it switch on in 10 minutes, with and without the gap?
+measure: Temperature and fan speed every second for 10 minutes.
+done: You have two graphs that show the difference.
+twist: Change the speed smoothly in place of switching on and off.
+uses: feedback; motor-drivers; pwm
+
+= steady-hand | 6 | own | Steady Hand
+ask: Can a motor and a motion sensor keep a platform level while its base tilts?
+parts: SG90 servo; MPU-6500 module; power supply module; a light platform; jumper wires
+pins: 9 > servo signal; A4 > SDA; A5 > SCL
+how: The sensor measures the tilt, a filter cleans it up, and the servo turns the other way to cancel it. Drones and camera gimbals are built on the same loop.
+predict: How far off level will it be when you tilt the base slowly? And quickly?
+measure: The platform's angle over time, at two speeds.
+done: A coin stays on the platform while you tilt the base 20°.
+twist: Tune it until it is as quick as possible without shaking.
+uses: motion-sensing; feedback; servo-control

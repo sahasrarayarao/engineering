@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driving motors safely, in plain words</title>
+<meta name="description" content="The UNO gives the orders. Something stronger does the work.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">Driving motors safely</h1>
+<p class="ask">The UNO gives the orders. Something stronger does the work.</p>
+<p>A conductor doesn&#x27;t play every instrument. An <a class="term" href="../dictionary.html#uno" data-note="The board in the kit: a small computer that reads inputs, runs your program and controls outputs." data-more="">UNO</a> <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pin</a> should give no more than about 20 <a class="term" href="../dictionary.html#ampere" data-note="The unit of current. A milliamp (mA) is a thousandth of an amp." data-more="../concepts/ohms-law.html">milliamps</a>, and a small motor can need hundreds. A <a class="term" href="../dictionary.html#transistor" data-note="An electronic switch or amplifier. A small signal controls a larger current." data-more="../concepts/motor-drivers.html">transistor</a>, <a class="term" href="../dictionary.html#driver-chip" data-note="A part that lets a weak signal control a strong current." data-more="../concepts/motor-drivers.html">driver chip</a> or <a class="term" href="../dictionary.html#relay" data-note="A switch moved by an electromagnet." data-more="../concepts/motor-drivers.html">relay</a> lets that tiny signal switch a much bigger <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html">current</a>.</p><p>An <a class="term" href="../dictionary.html#h-bridge" data-note="Four switches around a motor that let it run both ways." data-more="../concepts/motor-drivers.html">H-bridge</a> is four switches around a motor. Closing one pair or the other sends current through it in either direction.</p>
+<p class="formula">one direction pin HIGH and one LOW = turn; swap them = reverse; both the same = stop</p>
+
+<h2>Where the comparison breaks down</h2>
+<p>An orchestra can play on without the conductor. A motor without a signal may do anything, so set the pins early in setup.</p>
+<h2>Watch out</h2>
+<p class="safe">A <a class="term" href="../dictionary.html#coil" data-note="Wire wound in loops. Current through it makes a magnetic field." data-more="../concepts/motor-drivers.html">coil</a> fights any change in its current. Switch it off and it kicks back with a high <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">voltage</a>. A <a class="term" href="../dictionary.html#flyback-diode" data-note="A diode that gives a coil&#x27;s leftover energy a safe path when it switches off." data-more="../concepts/motor-drivers.html">flyback diode</a> gives that energy a safe path; the <a class="term" href="../dictionary.html#l293d" data-note="The kit&#x27;s motor driver chip. It can run two small motors, both ways." data-more="../concepts/motor-drivers.html">L293D</a> and <a class="term" href="../dictionary.html#uln2003" data-note="The kit&#x27;s stepper driver chip: a set of strong electronic switches." data-more="../concepts/stepper-motors.html">ULN2003</a> have them built in.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/motor.html">Spin a fan both ways</a></li><li><a href="../ideas/relay.html">A switch that clicks by itself</a></li><li><a href="../ideas/stepper.html">Turn exactly one step</a></li><li><a href="../ideas/remote-stepper.html">Move a motor from across the room</a></li><li><a href="../ideas/thinking-fan.html">The Fan That Thinks</a></li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See how loud the room is: electronics idea</title>
+<meta name="description" content="What does a clap look like as numbers?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 9 of 36</p>
+<h1 class="page">See how loud the room is</h1>
+<p class="ask">What does a clap look like as numbers?</p>
+<div class="result" data-result="sound-sensor" hidden></div>
+<h2>How it works</h2>
+<p>The microphone turns air pressure into a changing <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">voltage</a>. The <a class="term" href="../dictionary.html#analog" data-note="Able to take any value in a range, like a dimmer knob." data-more="../concepts/analog-to-digital.html">analog</a> output shows the wave. The <a class="term" href="../dictionary.html#digital" data-note="Having only two states: HIGH or LOW, on or off." data-more="../concepts/digital-inputs.html">digital</a> output only says whether it passed a <a class="term" href="../dictionary.html#threshold" data-note="The level at which something switches." data-more="../concepts/feedback.html">threshold</a>, which you set with the small screw.</p>
+<h2>What you need</h2>
+<ul><li>sound <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html">sensor</a> module</li><li>4 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>A0</td><td>AO</td></tr><tr><td>3</td><td>DO</td></tr><tr><td>5V</td><td>+</td></tr><tr><td>GND</td><td>G</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.24 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>Which makes a bigger swing, a clap or a whistle?</dd><dt>Build and measure</dt><dd>Watch the <a class="term" href="../dictionary.html#serial-plotter" data-note="The window in the Arduino software that draws the board&#x27;s numbers as a live graph." data-more="../concepts/serial.html">Serial Plotter</a> and record the highest and lowest readings for three sounds.</dd><dt>You're done when</dt><dd>A clap turns the light on and talking doesn&#x27;t.</dd><dt>Go further</dt><dd>Make two claps switch it on and one clap switch it off.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/analog-to-digital.html">Turning voltage into numbers</a>: The UNO measures a voltage by placing it on a ladder with 1024 rungs.</li><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li></ul>
+<p class="mark" data-mark="sound-sensor"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C10">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="water.html">Previous: How deep is the water?</a><a href="joystick.html">Next: Turn a thumb into numbers</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

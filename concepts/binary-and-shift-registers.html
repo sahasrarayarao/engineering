@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary and the shift register, in plain words</title>
+<meta name="description" content="Eight yes-or-no answers make one number from 0 to 255.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">Binary and the shift register</h1>
+<p class="ask">Eight yes-or-no answers make one number from 0 to 255.</p>
+<p><a class="term" href="../dictionary.html#binary" data-note="Counting with only 0 and 1." data-more="../concepts/binary-and-shift-registers.html">Binary</a> counts with only 0 and 1. Each place is worth twice the one to its right: 1, 2, 4, 8, 16, 32, 64, 128. Eight places make a <a class="term" href="../dictionary.html#byte" data-note="Eight bits together, which can hold a number from 0 to 255." data-more="../concepts/binary-and-shift-registers.html">byte</a>.</p><p>A <a class="term" href="../dictionary.html#shift-register" data-note="A chip that takes bits one at a time and shows them all together." data-more="../concepts/binary-and-shift-registers.html">shift register</a> is a line of eight seats. Each <a class="term" href="../dictionary.html#clock-pulse" data-note="A steady tick on a wire that tells a chip when to read the next bit." data-more="../concepts/binary-and-shift-registers.html">clock pulse</a> moves everyone along by one and seats a new <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html">bit</a>. The <a class="term" href="../dictionary.html#latch" data-note="The signal that makes a shift register show all its bits at once." data-more="../concepts/binary-and-shift-registers.html">latch</a> then shows the whole row at once.</p>
+<p class="formula">37 = 32 + 4 + 1 = 00100101</p>
+<h2>Try it</h2>
+<div class="calc" id="calc"></div>
+<h2>Where the comparison breaks down</h2>
+<p>People in seats can skip ahead. Bits can&#x27;t: they always move in order.</p>
+<h2>Watch out</h2>
+<p class="safe">If your pattern comes out backwards, swap <a class="term" href="../dictionary.html#msbfirst" data-note="Which end of the byte to send first: the biggest bit (MSB) or the smallest (LSB)." data-more="../concepts/binary-and-shift-registers.html">MSBFIRST</a> and LSBFIRST.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/shift.html">Eight lights from three pins</a></li><li><a href="../ideas/serial-lights.html">Control lights by typing</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/seven-segment.html">Draw numbers with seven lines</a></li><li><a href="../ideas/four-digits.html">Trick the eye with four digits</a></li><li><a href="../ideas/matrix.html">Draw on 64 lights</a></li><li><a href="../ideas/infrared.html">Read a secret flash of light</a></li></ul>
+</div></div>
+<script src="../assets/calc.js"></script>
+<script>calc([{"name": "n", "label": "Number", "min": 0.0, "max": 255.0, "step": 1.0, "start": 37.0, "unit": ""}], (v, f) => v.n + " in binary is " + v.n.toString(2).padStart(8, "0") + ", and in hexadecimal is " + v.n.toString(16).toUpperCase().padStart(2, "0") + ".");</script>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

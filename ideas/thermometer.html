@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a real thermometer: electronics idea</title>
+<meta name="description" content="How can a piece of metal oxide measure temperature?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 17 of 36</p>
+<h1 class="page">Build a real thermometer</h1>
+<p class="ask">How can a piece of metal oxide measure temperature?</p>
+<div class="result" data-result="thermometer" hidden></div>
+<h2>How it works</h2>
+<p>A <a class="term" href="../dictionary.html#thermistor" data-note="A resistor whose resistance changes a lot with temperature." data-more="../concepts/resistive-sensors.html">thermistor</a>&#x27;s <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html">resistance</a> falls as it warms. Put it in a <a class="term" href="../dictionary.html#voltage-divider" data-note="Two resistors that share a voltage, giving you a smaller one in the middle." data-more="../concepts/voltage-divider.html">voltage divider</a> and temperature becomes <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">voltage</a>. The program turns voltage into resistance, then resistance into temperature using a curve called the <a class="term" href="../dictionary.html#steinhart-hart-equation" data-note="A formula that turns a thermistor&#x27;s resistance into a temperature." data-more="../concepts/resistive-sensors.html">Steinhart–Hart equation</a>.</p>
+<h2>What you need</h2>
+<ul><li>thermistor</li><li>10 kΩ <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistor</a></li><li><a class="term" href="../dictionary.html#lcd1602" data-note="The kit&#x27;s screen. It shows 2 rows of 16 characters." data-more="">LCD1602</a> display</li><li><a class="term" href="../dictionary.html#potentiometer" data-note="A resistor with a knob. Its middle leg gives an adjustable share of the voltage." data-more="../concepts/voltage-divider.html">potentiometer</a></li><li><a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="">breadboard</a></li><li>18 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>A0</td><td>where the thermistor and the 10 kΩ resistor meet</td></tr><tr><td>5V</td><td>the thermistor&#x27;s other leg</td></tr><tr><td>GND</td><td>the resistor&#x27;s other leg</td></tr><tr><td>7 to 12</td><td>the LCD, as before</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 3.1 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>Will the reading go up or down when you hold it?</dd><dt>Build and measure</dt><dd>Compare with a trusted thermometer at three temperatures.</dd><dt>You're done when</dt><dd>It agrees with the trusted thermometer within 1 °C, after you correct it.</dd><dt>Go further</dt><dd>Show the highest and lowest temperature of the day.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/resistive-sensors.html">Sensors that change resistance</a>: Light, heat and water can all become a voltage you can read.</li><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li><li><a href="../concepts/analog-to-digital.html">Turning voltage into numbers</a>: The UNO measures a voltage by placing it on a ladder with 1024 rungs.</li></ul>
+<p class="mark" data-mark="thermometer"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C18">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="lcd.html">Previous: Put your words on a screen</a><a href="shift.html">Next: Eight lights from three pins</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

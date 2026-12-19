@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fan That Thinks: electronics idea</title>
+<meta name="description" content="Can a fan hold a steady temperature without switching on and off all the time?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 35 of 36</p>
+<h1 class="page">The Fan That Thinks</h1>
+<p class="ask">Can a fan hold a steady temperature without switching on and off all the time?</p>
+<div class="result" data-result="thinking-fan" hidden></div>
+<h2>How it works</h2>
+<p>Measure, compare with the target, act, then measure again. That loop is <a class="term" href="../dictionary.html#feedback" data-note="Using the result you measured to decide what to do next." data-more="../concepts/feedback.html">feedback</a>. A gap between the &quot;on&quot; and &quot;off&quot; temperatures stops it switching too often.</p>
+<h2>What you need</h2>
+<ul><li>motor and fan</li><li><a class="term" href="../dictionary.html#l293d" data-note="The kit&#x27;s motor driver chip. It can run two small motors, both ways." data-more="../concepts/motor-drivers.html">L293D</a> chip</li><li><a class="term" href="../dictionary.html#thermistor" data-note="A resistor whose resistance changes a lot with temperature." data-more="../concepts/resistive-sensors.html">thermistor</a> or <a class="term" href="../dictionary.html#dht11" data-note="The kit&#x27;s temperature and humidity sensor. It sends its readings as digital data." data-more="">DHT11</a></li><li><a class="term" href="../dictionary.html#lcd1602" data-note="The kit&#x27;s screen. It shows 2 rows of 16 characters." data-more="">LCD1602</a> display</li><li><a class="term" href="../dictionary.html#power-supply-module" data-note="The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V." data-more="../concepts/motor-drivers.html">power supply module</a></li><li><a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="">breadboard</a></li><li><a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<p>You choose. Draw the pin plan before you wire anything.</p>
+<p>This one is not in the kit's guides. Design it yourself.</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>How many times will it switch on in 10 minutes, with and without the gap?</dd><dt>Build and measure</dt><dd>Temperature and fan speed every second for 10 minutes.</dd><dt>You're done when</dt><dd>You have two graphs that show the difference.</dd><dt>Go further</dt><dd>Change the speed smoothly in place of switching on and off.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/feedback.html">Feedback: measure, compare, correct</a>: A machine that checks its own result can fix its own mistakes.</li><li><a href="../concepts/motor-drivers.html">Driving motors safely</a>: The UNO gives the orders. Something stronger does the work.</li><li><a href="../concepts/pwm.html">PWM: dimming by blinking</a>: Switch something on and off fast enough and it looks half on.</li></ul>
+<p class="mark" data-mark="thinking-fan"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C36">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="sound-ruler.html">Previous: Sound Ruler</a><a href="steady-hand.html">Next: Steady Hand</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

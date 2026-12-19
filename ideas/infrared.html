@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a secret flash of light: electronics idea</title>
+<meta name="description" content="What does your TV remote actually say?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 28 of 36</p>
+<h1 class="page">Read a secret flash of light</h1>
+<p class="ask">What does your TV remote actually say?</p>
+<div class="result" data-result="infrared" hidden></div>
+<h2>How it works</h2>
+<p>The remote flashes <a class="term" href="../dictionary.html#infrared" data-note="Light just beyond red, which eyes can&#x27;t see. Warm things give it off." data-more="../concepts/infrared-remotes.html">infrared</a> light 38,000 times a second, in long and short gaps that stand for 1s and 0s. The receiver ignores other light and passes on the pattern. Each button sends its own 32-bit code.</p>
+<h2>What you need</h2>
+<ul><li>IR receiver module</li><li>remote control</li><li>3 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>2</td><td>signal</td></tr><tr><td>5V</td><td>+</td></tr><tr><td>GND</td><td>−</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.13 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>Will it work if you bounce the signal off a wall?</dd><dt>Build and measure</dt><dd>The code for five buttons, and the greatest distance that works.</dd><dt>You're done when</dt><dd>Your program prints the name of each button you press.</dd><dt>Go further</dt><dd>Point your phone camera at the remote and press a button. What can the camera see that you can&#x27;t?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/infrared-remotes.html">How a remote control works</a>: Flashes of invisible light, with the message hidden in the gaps.</li><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li></ul>
+<p class="mark" data-mark="infrared"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C29">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="clock.html">Previous: Keep time with the power off</a><a href="gyro.html">Next: Feel movement in three directions</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

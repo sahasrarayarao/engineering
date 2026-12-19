@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeling tilt and turning, in plain words</title>
+<meta name="description" content="One sensor is steady but shaky. The other is smooth but drifts. Use both.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">Feeling tilt and turning</h1>
+<p class="ask">One sensor is steady but shaky. The other is smooth but drifts. Use both.</p>
+<p>An <a class="term" href="../dictionary.html#accelerometer" data-note="A sensor that measures acceleration, including the pull of gravity." data-more="../concepts/motion-sensing.html">accelerometer</a> feels gravity, so it knows which way is down, but every bump confuses it. A <a class="term" href="../dictionary.html#gyroscope" data-note="A sensor that measures how fast something is turning." data-more="../concepts/motion-sensing.html">gyroscope</a> feels turning smoothly, but its small errors add up, like walking with your eyes shut.</p><p>A <a class="term" href="../dictionary.html#complementary-filter" data-note="A way to blend a fast, drifting sensor with a slow, steady one." data-more="../concepts/motion-sensing.html">complementary filter</a> trusts the gyroscope from moment to moment, and lets the accelerometer correct it slowly.</p>
+<p class="formula">angle = 0.98 × (angle + turn rate × time) + 0.02 × accelerometer angle</p>
+<h2>Try it</h2>
+<div class="calc" id="calc"></div>
+<h2>Where the comparison breaks down</h2>
+<p>The two numbers, 0.98 and 0.02, are a choice. You tune them by testing.</p>
+<h2>Watch out</h2>
+<p class="safe">At the chip&#x27;s starting setting, gravity reads about 16384, not 9.8. Divide by 16384 to get g.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/gyro.html">Feel movement in three directions</a></li><li><a href="../ideas/steady-hand.html">Steady Hand</a></li></ul>
+</div></div>
+<script src="../assets/calc.js"></script>
+<script>calc([{"name": "x", "label": "Sideways reading", "min": -16384.0, "max": 16384.0, "step": 64.0, "start": 4096.0, "unit": ""}, {"name": "z", "label": "Upward reading", "min": 1.0, "max": 16384.0, "step": 64.0, "start": 15872.0, "unit": ""}], (v, f) => "Tilt = " + f(Math.atan2(v.x, v.z) * 180 / Math.PI) + "°.");</script>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

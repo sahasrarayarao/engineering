@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A light meter made of lights: electronics idea</title>
+<meta name="description" content="How does a phone know when to dim its screen?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 20 of 36</p>
+<h1 class="page">A light meter made of lights</h1>
+<p class="ask">How does a phone know when to dim its screen?</p>
+<div class="result" data-result="photocell" hidden></div>
+<h2>How it works</h2>
+<p>A <a class="term" href="../dictionary.html#photoresistor" data-note="A resistor whose resistance falls when light shines on it." data-more="../concepts/resistive-sensors.html">photoresistor</a>&#x27;s <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html">resistance</a> drops in bright light. With a fixed <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistor</a> it makes a <a class="term" href="../dictionary.html#voltage-divider" data-note="Two resistors that share a voltage, giving you a smaller one in the middle." data-more="../concepts/voltage-divider.html">voltage divider</a>, so light becomes <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">voltage</a>, then a number, and then a row of lit <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html">LEDs</a>.</p>
+<h2>What you need</h2>
+<ul><li>photoresistor</li><li>1 kΩ resistor</li><li><a class="term" href="../dictionary.html#74hc595" data-note="The kit&#x27;s shift register chip. Three pins control eight outputs." data-more="../concepts/binary-and-shift-registers.html">74HC595</a> chip</li><li>8 LEDs</li><li>eight 220 Ω resistors</li><li><a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="">breadboard</a></li><li>16 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>A0</td><td>where the photoresistor and the 1 kΩ resistor meet</td></tr><tr><td>12</td><td>data</td></tr><tr><td>9</td><td>clock</td></tr><tr><td>11</td><td><a class="term" href="../dictionary.html#latch" data-note="The signal that makes a shift register show all its bits at once." data-more="../concepts/binary-and-shift-registers.html">latch</a></td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 3.3 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>How many lights will a phone torch switch on at 30 cm?</dd><dt>Build and measure</dt><dd>The reading in the dark, in the room and under the torch.</dd><dt>You're done when</dt><dd>The bar of lights rises and falls smoothly as you move your hand over it.</dd><dt>Go further</dt><dd>Swap the 1 kΩ for 10 kΩ. Does it now work better in dim light or in bright light?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/resistive-sensors.html">Sensors that change resistance</a>: Light, heat and water can all become a voltage you can read.</li><li><a href="../concepts/voltage-divider.html">The voltage divider</a>: Two resistors in a row share the voltage in proportion to their size.</li><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li></ul>
+<p class="mark" data-mark="photocell"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C21">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="serial-lights.html">Previous: Control lights by typing</a><a href="seven-segment.html">Next: Draw numbers with seven lines</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

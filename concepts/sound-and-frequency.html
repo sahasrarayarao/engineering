@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound and frequency, in plain words</title>
+<meta name="description" content="A note is a push repeated many times a second.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">Sound and frequency</h1>
+<p class="ask">A note is a push repeated many times a second.</p>
+<p>Push a swing 440 times a second and you&#x27;d hear an A. A buzzer is a small disc that pushes the air each time its <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">voltage</a> changes.</p><p><a class="term" href="../dictionary.html#frequency" data-note="How many times something repeats each second. Measured in hertz." data-more="../concepts/sound-and-frequency.html">Frequency</a> counts the pushes each second, in <a class="term" href="../dictionary.html#hertz" data-note="Times per second. 1 Hz is once a second." data-more="../concepts/sound-and-frequency.html">hertz</a>. Double it and the note rises by one <a class="term" href="../dictionary.html#octave" data-note="The gap between a note and the one with twice its frequency." data-more="../concepts/sound-and-frequency.html">octave</a>.</p>
+<p class="formula">time for one cycle = 1 ÷ frequency</p>
+<h2>Try it</h2>
+<div class="calc" id="calc"></div>
+<h2>Where the comparison breaks down</h2>
+<p>A swing moves smoothly. A <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pin</a> jumps between two levels, which is why buzzers sound harsh.</p>
+<h2>Watch out</h2>
+<p class="safe">An <a class="term" href="../dictionary.html#active-buzzer" data-note="A buzzer that makes its own tone as soon as it has power." data-more="../concepts/sound-and-frequency.html">active buzzer</a> plays its own note. Only a passive one can play a tune.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/active-buzzer.html">The buzzer that only needs power</a></li><li><a href="../ideas/passive-buzzer.html">Play a tune with square waves</a></li></ul>
+</div></div>
+<script src="../assets/calc.js"></script>
+<script>calc([{"name": "h", "label": "Frequency", "min": 100.0, "max": 4000.0, "step": 1.0, "start": 440.0, "unit": "Hz"}], (v, f) => "One cycle takes " + Math.round(1e6 / v.h) + " microseconds: half of it HIGH, half of it LOW.");</script>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

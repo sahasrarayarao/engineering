@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohm&#x27;s law, in plain words</title>
+<meta name="description" content="Voltage pushes, resistance holds back, and current is what you get.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">Ohm&#x27;s law</h1>
+<p class="ask">Voltage pushes, resistance holds back, and current is what you get.</p>
+<p>Think of water in a pipe. <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">Voltage</a> is the pressure, <a class="term" href="../dictionary.html#resistance" data-note="How strongly a part holds back current. Measured in ohms (Ω)." data-more="../concepts/ohms-law.html">resistance</a> is how narrow the pipe is, and <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html">current</a> is how much water flows. More pressure gives more flow; a narrower pipe gives less.</p><p>For a <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistor</a> the rule is exact: double the voltage and the current doubles. An <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html">LED</a> doesn&#x27;t follow this rule, which is why it needs a resistor beside it.</p>
+<p class="formula">voltage = current × resistance</p>
+<h2>Try it</h2>
+<div class="calc" id="calc"></div>
+<h2>Where the comparison breaks down</h2>
+<p>Water spills out of a cut pipe. Electricity doesn&#x27;t: cut the loop and the current stops everywhere at once.</p>
+<h2>Watch out</h2>
+<p class="safe">Use ohms and <a class="term" href="../dictionary.html#ampere" data-note="The unit of current. A milliamp (mA) is a thousandth of an amp." data-more="../concepts/ohms-law.html">amps</a> together. 10 kΩ is 10,000 Ω, and 5 mA is 0.005 A.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/led.html">Change a light with one resistor</a></li><li><a href="../ideas/buttons.html">One button on, one button off</a></li><li><a href="../ideas/rgb.html">Mix any color from three lights</a></li><li><a href="../ideas/shift.html">Eight lights from three pins</a></li><li><a href="../ideas/seven-segment.html">Draw numbers with seven lines</a></li><li><a href="../ideas/relay.html">A switch that clicks by itself</a></li></ul>
+</div></div>
+<script src="../assets/calc.js"></script>
+<script>calc([{"name": "v", "label": "Voltage", "min": 1.0, "max": 12.0, "step": 0.5, "start": 5.0, "unit": "V"}, {"name": "r", "label": "Resistance", "min": 100.0, "max": 10000.0, "step": 10.0, "start": 220.0, "unit": "Ω"}], (v, f) => "Current = " + f(v.v / v.r * 1000) + " mA, and the resistor turns " + f(v.v * v.v / v.r * 1000) + " mW into heat.");</script>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

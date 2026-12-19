@@ -4,43 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahasra Rayarao: electrical engineering</title>
-<meta name="description" content="Simple, hands-on electrical engineering: experiments, projects and plain-words definitions.">
+<meta name="description" content="Simple, hands-on electrical engineering: ideas, finished projects and plain-words concepts.">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
-<body>
+<body data-root=".">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="./index.html#learn">Learn</a><a href="./index.html#projects">Projects</a><a href="./dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<a href="./index.html">Engineering</a><a href="./ideas/index.html">Ideas</a><a href="./projects/index.html">Projects</a><a href="./concepts/index.html">Concepts</a><a href="./dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
 <section class="bench"><div class="wrap">
 <div><h1>See what electricity is doing</h1>
 <p>Change the resistor and watch the light. Then build the same circuit with three parts and check whether the numbers were right.</p>
-<p><a href="learn/led-resistor.html">Build this circuit</a></p></div>
+<p><a href="ideas/led.html">Build this circuit</a></p></div>
 <div class="circuit" data-circuit><p>Turn on JavaScript to use the circuit.</p></div>
 </div></section>
 <div class="wrap">
-<h2 id="learn">Learn</h2>
-<p class="text">One idea per page. Each one has a circuit to build, a prediction, a measurement and an honest list of mistakes.</p>
-<ul class="list">
-<li><h3><a href="learn/led-resistor.html">Why does an LED need a resistor?</a></h3><p>Ohm's law, using one light and three resistors. <span class="status">In progress</span></p></li>
+<h2>Next to build</h2>
+<p class="count" data-count></p>
+<ul class="list" data-next="3">
+<li data-idea="led"><h3><a href="./ideas/led.html">Change a light with one resistor</a></h3><p>How much does a resistor change the brightness of an LED?</p></li>
+<li data-idea="serial"><h3><a href="./ideas/serial.html">Make the board talk to you</a></h3><p>How can a board with no screen tell you what it&#x27;s thinking?</p></li>
+<li data-idea="buttons"><h3><a href="./ideas/buttons.html">One button on, one button off</a></h3><p>How does a computer know you pressed something?</p></li>
+<li data-idea="tilt"><h3><a href="./ideas/tilt.html">A switch that feels gravity</a></h3><p>Can a circuit notice that it&#x27;s being tipped over?</p></li>
+<li data-idea="active-buzzer"><h3><a href="./ideas/active-buzzer.html">The buzzer that only needs power</a></h3><p>How can a part make sound when you only switch it on?</p></li>
+<li data-idea="passive-buzzer"><h3><a href="./ideas/passive-buzzer.html">Play a tune with square waves</a></h3><p>What is a musical note, to a circuit?</p></li>
+<li data-idea="rgb"><h3><a href="./ideas/rgb.html">Mix any color from three lights</a></h3><p>How does a screen make orange when it only has red, green and blue?</p></li>
+<li data-idea="water"><h3><a href="./ideas/water.html">How deep is the water?</a></h3><p>Can water be part of a circuit?</p></li>
+<li data-idea="sound-sensor"><h3><a href="./ideas/sound-sensor.html">See how loud the room is</a></h3><p>What does a clap look like as numbers?</p></li>
+<li data-idea="joystick"><h3><a href="./ideas/joystick.html">Turn a thumb into numbers</a></h3><p>How does a game controller know how far you pushed?</p></li>
+<li data-idea="motion"><h3><a href="./ideas/motion.html">Catch someone walking by</a></h3><p>How does a light know that you came into the room?</p></li>
+<li data-idea="ultrasonic"><h3><a href="./ideas/ultrasonic.html">Measure distance with an echo</a></h3><p>How do bats, submarines and parking sensors judge distance?</p></li>
+<li data-idea="dht"><h3><a href="./ideas/dht.html">A tiny weather station</a></h3><p>What is the air like where you&#x27;re sitting?</p></li>
+<li data-idea="servo"><h3><a href="./ideas/servo.html">Point to an exact angle</a></h3><p>How does a robot arm know where to stop?</p></li>
+<li data-idea="keypad"><h3><a href="./ideas/keypad.html">Read 16 keys with 8 wires</a></h3><p>How can 16 buttons work with only 8 wires?</p></li>
+<li data-idea="lcd"><h3><a href="./ideas/lcd.html">Put your words on a screen</a></h3><p>How does a screen know what the letter A looks like?</p></li>
+<li data-idea="thermometer"><h3><a href="./ideas/thermometer.html">Build a real thermometer</a></h3><p>How can a piece of metal oxide measure temperature?</p></li>
+<li data-idea="shift"><h3><a href="./ideas/shift.html">Eight lights from three pins</a></h3><p>What do you do when you run out of pins?</p></li>
+<li data-idea="serial-lights"><h3><a href="./ideas/serial-lights.html">Control lights by typing</a></h3><p>Can your keyboard switch on a real light?</p></li>
+<li data-idea="photocell"><h3><a href="./ideas/photocell.html">A light meter made of lights</a></h3><p>How does a phone know when to dim its screen?</p></li>
+<li data-idea="seven-segment"><h3><a href="./ideas/seven-segment.html">Draw numbers with seven lines</a></h3><p>What is the fewest lights that can show every digit?</p></li>
+<li data-idea="motor"><h3><a href="./ideas/motor.html">Spin a fan both ways</a></h3><p>Why can&#x27;t the UNO run a motor by itself?</p></li>
+<li data-idea="relay"><h3><a href="./ideas/relay.html">A switch that clicks by itself</a></h3><p>How can a tiny signal control something powerful?</p></li>
+<li data-idea="stepper"><h3><a href="./ideas/stepper.html">Turn exactly one step</a></h3><p>How does a 3D printer move by less than a hair?</p></li>
+<li data-idea="four-digits"><h3><a href="./ideas/four-digits.html">Trick the eye with four digits</a></h3><p>How can four digits share the same wires?</p></li>
+<li data-idea="matrix"><h3><a href="./ideas/matrix.html">Draw on 64 lights</a></h3><p>How do you control 64 lights with 3 pins?</p></li>
+<li data-idea="clock"><h3><a href="./ideas/clock.html">Keep time with the power off</a></h3><p>How does a computer know the time after being unplugged?</p></li>
+<li data-idea="infrared"><h3><a href="./ideas/infrared.html">Read a secret flash of light</a></h3><p>What does your TV remote actually say?</p></li>
+<li data-idea="gyro"><h3><a href="./ideas/gyro.html">Feel movement in three directions</a></h3><p>How does a phone know which way is up?</p></li>
+<li data-idea="rfid"><h3><a href="./ideas/rfid.html">A card with no battery</a></h3><p>How can a plastic card answer without any power?</p></li>
+<li data-idea="remote-stepper"><h3><a href="./ideas/remote-stepper.html">Move a motor from across the room</a></h3><p>Can you join two projects into one machine?</p></li>
+<li data-idea="part-meter"><h3><a href="./ideas/part-meter.html">Mystery Part Meter</a></h3><p>Can a small board work out the value of an unknown resistor or capacitor?</p></li>
+<li data-idea="two-thermometers"><h3><a href="./ideas/two-thermometers.html">Which thermometer is lying?</a></h3><p>Two sensors, one room, two answers. Which is closer to the truth?</p></li>
+<li data-idea="sound-ruler"><h3><a href="./ideas/sound-ruler.html">Sound Ruler</a></h3><p>Does an ultrasonic sensor get more accurate if it knows the air temperature?</p></li>
+<li data-idea="thinking-fan"><h3><a href="./ideas/thinking-fan.html">The Fan That Thinks</a></h3><p>Can a fan hold a steady temperature without switching on and off all the time?</p></li>
+<li data-idea="steady-hand"><h3><a href="./ideas/steady-hand.html">Steady Hand</a></h3><p>Can a motor and a motion sensor keep a platform level while its base tilts?</p></li>
 </ul>
-<h2 id="projects">Projects</h2>
-<p class="text">Five questions, each answered by building something and measuring it.</p>
+<p><a href="ideas/index.html">See all 36 ideas</a></p>
+<div data-has-finished hidden><h2>Finished projects</h2><ul class="list" data-finished="3"></ul><p><a href="projects/index.html">See all finished projects</a></p></div>
+<h2>Understand it</h2>
 <ul class="list">
-<li><h3><a href="projects/mystery-part-meter.html">Mystery Part Meter</a></h3><p>Can a small board work out the value of an unknown resistor or capacitor? <span class="status">Next</span></p></li>
-<li><h3>Which thermometer is lying?</h3><p>Two sensors, one room, two answers. Which is closer to the truth? <span class="status">Planned</span></p></li>
-<li><h3>Sound Ruler</h3><p>Does an ultrasonic sensor get more accurate if it knows the air temperature? <span class="status">Planned</span></p></li>
-<li><h3>The Fan That Thinks</h3><p>Can a fan hold a steady temperature without switching on and off all the time? <span class="status">Planned</span></p></li>
-<li><h3>Steady Hand</h3><p>Can a motor and a motion sensor keep a platform level while its base tilts? <span class="status">Planned</span></p></li>
-</ul>
-<h2>Already built</h2>
-<ul class="list">
-<li><h3><a href="https://www.sahasrarayarao.com/Project-SpreadKindness/">Spread Kindness</a></h3><p>A web app where anyone can share a kind act they did or saw.</p></li>
-<li><h3><a href="https://www.sahasrarayarao.com/career-survey/">Career Compass</a></h3><p>A quiz that helps incoming college students compare career paths.</p></li>
-<li><h3><a href="https://www.sahasrarayarao.com/kansas-drivers-exam/">Kansas driver's exam practice</a></h3><p>A practice tool for the Kansas driver license exam.</p></li>
-</ul>
-</div>
+<li><h3><a href="concepts/index.html">Concepts</a></h3><p>21 ideas explained with everyday comparisons and sliders.</p></li>
+<li><h3><a href="dictionary.html">Dictionary</a></h3><p>121 technical terms in plain words.</p></li>
+</ul></div>
 </main>
-<footer><div class="wrap">Built by Sahasra Rayarao. Lessons start from the ELEGOO UNO R3 kit. Everything here runs on 9 volts or less.</div></footer>
-<script src="assets/led.js"></script>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="./assets/notes.js"></script>
+<script src="./assets/progress.js"></script>
+<script src="./assets/led.js"></script>
 </body>
 </html>

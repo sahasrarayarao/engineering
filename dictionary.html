@@ -3,31 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plain-words dictionary</title>
-<meta name="description" content="Electrical engineering terms in plain words.">
-<!-- Delete the next line when this page is finished, so search engines can list it -->
-<meta name="robots" content="noindex">
+<title>Plain-words dictionary of electronics</title>
+<meta name="description" content="121 electronics terms in plain words.">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
-<body>
+<body data-root=".">
 <header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
-<a href="./index.html#learn">Learn</a><a href="./index.html#projects">Projects</a><a href="./dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
-<!-- Delete this strip when the page is finished -->
-<div class="draft"><div class="wrap">Draft: this experiment is still in progress.</div></div>
+<a href="./index.html">Engineering</a><a href="./ideas/index.html">Ideas</a><a href="./projects/index.html">Projects</a><a href="./concepts/index.html">Concepts</a><a href="./dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
 <main>
-<div class="wrap"><div class="text"><h1 class="page">Plain-words dictionary</h1>
-<div class="todo">Sahasra: rewrite each meaning the way you would say it to a friend, and add a sketch.</div>
-<dl>
-<dt>Breadboard</dt><dd>A plastic board with hidden metal strips that join parts together without solder.</dd>
-<dt>Capacitor</dt><dd>A part that stores a small amount of energy and releases it again. Unit: farad (F).</dd>
-<dt>Current</dt><dd>How much charge flows past a point each second. Unit: ampere (A). An LED here uses a few thousandths of an amp, or milliamps (mA).</dd>
-<dt>Ground (GND)</dt><dd>The point in a circuit we agree to call 0 volts. Current returns here.</dd>
-<dt>LED</dt><dd>A light-emitting diode. It lets current through in one direction and gives off light when it does.</dd>
-<dt>Ohm's law</dt><dd>For a resistor, voltage = current × resistance. Know any two and you can find the third.</dd>
-<dt>Resistance</dt><dd>How strongly a part opposes current. Unit: ohm (Ω).</dd>
-<dt>Voltage</dt><dd>The push that makes charge move, always measured between two points. Unit: volt (V).</dd>
-</dl></div></div>
+<div class="wrap"><div class="text">
+<h1 class="page">Plain-words dictionary</h1>
+<p>121 terms. On every other page, hover over or tap a dotted word to see its meaning.</p>
+<p><label>Find a term <input type="search" id="find"></label></p>
+<dl id="terms">
+<dt id="0x68">0x68</dt><dd>An I2C address, written in hexadecimal. It equals 104. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="28byj-48">28BYJ-48</dt><dd>The kit&#x27;s small stepper motor, with gears inside. About 2048 steps make one turn. <a href="concepts/stepper-motors.html">Stepper motors</a></dd>
+<dt id="74hc595">74HC595</dt><dd>The kit&#x27;s shift register chip. Three pins control eight outputs. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="accelerometer">accelerometer</dt><dd>A sensor that measures acceleration, including the pull of gravity. <a href="concepts/motion-sensing.html">Feeling tilt and turning</a></dd>
+<dt id="active-buzzer">active buzzer</dt><dd>A buzzer that makes its own tone as soon as it has power. <a href="concepts/sound-and-frequency.html">Sound and frequency</a></dd>
+<dt id="adapter">adapter</dt><dd>A plug that turns wall electricity into a safe, low voltage. The kit&#x27;s gives 9 volts.</dd>
+<dt id="ampere">ampere</dt><dd>The unit of current. A milliamp (mA) is a thousandth of an amp. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="analog">analog</dt><dd>Able to take any value in a range, like a dimmer knob. <a href="concepts/analog-to-digital.html">Turning voltage into numbers</a></dd>
+<dt id="analog-to-digital-converter">analog-to-digital converter</dt><dd>The part of the UNO that turns a voltage into a number. <a href="concepts/analog-to-digital.html">Turning voltage into numbers</a></dd>
+<dt id="analogread">analogRead</dt><dd>The command that measures the voltage on an analog pin and returns 0 to 1023. <a href="concepts/analog-to-digital.html">Turning voltage into numbers</a></dd>
+<dt id="analogwrite">analogWrite</dt><dd>The command that sets PWM on a pin, from 0 to 255. <a href="concepts/pwm.html">PWM: dimming by blinking</a></dd>
+<dt id="baud-rate">baud rate</dt><dd>The speed of a serial connection. Both sides must use the same one. <a href="concepts/serial.html">Serial: sending text down a wire</a></dd>
+<dt id="binary">binary</dt><dd>Counting with only 0 and 1. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="bit">bit</dt><dd>One yes-or-no answer: a 0 or a 1. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="breadboard">breadboard</dt><dd>A plastic board with hidden metal strips that join parts together without solder.</dd>
+<dt id="byte">byte</dt><dd>Eight bits together, which can hold a number from 0 to 255. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="calibration">calibration</dt><dd>Comparing a sensor with something you trust, then correcting it. <a href="concepts/measurement-error.html">How wrong is it?</a></dd>
+<dt id="capacitor">capacitor</dt><dd>A part that stores a little energy and gives it back. Measured in farads. <a href="concepts/rc-time.html">Filling a capacitor</a></dd>
+<dt id="chip-select">chip select</dt><dd>The SPI wire that tells one chip &quot;this message is for you&quot;. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="clock-pulse">clock pulse</dt><dd>A steady tick on a wire that tells a chip when to read the next bit. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="coil">coil</dt><dd>Wire wound in loops. Current through it makes a magnetic field. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="common-anode">common anode</dt><dd>A display or RGB LED in which all the plus legs are joined. They go to 5 V.</dd>
+<dt id="common-cathode">common cathode</dt><dd>A display or RGB LED in which all the minus legs are joined. They go to ground.</dd>
+<dt id="complementary-filter">complementary filter</dt><dd>A way to blend a fast, drifting sensor with a slow, steady one. <a href="concepts/motion-sensing.html">Feeling tilt and turning</a></dd>
+<dt id="contrast">contrast</dt><dd>The difference between the dark and light parts of a display.</dd>
+<dt id="current">current</dt><dd>How much charge flows past a point each second. Measured in amps. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="datasheet">datasheet</dt><dd>The maker&#x27;s document that gives a part&#x27;s limits, pins and exact behaviour.</dd>
+<dt id="dc-motor">DC motor</dt><dd>A motor that keeps spinning while it has power. Swap its wires and it reverses. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="dead-zone">dead zone</dt><dd>A range around the center where small movements are ignored.</dd>
+<dt id="debouncing">debouncing</dt><dd>Ignoring the quick false presses that metal contacts make when they touch. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="delay">delay()</dt><dd>A command that makes the program stop and wait. Nothing else happens meanwhile. <a href="concepts/multiplexing.html">Multiplexing: sharing wires</a></dd>
+<dt id="dht11">DHT11</dt><dd>The kit&#x27;s temperature and humidity sensor. It sends its readings as digital data.</dd>
+<dt id="digital">digital</dt><dd>Having only two states: HIGH or LOW, on or off. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="diode">diode</dt><dd>A one-way street for current.</dd>
+<dt id="direction-pin">direction pin</dt><dd>A pin that tells a motor driver which way to turn. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="drift">drift</dt><dd>A slow change in a reading when nothing has really changed. <a href="concepts/measurement-error.html">How wrong is it?</a></dd>
+<dt id="driver-chip">driver chip</dt><dd>A part that lets a weak signal control a strong current. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="ds1307">DS1307</dt><dd>The kit&#x27;s clock chip. It keeps time from a coin battery when the power is off. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="duty-cycle">duty cycle</dt><dd>The share of time that a PWM signal is on. <a href="concepts/pwm.html">PWM: dimming by blinking</a></dd>
+<dt id="echo">echo</dt><dd>Sound that bounced off something and came back. <a href="concepts/time-of-flight.html">Measuring with an echo</a></dd>
+<dt id="electromagnet">electromagnet</dt><dd>A magnet made by current in a coil. Switch the current off and the pull stops. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="farad">farad</dt><dd>The unit of capacitance. Real parts are tiny fractions of it: µF, nF and pF. <a href="concepts/rc-time.html">Filling a capacitor</a></dd>
+<dt id="feedback">feedback</dt><dd>Using the result you measured to decide what to do next. <a href="concepts/feedback.html">Feedback: measure, compare, correct</a></dd>
+<dt id="filter">filter</dt><dd>A calculation or circuit that keeps the useful part of a signal and removes noise. <a href="concepts/motion-sensing.html">Feeling tilt and turning</a></dd>
+<dt id="floating">floating</dt><dd>A pin connected to nothing, so its reading is random. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="flyback-diode">flyback diode</dt><dd>A diode that gives a coil&#x27;s leftover energy a safe path when it switches off. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="frequency">frequency</dt><dd>How many times something repeats each second. Measured in hertz. <a href="concepts/sound-and-frequency.html">Sound and frequency</a></dd>
+<dt id="gain">gain</dt><dd>How strongly a system reacts to an error. <a href="concepts/feedback.html">Feedback: measure, compare, correct</a></dd>
+<dt id="ground">ground</dt><dd>The point in a circuit we agree to call 0 volts. Current returns here. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="gyroscope">gyroscope</dt><dd>A sensor that measures how fast something is turning. <a href="concepts/motion-sensing.html">Feeling tilt and turning</a></dd>
+<dt id="h-bridge">H-bridge</dt><dd>Four switches around a motor that let it run both ways. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="hc-sr04">HC-SR04</dt><dd>The kit&#x27;s ultrasonic distance sensor. <a href="concepts/time-of-flight.html">Measuring with an echo</a></dd>
+<dt id="hc-sr501">HC-SR501</dt><dd>The kit&#x27;s PIR motion sensor.</dd>
+<dt id="hertz">hertz</dt><dd>Times per second. 1 Hz is once a second. <a href="concepts/sound-and-frequency.html">Sound and frequency</a></dd>
+<dt id="hexadecimal">hexadecimal</dt><dd>Counting in sixteens, with the digits 0 to 9 and then A to F. A short way to write binary. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="high">HIGH</dt><dd>The &quot;on&quot; level of a digital pin, about 5 volts on the UNO. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="humidity">humidity</dt><dd>How much water vapour the air holds, as a share of the most it could hold.</dd>
+<dt id="hysteresis">hysteresis</dt><dd>Using one level to switch on and a different one to switch off, so things don&#x27;t flicker. <a href="concepts/feedback.html">Feedback: measure, compare, correct</a></dd>
+<dt id="i2c">I2C</dt><dd>A way for many chips to share two wires, each with its own address. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="infrared">infrared</dt><dd>Light just beyond red, which eyes can&#x27;t see. Warm things give it off. <a href="concepts/infrared-remotes.html">How a remote control works</a></dd>
+<dt id="input-pullup">INPUT_PULLUP</dt><dd>The setting that switches on a pin&#x27;s built-in pull-up resistor. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="jumper-wires">jumper wires</dt><dd>Wires with ready-made ends that push into a breadboard, a board or a module.</dd>
+<dt id="l293d">L293D</dt><dd>The kit&#x27;s motor driver chip. It can run two small motors, both ways. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="latch">latch</dt><dd>The signal that makes a shift register show all its bits at once. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="lcd1602">LCD1602</dt><dd>The kit&#x27;s screen. It shows 2 rows of 16 characters.</dd>
+<dt id="led">LED</dt><dd>A light-emitting diode. It glows when current passes through it in the right direction. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="library">library</dt><dd>Code that someone has already written and shared, so you can use it in your program.</dd>
+<dt id="low">LOW</dt><dd>The &quot;off&quot; level of a digital pin, about 0 volts. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="max7219">MAX7219</dt><dd>A chip that runs 64 lights by itself, so the UNO only sends changes. <a href="concepts/multiplexing.html">Multiplexing: sharing wires</a></dd>
+<dt id="microseconds">microseconds</dt><dd>Millionths of a second.</dd>
+<dt id="mifare-setuid">MIFARE_SetUid</dt><dd>A library command that writes a new ID onto some cards. Leave it out: these projects only read.</dd>
+<dt id="millivolts">millivolts</dt><dd>Thousandths of a volt. <a href="concepts/analog-to-digital.html">Turning voltage into numbers</a></dd>
+<dt id="miso">MISO</dt><dd>The SPI wire that carries data from the chip to the UNO. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="mosi">MOSI</dt><dd>The SPI wire that carries data from the UNO to the chip. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="mpu-6500">MPU-6500</dt><dd>The kit&#x27;s motion chip, with an accelerometer and a gyroscope inside. <a href="concepts/motion-sensing.html">Feeling tilt and turning</a></dd>
+<dt id="msbfirst">MSBFIRST</dt><dd>Which end of the byte to send first: the biggest bit (MSB) or the smallest (LSB). <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="multimeter">multimeter</dt><dd>A tool that measures voltage, resistance and current. <a href="concepts/measurement-error.html">How wrong is it?</a></dd>
+<dt id="multiplexing">multiplexing</dt><dd>Sharing wires by taking turns very quickly. <a href="concepts/multiplexing.html">Multiplexing: sharing wires</a></dd>
+<dt id="nec-code">NEC code</dt><dd>A common way for remote controls to turn button presses into flashes. <a href="concepts/infrared-remotes.html">How a remote control works</a></dd>
+<dt id="octave">octave</dt><dd>The gap between a note and the one with twice its frequency. <a href="concepts/sound-and-frequency.html">Sound and frequency</a></dd>
+<dt id="ohm-s-law">Ohm&#x27;s law</dt><dd>For a resistor, voltage = current × resistance. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="oscillator">oscillator</dt><dd>A circuit that repeats the same signal over and over. <a href="concepts/sound-and-frequency.html">Sound and frequency</a></dd>
+<dt id="passive-buzzer">passive buzzer</dt><dd>A buzzer that needs a changing signal, so it can play different notes. <a href="concepts/sound-and-frequency.html">Sound and frequency</a></dd>
+<dt id="photoresistor">photoresistor</dt><dd>A resistor whose resistance falls when light shines on it. <a href="concepts/resistive-sensors.html">Sensors that change resistance</a></dd>
+<dt id="pins">pins</dt><dd>A connection point on a board or chip. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="pir">PIR</dt><dd>Passive infrared: a sensor that notices warm things moving.</dd>
+<dt id="potentiometer">potentiometer</dt><dd>A resistor with a knob. Its middle leg gives an adjustable share of the voltage. <a href="concepts/voltage-divider.html">The voltage divider</a></dd>
+<dt id="power-supply-module">power supply module</dt><dd>The kit&#x27;s small board that gives the breadboard its own 5 V or 3.3 V. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="pull-up-resistor">pull-up resistor</dt><dd>A resistor that gently holds a pin HIGH until something pulls it LOW. <a href="concepts/digital-inputs.html">Buttons and pull-ups</a></dd>
+<dt id="pulse">pulse</dt><dd>A signal that goes on for a short time and then off. <a href="concepts/servo-control.html">How a servo knows its angle</a></dd>
+<dt id="pwm">PWM</dt><dd>Pulse-width modulation: switching quickly on and off to control the average power. <a href="concepts/pwm.html">PWM: dimming by blinking</a></dd>
+<dt id="quartz-crystal">quartz crystal</dt><dd>A tiny slice of crystal that vibrates at a very steady rate when powered. Clocks count its vibrations.</dd>
+<dt id="rc522">RC522</dt><dd>The kit&#x27;s card reader module. <a href="concepts/wireless-power.html">Power through the air</a></dd>
+<dt id="relay">relay</dt><dd>A switch moved by an electromagnet. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="resistance">resistance</dt><dd>How strongly a part holds back current. Measured in ohms (Ω). <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="resistor">resistor</dt><dd>A part that limits current by a known amount. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="rfid">RFID</dt><dd>Reading a tag by radio field, often with no battery in the tag. <a href="concepts/wireless-power.html">Power through the air</a></dd>
+<dt id="rst">RST</dt><dd>Reset: a signal that restarts a chip.</dd>
+<dt id="rtc-adjust">rtc.adjust</dt><dd>The library command that sets the clock module&#x27;s time.</dd>
+<dt id="scl">SCL</dt><dd>The clock wire of I2C. On the UNO it is A5. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="sda">SDA</dt><dd>The data wire of I2C. On the UNO it is A4. On the RC522 card reader, the pin marked SDA is the chip select instead. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="segment">segment</dt><dd>One bar of a digit on a 7-segment display.</dd>
+<dt id="sensor">sensor</dt><dd>A part that turns something real, such as light or heat, into an electrical signal. <a href="concepts/resistive-sensors.html">Sensors that change resistance</a></dd>
+<dt id="serial-monitor">Serial Monitor</dt><dd>The window in the Arduino software that shows text from the board and sends text back. <a href="concepts/serial.html">Serial: sending text down a wire</a></dd>
+<dt id="serial-plotter">Serial Plotter</dt><dd>The window in the Arduino software that draws the board&#x27;s numbers as a live graph. <a href="concepts/serial.html">Serial: sending text down a wire</a></dd>
+<dt id="servo">servo</dt><dd>A motor that turns to an angle you ask for and holds it. <a href="concepts/servo-control.html">How a servo knows its angle</a></dd>
+<dt id="sg90">SG90</dt><dd>The kit&#x27;s small servo. <a href="concepts/servo-control.html">How a servo knows its angle</a></dd>
+<dt id="shift-register">shift register</dt><dd>A chip that takes bits one at a time and shows them all together. <a href="concepts/binary-and-shift-registers.html">Binary and the shift register</a></dd>
+<dt id="spi">SPI</dt><dd>A fast way for chips to talk, with separate wires for sending, receiving and timing. <a href="concepts/chips-talking.html">How chips talk: I2C and SPI</a></dd>
+<dt id="steinhart-hart-equation">Steinhart–Hart equation</dt><dd>A formula that turns a thermistor&#x27;s resistance into a temperature. <a href="concepts/resistive-sensors.html">Sensors that change resistance</a></dd>
+<dt id="stepper-motor">stepper motor</dt><dd>A motor that turns in small, equal steps. <a href="concepts/stepper-motors.html">Stepper motors</a></dd>
+<dt id="thermistor">thermistor</dt><dd>A resistor whose resistance changes a lot with temperature. <a href="concepts/resistive-sensors.html">Sensors that change resistance</a></dd>
+<dt id="threshold">threshold</dt><dd>The level at which something switches. <a href="concepts/feedback.html">Feedback: measure, compare, correct</a></dd>
+<dt id="time-constant">time constant</dt><dd>Resistance × capacitance: the time to charge to about 63%. <a href="concepts/rc-time.html">Filling a capacitor</a></dd>
+<dt id="transistor">transistor</dt><dd>An electronic switch or amplifier. A small signal controls a larger current. <a href="concepts/motor-drivers.html">Driving motors safely</a></dd>
+<dt id="uln2003">ULN2003</dt><dd>The kit&#x27;s stepper driver chip: a set of strong electronic switches. <a href="concepts/stepper-motors.html">Stepper motors</a></dd>
+<dt id="ultrasonic">ultrasonic</dt><dd>Sound too high for people to hear, above about 20,000 Hz. <a href="concepts/time-of-flight.html">Measuring with an echo</a></dd>
+<dt id="uno">UNO</dt><dd>The board in the kit: a small computer that reads inputs, runs your program and controls outputs.</dd>
+<dt id="vcc">VCC</dt><dd>The pin where a chip or module gets its power.</dd>
+<dt id="voltage">voltage</dt><dd>The push that moves charge, always measured between two points. <a href="concepts/ohms-law.html">Ohm&#x27;s law</a></dd>
+<dt id="voltage-divider">voltage divider</dt><dd>Two resistors that share a voltage, giving you a smaller one in the middle. <a href="concepts/voltage-divider.html">The voltage divider</a></dd>
+</dl><p id="nothing" hidden>No term matches. Try a shorter word.</p></div></div>
 </main>
-<footer><div class="wrap">Built by Sahasra Rayarao. Lessons start from the ELEGOO UNO R3 kit. Everything here runs on 9 volts or less.</div></footer>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="./assets/notes.js"></script>
+<script src="./assets/progress.js"></script>
 </body>
 </html>

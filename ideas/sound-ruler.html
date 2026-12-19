@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Ruler: electronics idea</title>
+<meta name="description" content="Does an ultrasonic sensor get more accurate if it knows the air temperature?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 34 of 36</p>
+<h1 class="page">Sound Ruler</h1>
+<p class="ask">Does an ultrasonic sensor get more accurate if it knows the air temperature?</p>
+<div class="result" data-result="sound-ruler" hidden></div>
+<h2>How it works</h2>
+<p>Sound travels faster in warm air, by about 0.6 metres a second for each degree. A ruler that assumes one fixed speed is wrong on hot and cold days. Measure the air and correct for it.</p>
+<h2>What you need</h2>
+<ul><li><a class="term" href="../dictionary.html#hc-sr04" data-note="The kit&#x27;s ultrasonic distance sensor." data-more="../concepts/time-of-flight.html">HC-SR04</a> <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html">sensor</a></li><li><a class="term" href="../dictionary.html#dht11" data-note="The kit&#x27;s temperature and humidity sensor. It sends its readings as digital data." data-more="">DHT11</a> module</li><li>tape measure</li><li><a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>11</td><td>Trig</td></tr><tr><td>12</td><td><a class="term" href="../dictionary.html#echo" data-note="Sound that bounced off something and came back." data-more="../concepts/time-of-flight.html">Echo</a></td></tr><tr><td>2</td><td>DHT11 data</td></tr></tbody></table>
+<p>This one is not in the kit's guides. Design it yourself.</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>The error at 1 metre on a 5 °C day if you assume 20 °C.</dd><dt>Build and measure</dt><dd>The same distance in a cool place and a warm place, with and without the correction.</dd><dt>You're done when</dt><dd>Your data shows whether the correction really helps.</dd><dt>Go further</dt><dd>Average several readings. How many are worth taking?</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/time-of-flight.html">Measuring with an echo</a>: If you know the speed and the time, you know the distance.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<p class="mark" data-mark="sound-ruler"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C35">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="two-thermometers.html">Previous: Which thermometer is lying?</a><a href="thinking-fan.html">Next: The Fan That Thinks</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

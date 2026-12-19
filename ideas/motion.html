@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch someone walking by: electronics idea</title>
+<meta name="description" content="How does a light know that you came into the room?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 11 of 36</p>
+<h1 class="page">Catch someone walking by</h1>
+<p class="ask">How does a light know that you came into the room?</p>
+<div class="result" data-result="motion" hidden></div>
+<h2>How it works</h2>
+<p>Warm things give off <a class="term" href="../dictionary.html#infrared" data-note="Light just beyond red, which eyes can&#x27;t see. Warm things give it off." data-more="../concepts/infrared-remotes.html">infrared</a> light. The <a class="term" href="../dictionary.html#pir" data-note="Passive infrared: a sensor that notices warm things moving." data-more="">PIR</a> <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html">sensor</a> compares two areas in front of it. When something warm crosses from one to the other, the two readings differ and the output goes <a class="term" href="../dictionary.html#high" data-note="The &quot;on&quot; level of a digital pin, about 5 volts on the UNO." data-more="../concepts/digital-inputs.html">HIGH</a>.</p>
+<h2>What you need</h2>
+<ul><li><a class="term" href="../dictionary.html#hc-sr501" data-note="The kit&#x27;s PIR motion sensor." data-more="">HC-SR501</a> PIR sensor</li><li><a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html">LED</a></li><li>220 Ω <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistor</a></li><li><a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="">breadboard</a></li><li><a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>6</td><td>OUT</td></tr><tr><td>2</td><td>resistor, then the LED&#x27;s long leg</td></tr><tr><td>5V</td><td><a class="term" href="../dictionary.html#vcc" data-note="The pin where a chip or module gets its power." data-more="">VCC</a></td></tr><tr><td>GND</td><td><a class="term" href="../dictionary.html#ground" data-note="The point in a circuit we agree to call 0 volts. Current returns here." data-more="../concepts/ohms-law.html">GND</a> and the LED&#x27;s short leg</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.15 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+<p class="safe">Wait about a minute after power-up. The sensor gives false signals while it settles. Its delay and range are set with two small knobs.</p>
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>How far away will it notice you?</dd><dt>Build and measure</dt><dd>The farthest distance, walking across it and then straight towards it.</dd><dt>You're done when</dt><dd>The LED lights when someone passes, and you know the sensor&#x27;s real range.</dd><dt>Go further</dt><dd>Can you move slowly enough to fool it? Explain why that works.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/digital-inputs.html">Buttons and pull-ups</a>: A pin must always be connected to something, or it reads nonsense.</li><li><a href="../concepts/measurement-error.html">How wrong is it?</a>: Every measurement is a little wrong. Engineers say by how much.</li></ul>
+<p class="mark" data-mark="motion"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C12">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="joystick.html">Previous: Turn a thumb into numbers</a><a href="ultrasonic.html">Next: Measure distance with an echo</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

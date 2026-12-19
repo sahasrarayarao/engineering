@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight lights from three pins: electronics idea</title>
+<meta name="description" content="What do you do when you run out of pins?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Ideas</a>, number 18 of 36</p>
+<h1 class="page">Eight lights from three pins</h1>
+<p class="ask">What do you do when you run out of pins?</p>
+<div class="result" data-result="shift" hidden></div>
+<h2>How it works</h2>
+<p>A <a class="term" href="../dictionary.html#shift-register" data-note="A chip that takes bits one at a time and shows them all together." data-more="../concepts/binary-and-shift-registers.html">shift register</a> takes <a class="term" href="../dictionary.html#bit" data-note="One yes-or-no answer: a 0 or a 1." data-more="../concepts/binary-and-shift-registers.html">bits</a> in single file, one for each <a class="term" href="../dictionary.html#clock-pulse" data-note="A steady tick on a wire that tells a chip when to read the next bit." data-more="../concepts/binary-and-shift-registers.html">clock pulse</a>. After eight, the <a class="term" href="../dictionary.html#latch" data-note="The signal that makes a shift register show all its bits at once." data-more="../concepts/binary-and-shift-registers.html">latch</a> shows them all at once on eight outputs. You trade a little time for a lot of <a class="term" href="../dictionary.html#pins" data-note="A connection point on a board or chip." data-more="../concepts/digital-inputs.html">pins</a>.</p>
+<h2>What you need</h2>
+<ul><li><a class="term" href="../dictionary.html#74hc595" data-note="The kit&#x27;s shift register chip. Three pins control eight outputs." data-more="../concepts/binary-and-shift-registers.html">74HC595</a> chip</li><li>8 <a class="term" href="../dictionary.html#led" data-note="A light-emitting diode. It glows when current passes through it in the right direction." data-more="../concepts/ohms-law.html">LEDs</a></li><li>eight 220 Ω <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistors</a></li><li><a class="term" href="../dictionary.html#breadboard" data-note="A plastic board with hidden metal strips that join parts together without solder." data-more="">breadboard</a></li><li>14 <a class="term" href="../dictionary.html#jumper-wires" data-note="Wires with ready-made ends that push into a breadboard, a board or a module." data-more="">jumper wires</a></li></ul>
+<h2>Wiring</h2>
+<table><thead><tr><th>UNO pin</th><th>Connects to</th></tr></thead><tbody><tr><td>12</td><td>data</td></tr><tr><td>9</td><td>clock</td></tr><tr><td>11</td><td>latch</td></tr></tbody></table>
+<p>The wiring diagram and program are in lesson 2.17 of the <a href="https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/STEM%20Kits/ELEGOO%20The%20Most%20Complete%20Starter%20Kit%20for%20UNO%20V1.0.2021.05.13.zip">ELEGOO kit download</a> (500 MB).</p>
+
+<h2>Do the experiment</h2>
+<dl class="steps"><dt>Predict</dt><dd>Which lights turn on for the number 37?</dd><dt>Build and measure</dt><dd>Test 37, 128 and 255, and check them against your working.</dd><dt>You're done when</dt><dd>The lights count from 0 to 255 in <a class="term" href="../dictionary.html#binary" data-note="Counting with only 0 and 1." data-more="../concepts/binary-and-shift-registers.html">binary</a>.</dd><dt>Go further</dt><dd>Make the light bounce from side to side, like a scanner.</dd></dl>
+
+<h2>Ideas behind it</h2>
+<ul><li><a href="../concepts/binary-and-shift-registers.html">Binary and the shift register</a>: Eight yes-or-no answers make one number from 0 to 255.</li><li><a href="../concepts/ohms-law.html">Ohm&#x27;s law</a>: Voltage pushes, resistance holds back, and current is what you get.</li></ul>
+<p class="mark" data-mark="shift"><a href="https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit#gid=0&amp;range=C19">Sahasra: mark this as done</a></p>
+<nav class="pager"><a href="thermometer.html">Previous: Build a real thermometer</a><a href="serial-lights.html">Next: Control lights by typing</a></nav>
+</div></div>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>

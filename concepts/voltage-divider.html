@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The voltage divider, in plain words</title>
+<meta name="description" content="Two resistors in a row share the voltage in proportion to their size.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="..">
+<header><div class="wrap"><a class="brand" href="https://www.sahasrarayarao.com/">Sahasra Rayarao</a>
+<a href="../index.html">Engineering</a><a href="../ideas/index.html">Ideas</a><a href="../projects/index.html">Projects</a><a href="../concepts/index.html">Concepts</a><a href="../dictionary.html">Dictionary</a><a href="https://www.sahasrarayarao.com/art/">Art</a></div></header>
+<main>
+<div class="wrap"><div class="text">
+<p class="crumb"><a href="index.html">Concepts</a></p>
+<h1 class="page">The voltage divider</h1>
+<p class="ask">Two resistors in a row share the voltage in proportion to their size.</p>
+<p>Two people carry a 5 kg bag. The stronger one takes more of the weight. Two <a class="term" href="../dictionary.html#resistor" data-note="A part that limits current by a known amount." data-more="../concepts/ohms-law.html">resistors</a> share 5 <a class="term" href="../dictionary.html#voltage" data-note="The push that moves charge, always measured between two points." data-more="../concepts/ohms-law.html">volts</a> the same way: the bigger one takes the bigger share.</p><p>Read the point between them and you know how they compare. Swap one for a part that changes with light or heat, and you&#x27;ve built a <a class="term" href="../dictionary.html#sensor" data-note="A part that turns something real, such as light or heat, into an electrical signal." data-more="../concepts/resistive-sensors.html">sensor</a>.</p>
+<p class="formula">middle voltage = supply × bottom ÷ (top + bottom)</p>
+<h2>Try it</h2>
+<div class="calc" id="calc"></div>
+<h2>Where the comparison breaks down</h2>
+<p>The sharing changes if something else draws <a class="term" href="../dictionary.html#current" data-note="How much charge flows past a point each second. Measured in amps." data-more="../concepts/ohms-law.html">current</a> from the middle point.</p>
+<h2>Watch out</h2>
+<p class="safe">A divider makes a signal, not a power supply. Connect a motor to the middle and the voltage collapses.</p>
+<h2>See it working</h2>
+<ul><li><a href="../ideas/joystick.html">Turn a thumb into numbers</a></li><li><a href="../ideas/lcd.html">Put your words on a screen</a></li><li><a href="../ideas/thermometer.html">Build a real thermometer</a></li><li><a href="../ideas/photocell.html">A light meter made of lights</a></li><li><a href="../ideas/part-meter.html">Mystery Part Meter</a></li></ul>
+</div></div>
+<script src="../assets/calc.js"></script>
+<script>calc([{"name": "a", "label": "Top resistor", "min": 100.0, "max": 20000.0, "step": 100.0, "start": 10000.0, "unit": "Ω"}, {"name": "b", "label": "Bottom resistor", "min": 100.0, "max": 20000.0, "step": 100.0, "start": 10000.0, "unit": "Ω"}], (v, f) => "From 5 V, the middle sits at " + f(5 * v.b / (v.a + v.b)) + " V. analogRead gives about " + Math.round(1023 * v.b / (v.a + v.b)) + ".");</script>
+</main>
+<footer><div class="wrap">Sahasra Rayarao's engineering notebook. The starter notes were drafted with AI help. Measurements and results are her own. Everything here runs on 9 volts or less.</div></footer>
+<script src="../assets/notes.js"></script>
+<script src="../assets/progress.js"></script>
+</body>
+</html>
