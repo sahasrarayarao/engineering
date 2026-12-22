@@ -8,7 +8,7 @@ import html, json, pathlib, re, sys
 from urllib.parse import quote
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "tools"))
-import picture
+import breadboard, picture
 
 ROOT = pathlib.Path(__file__).parent
 SHEET = "https://docs.google.com/spreadsheets/d/1e1aH-qq_ESuJkd9uaeWCQbaR0iv05I4WpANnTMfriVQ/edit"
@@ -286,6 +286,9 @@ page("ideas/world.html", "Built around the world with Arduino starter kits", f"{
 </section></div>
 ''', "..", ("world",))
 
+# Builds with a step-by-step page
+guides = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "src/guides").glob("*.json"))]
+
 # Finished builds that have a page of their own, newest first. These do not depend on the progress sheet.
 SITE = "https://www.sahasrarayarao.com/engineering"
 projects = json.loads((ROOT / "src/projects.json").read_text(encoding="utf-8"))
@@ -352,6 +355,9 @@ if (navigator.share) {{
 page("projects/index.html", "Projects Sahasra has finished", "Finished electronics projects with photos, video and steps to follow.", f'''<div class="wrap">
 <h1 class="page">Projects</h1>
 <p class="text">Built, measured and explained by Sahasra.</p>
+<h2>Building now</h2>
+<ul class="list">{"".join(f'<li><h3><a href="{g["page"]}.html">{esc(g["title"])}</a></h3><div><p>{esc(g["ask"])}</p></div></li>' for g in guides)}</ul>
+<h2>Finished</h2>
 {finished("..", cover=True)}
 <h2>Finished from the ideas list</h2>
 <p class="count" data-count></p>
@@ -443,6 +449,71 @@ document.getElementById("copy").onclick = async () => {{
   catch {{ getSelection().selectAllChildren(code); say.textContent = "Selected. Press Ctrl+C to copy."; }}
 }};
 </script>''', "..", ("sims", "bench"), preview(next(p for p in projects if p["id"] == "let-it-glow")))
+
+# Step-by-step guides: one step at a time, with Sahasra's progress kept in the Google Sheet (see backend/SETUP.md)
+
+
+def guide(g):
+    ids = [s["id"] for s in g["steps"]]
+    assert len(set(ids)) == len(ids), f"{g['id']}: two steps share an id"
+    idea = next(i for i in ideas if i["id"] == g["id"])
+    clip = lambda s: f'https://www.youtube.com/watch?v={g["video"]}&t={s["clip"][0]}s'
+    out = ""
+    for n, s in enumerate(g["steps"], 1):
+        if s.get("picture") == "parts":
+            show = '<ul class="find-parts">' + "".join(
+                f'<li><button type="button" aria-pressed="false" data-got="{p}"><svg viewBox="-12 -20 {a["w"] + 24:.0f} {a["h"] + 40:.0f}" aria-hidden="true">{a["svg"]}</svg><span>{esc(name)}</span></button></li>'
+                for p, name in s["parts"] for a in [picture.make(by_component[p]["art"])]) + "</ul>"
+        elif s.get("bench"):
+            show = ""
+        else:
+            show = f'<div class="stage" data-view="{" ".join(map(str, s["view"]))}"{f""" data-spin="{s['spin']}" """ if s.get("spin") else ""}></div>'
+        code = ""
+        if s.get("code"):
+            ino = (ROOT / "src/guides" / f'{s["code"]}.ino').read_text(encoding="utf-8").strip()
+            code = f'<div class="code"><button type="button" data-copy>Copy the code</button> <span role="status"></span><pre><code>{esc(ino)}</code></pre></div>'
+        wires = '<ol class="wires">' + "".join(f"<li><label><input type='checkbox'> <span>{x}</span></label></li>" for x in [
+            f"<b>{hole(w['from'])}</b> to <b>{hole(w['to'])}</b>" for w in g["board"] if w["kind"] == "wire"]) + "</ol>" if s.get("wires") else ""
+        lab = "<h3>Practice on the screen</h3><p>The same circuit, spread out so you can see every wire.</p>" + re.sub(r"<details>.*?</details>", "", bench(idea).split("<h2>")[0], flags=re.S) if s.get("bench") else ""
+        out += f'''<section class="step" id="{s["id"]}" data-step="{s["id"]}" aria-labelledby="t-{s["id"]}">
+<h2 id="t-{s["id"]}" tabindex="-1"><span class="num">{n}</span> <span class="hl">{esc(s["title"])}</span></h2>
+{f'<p class="safe">{s["warn"]}</p>' if s.get("warn") else ""}
+<div class="side">{show}<ol class="do">{"".join(f"<li>{d}</li>" for d in s["do"])}</ol></div>
+{code}{wires}{lab}
+<p class="goal"><b>Done when:</b> {s["check"]}</p>
+{'<div class="own" data-own></div>'}
+<div class="more">
+{f'<details><summary>It is not working</summary><ul>{"".join(f"<li>{x}</li>" for x in s["stuck"])}</ul></details>' if s.get("stuck") else ""}
+<details><summary>Why do we do this?</summary><p>{s["why"]}</p>{f'<div class="lab model" data-model="{s["model"]}"></div>' if s.get("model") else ""}<p><a href="../{s["learn"][0]}">{esc(s["learn"][1])}</a></p></details>
+{f'<p><a href="{esc(clip(s))}">Video at {s["clip"][0] // 60}:{s["clip"][0] % 60:02d}: {esc(s["clip"][1][0].lower() + s["clip"][1][1:])}</a></p>' if s.get("clip") else ""}
+</div>
+</section>
+'''
+        for link in [s["learn"][0]]:
+            assert link.startswith(("ideas/", "concepts/", "components/")), link
+    data = json.dumps(dict(id=g["id"], result=[s["id"] for s in g["steps"] if s.get("result")]), ensure_ascii=False)
+    page(f"projects/{g['page']}.html", f"{g['title']}: build it step by step", g["ask"], f'''<div class="wrap guide" data-guide="{esc(data)}">
+<p class="crumb"><a href="index.html">Projects</a></p>
+<h1 class="page">{esc(g["title"])}</h1>
+<p class="ask text">{esc(g["ask"])}</p>
+<nav class="trail" aria-label="Steps"><ol>{"".join(f'<li><a href="#{s["id"]}" title="{esc(s["title"])}" aria-label="Step {n}: {esc(s["title"])}">{n}</a></li>' for n, s in enumerate(g["steps"], 1))}</ol><p data-trail role="status">{len(ids)} small steps. Do one, press Done, and the next one opens.</p></nav>
+<div id="drawing">{breadboard.draw(g["board"], ids)}</div>
+{out}
+<section class="step" id="finished" data-end hidden><h2 tabindex="-1"><span class="hl">You built it!</span></h2><p class="ask">Every step is done. Put your phone down and enjoy the breeze.</p><div data-album></div>
+<p><a href="../ideas/index.html">Pick the next idea</a></p></section>
+<p class="small">Made with help from <a href="https://www.youtube.com/watch?v={g["video"]}">{esc(g["credit"])}</a>. The steps, pictures and code here are our own, drafted with AI help. <a href="../ideas/{g["id"]}.html">See the experiment page</a> for the schematic.</p>
+</div>''', "..", ("sims", "bench", "explore", "guide"))
+
+
+def hole(name):
+    if name.startswith("uno."): return "UNO " + ("GND" if "GND" in name else "pin " + name[4:])
+    if name.startswith("motor."): return "the motor's " + ("red wire" if name.endswith("red") else "other wire")
+    if name.startswith("^"): return ("red" if "+" in name else "blue") + " line, top"
+    return ("red" if name[0] == "+" else "blue") + " line, bottom" if name[0] in "+-" else name
+
+
+for g in guides:
+    guide(g)
 
 # One page for each concept
 for c in concepts:

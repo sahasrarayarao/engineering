@@ -254,6 +254,7 @@ done: The fan speeds up, slows down and reverses on command.
 twist: Control the speed and direction with the joystick.
 careful: Never connect the motor straight to a UNO pin. The guide's drawing leaves out the L293D's pin 16 (VSS), but the datasheet says it needs 5V. Set the power module's jumpers to 5V. Keep fingers and hair away from the blade.
 uses: motor-drivers; pwm
+writeup: projects/spin-a-fan.html
 
 = relay | 4 | 3.5 | A switch that clicks by itself
 ask: How can a tiny signal control something powerful?

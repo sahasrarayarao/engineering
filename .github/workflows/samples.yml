@@ -2,9 +2,9 @@ name: Compile the component samples
 
 on:
   push:
-    paths: [src/components.txt, tools/sketches.py, .github/workflows/samples.yml]
+    paths: [src/components.txt, "src/guides/*.ino", tools/sketches.py, .github/workflows/samples.yml]
   pull_request:
-    paths: [src/components.txt, tools/sketches.py, .github/workflows/samples.yml]
+    paths: [src/components.txt, "src/guides/*.ino", tools/sketches.py, .github/workflows/samples.yml]
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,148 @@
+"""Draws the build pictures of a step-by-step guide: one drawing, with each part tagged with the steps it is there for.
+
+The board matches the kit's: number 1 on the left, row a at the bottom, rails "- +" at the top and "- +" at the bottom.
+A guide (src/guides/*.json) lists what to draw under "board":
+  {"kind": "wire", "from": "a20", "to": "uno.5", "color": "orange", "step": "signals", "n": 1}
+Holes are row + number. "-23" and "+28" are holes in the bottom rails, "^+20" is one in the top rails.
+"step" is where the piece first appears. "until" is the first step where it is gone again. "n" is the number on its badge.
+"""
+import html
+import picture
+
+P, ROWS = 20, {r: y for r, y in zip("jihgfedcba", (90, 110, 130, 150, 170, 226, 246, 266, 286, 306))}
+RAILS = {"^-": 30, "^+": 50, "-": 346, "+": 366}
+UNO, MOTOR = (170, 486), (690, 540)
+INK = "#15264b"
+COLORS = dict(red="#d92b21", black="#22262d", orange="#e8731a", green="#1c8f4d", blue="#2f6fe0", yellow="#d9a400")
+esc = html.escape
+col = lambda c: 40 + int(c) * P
+_uno = picture.make("uno")
+
+
+def spot(name):
+    if name.startswith("uno."):
+        x, y = _uno["pins"][name[4:]]
+        return UNO[0] + x, UNO[1] + y
+    if name.startswith("motor."):
+        return MOTOR[0], MOTOR[1] + (18 if name.endswith("red") else 42)
+    for key in ("^-", "^+", "-", "+"):
+        if name.startswith(key):
+            return col(name[len(key):]), RAILS[key]
+    return col(name[1:]), ROWS[name[0]]
+
+
+def text(x, y, s, size=12, fill=INK, anchor="middle", extra=""):
+    return picture.text(x, y, s, size, fill, anchor, extra)
+
+
+def base():
+    s = f'<path d="M24 10H790l-8 40 9 45-10 50 9 55-9 50 9 50-9 48 8 40H24a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6Z" fill="#f6f5f0" stroke="{INK}" stroke-width="2"/>'
+    s += '<rect x="19" y="189" width="764" height="18" fill="#dcdcd6"/>'
+    for y, c in ((20, "#1f5fa8"), (61, "#d92b21"), (335, "#1f5fa8"), (377, "#d92b21")):
+        s += f'<path d="M52 {y}H776" stroke="{c}" stroke-width="2.5"/>'
+    dots = "".join(f"M{col(c)-3} {y-3}h6v6h-6z" for c in range(1, 37) for y in ROWS.values())
+    dots += "".join(f"M{col(c)-3} {y-3}h6v6h-6z" for c in range(2, 37) if c % 6 for y in RAILS.values())
+    s += f'<path d="{dots}" fill="#3a4150"/>'
+    for r, y in ROWS.items():
+        s += text(772, y + 4, r, 12, "#4b5b7a")
+    for y in RAILS.values():
+        s += text(772, y + 5, "−" if y in (30, 346) else "+", 17, "#1f5fa8" if y in (30, 346) else "#d92b21", extra='font-weight="700"')
+    for c in range(5, 36, 5):
+        s += text(col(c), 76, str(c), 12, "#4b5b7a") + text(col(c), 326, str(c), 12, "#4b5b7a")
+    return s
+
+
+def uno():
+    return f'<g transform="translate({UNO[0]} {UNO[1]})">{_uno["svg"]}</g>'
+
+
+def power():
+    jumper = lambda y: (f'<rect x="100" y="{y}" width="26" height="54" fill="#e6e9ef" stroke="#000"/>' + f'<rect x="101" y="{y+1}" width="24" height="32" rx="3" fill="#ffc928" stroke="{INK}" stroke-width="2"/>'
+                        + text(92, y + 14, "5V", 12, "#fff", "end", 'font-weight="700"') + text(92, y + 31, "OFF", 10, "#cfd6e2", "end") + text(92, y + 49, "3.3V", 10, "#cfd6e2", "end"))
+    pins = "".join(f'<rect x="{x}" y="{y-4}" width="8" height="8" fill="#e8c24a"/>' for y in RAILS.values() for x in (132, 146))
+    return (f'<rect x="-66" y="14" width="226" height="370" rx="8" fill="#2b2f36" stroke="{INK}" stroke-width="2"/>'
+            f'<rect x="-84" y="60" width="74" height="70" rx="3" fill="#b9c0cb" stroke="{INK}" stroke-width="2"/>' + text(-47, 100, "USB", 13)
+            + f'<rect x="-84" y="278" width="88" height="62" rx="4" fill="#14171c" stroke="#5c6b85" stroke-width="2"/>' + text(-40, 314, "9 V in", 13, "#fff")
+            + f'<circle cx="-20" cy="196" r="19" fill="#e6e9ef" stroke="#000" stroke-width="2"/><circle cx="-20" cy="196" r="12" fill="#fff" stroke="{INK}"/>' + text(-20, 235, "on / off", 12, "#fff")
+            + '<circle cx="42" cy="196" r="7" fill="#3f5a48"/>' + text(42, 222, "light", 12, "#fff") + text(48, 160, "Power module", 14, "#fff", extra='font-weight="700"') + jumper(70) + jumper(272) + pins)
+
+
+def plug():
+    return (f'<path d="M-190 440C-190 330-180 309-128 309" fill="none" stroke="#22262d" stroke-width="9"/><rect x="-136" y="294" width="56" height="30" rx="6" fill="#3a4150" stroke="{INK}" stroke-width="2"/>'
+            + text(-150, 462, "9 V adapter", 14, extra='font-weight="700"') + '<circle cx="42" cy="196" r="15" fill="#39e06a" opacity=".45"/><circle cx="42" cy="196" r="7" fill="#39e06a"/>')
+
+
+def usb():
+    x, y = UNO
+    return f'<path d="M-60 {y+150}C-20 {y+60} 40 {y+65} {x-30} {y+65}" fill="none" stroke="#5f8fcf" stroke-width="10"/><rect x="{x-46}" y="{y+45}" width="52" height="40" rx="4" fill="#5f8fcf" stroke="{INK}" stroke-width="2"/>' + text(-40, y + 176, "USB to computer", 14, extra='font-weight="700"')
+
+
+def chip(c, label="L293D"):
+    x0, x1 = col(c) - 9, col(c + 7) + 9
+    legs = "".join(f'<rect x="{col(c+i)-3}" y="{y}" width="6" height="12" fill="#b9c0cb"/>' for i in range(8) for y in (166, 219))
+    return (legs + f'<rect x="{x0}" y="177" width="{x1-x0}" height="43" rx="3" fill="#2b2f36" stroke="#000"/><path d="M{x0} 189a10 10 0 0 1 0 20z" fill="#ffc928"/>'
+            + text((x0 + x1) / 2 + 4, 203, label, 14, "#fff", extra='font-weight="700"') + text(col(c) + 9, 216, "1", 10, "#ffc928") + text(col(c + 7), 216, "8", 10, "#fff") + text(col(c) + 9, 188, "16", 10, "#fff") + text(col(c + 7), 188, "9", 10, "#fff"))
+
+
+def motor():
+    x, y = MOTOR
+    return (f'<rect x="{x}" y="{y}" width="70" height="60" rx="8" fill="#b9c0cb" stroke="{INK}" stroke-width="2"/>' + text(x + 36, y + 35, "motor", 13)
+            + f'<rect x="{x+70}" y="{y+26}" width="26" height="7" fill="#8d95a3" stroke="{INK}"/>')
+
+
+def fan():
+    x, y = MOTOR[0] + 100, MOTOR[1] + 30
+    blades = "".join(f'<ellipse cy="-24" rx="12" ry="23" transform="rotate({a})"/>' for a in (0, 120, 240))
+    return f'<g transform="translate({x} {y})"><circle r="50" fill="#ffc928" opacity=".14"/><g class="fan" fill="#ffc928" stroke="{INK}" stroke-width="2">{blades}<circle r="9" fill="#f08a24"/></g></g>'
+
+
+def wire(w):
+    (ax, ay), (bx, by) = spot(w["from"]), spot(w["to"])
+    c, short = COLORS[w["color"]], abs(ay - by) < 90 and abs(ax - bx) < 60
+    if short:                       # a small hop, bowed sideways so it can be seen
+        k = w.get("bow", 16)
+        d, mid = f"M{ax:.0f} {ay}C{ax+k:.0f} {ay} {bx+k:.0f} {by} {bx:.0f} {by}", ((ax + bx) / 2 + k * .75, (ay + by) / 2)
+    elif w["to"].startswith("motor."):
+        d = f"M{ax:.0f} {ay}C{ax:.0f} {by-60:.0f} {bx-90:.0f} {by:.0f} {bx:.0f} {by:.0f}"
+        mid = tuple(.125 * p + .375 * q + .375 * r + .125 * s for p, q, r, s in ((ax, ax, bx - 90, bx), (ay, by - 60, by, by)))
+    else:
+        my = (ay + by) / 2
+        d, mid = f"M{ax:.0f} {ay:.0f}C{ax:.0f} {my:.0f} {bx:.0f} {my:.0f} {bx:.0f} {by:.0f}", ((ax + bx) / 2, my)
+    if "t" in w:                    # slide the badge along the wire: 0 is the first end, 1 the other
+        n, t = [float(v) for v in d[1:].replace("C", " ").split()], w["t"]
+        mid = tuple((1-t)**3*n[i] + 3*(1-t)**2*t*n[i+2] + 3*(1-t)*t*t*n[i+4] + t**3*n[i+6] for i in (0, 1))
+    ends = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5.5" fill="{c}" stroke="#fff" stroke-width="1.5"/>' for x, y in ((ax, ay), (bx, by)))
+    s = f'<path d="{d}" class="edge" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="{d}" class="run" pathLength="1" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round"/>' + ends
+    return s, mid
+
+
+def label(name):
+    (x, y), on_uno = spot(name), name.startswith("uno.")
+    if name[0] in "^+-" or name.startswith("motor."): return ""
+    s = name[4:].split(".")[0] if on_uno else name[1:]
+    w, y = (32 if s == "GND" else 14 if len(s) == 1 else 19), y + (25 if on_uno else 20 if name[0] == "j" else -20)
+    return f'<rect x="{x-w/2:.1f}" y="{y-10:.1f}" width="{w}" height="20" rx="4" fill="#ffc928" stroke="{INK}"/>' + text(x, y + 5, s, 13, extra='font-weight="700"')
+
+
+def ring(x, y, w, h):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="#d92b21" stroke-width="5" stroke-dasharray="12 8"/>'
+
+
+def draw(pieces, steps):
+    out, badges = [], []
+    order = {s: n for n, s in enumerate(steps)}
+    for p in pieces:
+        kind, mid = p["kind"], p.get("at")
+        if kind == "wire": s, mid = wire(p)
+        elif kind == "chip": s = chip(p["col"])
+        elif kind == "ring": s = ring(*p["box"])
+        elif kind == "fan": s = fan()
+        else: s = dict(board=base, uno=uno, power=power, plug=plug, usb=usb, motor=motor)[kind]()
+        tag = f'data-from="{order[p["step"]]}" data-until="{order[p["until"]] if "until" in p else 99}"'
+        out.append(f'<g class="piece" {tag}>{s}</g>')
+        if p.get("n"):
+            x, y = mid
+            if kind == "wire":      # name both ends, so nobody has to count holes
+                badges += [f'<g class="badge" data-at="{order[p["step"]]}">{label(p[e])}</g>' for e in ("from", "to")]
+            badges.append(f'<g class="badge" data-at="{order[p["step"]]}"><circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="#ffc928" stroke="{INK}" stroke-width="2.5"/>' + text(x, y + 6, str(p["n"]), 16, extra='font-weight="700"') + "</g>")
+    return f'<svg class="build" xmlns="http://www.w3.org/2000/svg" viewBox="-210 0 1070 800" role="img" aria-label="Picture of the build so far">{"".join(out + badges)}</svg>'

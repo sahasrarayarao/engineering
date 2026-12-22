@@ -1,4 +1,4 @@
-"""Compiles the sample code of every component for the UNO. GitHub runs this after each change (.github/workflows/samples.yml).
+"""Compiles the sample code of every component and step-by-step guide for the UNO. GitHub runs this after each change (.github/workflows/samples.yml).
 
 python tools/sketches.py out        writes one sketch folder for each sample into out/
 python tools/sketches.py out build  also compiles them, which needs arduino-cli
@@ -14,6 +14,10 @@ for block in re.split(r"^= ", (ROOT / "src/components.txt").read_text(encoding="
         (OUT / name).mkdir(parents=True, exist_ok=True)
         (OUT / name / f"{name}.ino").write_text(code, encoding="utf-8", newline="\n")
         names.append(name)
+for f in sorted((ROOT / "src/guides").glob("*.ino")):
+    (OUT / f.stem).mkdir(parents=True, exist_ok=True)
+    (OUT / f.name.replace(".ino", "") / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    names.append(f.stem)
 print(len(names), "sketches")
 
 if sys.argv[2:] == ["build"]:

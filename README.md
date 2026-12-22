@@ -25,6 +25,16 @@ Then run `python build.py` and commit. To add an idea, put it at the end of `src
 
 The share kit is at `projects/<id>-share.html`.
 
+## Step-by-step guides
+
+`projects/spin-a-fan.html` shows one step at a time, with a before and after picture. Visitors' ticks stay in their browser. Sahasra's go to the sheet, with her photos and videos. To switch that on, follow `backend/SETUP.md`.
+
+To make another one:
+1. Get the words of a video: `python tools/transcript.py <YouTube link>`.
+2. Copy `src/guides/motor.json` to a new file. `id` must be an idea in `src/ideas.txt`. `board` lists what to draw and in which step it appears (see `tools/breadboard.py`). Put the code beside it as `.ino`.
+3. Add one row for each step to the **Steps** tab of the sheet, with the same ids.
+4. Run `python build.py`. GitHub compiles the code for the UNO after a push.
+
 ## Components and wiring pictures
 
 - `src/components.txt` holds one entry for each part. Run `python build.py` after a change.
