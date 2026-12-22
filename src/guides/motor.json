@@ -81,7 +81,8 @@
       "stuck": ["This is the wire people forget most often. If the fan does nothing later, look here first."]
     },
     {
-      "id": "signals", "title": "Give the orders: 3 wires to the UNO", "view": [380, 270, 270, 275],
+      "id": "signals",
+      "photos": [["2026-12-22/uno-pins.jpg", "Close-up of the UNO with a black wire in GND, blue in 5, gray in 4 and orange in 3", "The UNO end: black in GND, blue in 5, gray in 4, orange in 3. Your colors can be different."], ["2026-12-22/chip-from-the-side.jpg", "The chip on the breadboard from the side, with all its wires on the near side", "Sahasra started her chip at number 27, so her numbers are 7 higher than ours. That works too."]], "title": "Give the orders: 3 wires to the UNO", "view": [380, 270, 270, 275],
       "do": ["Orange wire: <b>a20</b> to UNO pin <b>5</b>. This one is <b>speed</b>.", "Green wire: <b>a21</b> to UNO pin <b>4</b>. This one is <b>one way</b>.", "Blue wire: <b>a26</b> to UNO pin <b>3</b>. This one is <b>the other way</b>."],
       "check": "20 goes to 5, 21 goes to 4, and 26 goes to 3. Any wire colors are fine.",
       "why": "Pins 4 and 3 are like the left and right arrows on a game controller. Pin 5 is how hard you press.",
@@ -98,7 +99,8 @@
       "stuck": ["Wires too soft to push in? Ask an adult to help twist them tightly, or join each one to a jumper wire."]
     },
     {
-      "id": "check", "title": "Be the detective", "bench": true,
+      "id": "check",
+      "photos": [["2026-12-22/whole-build.jpg", "The whole build from above: power module, chip, UNO, motor and yellow fan", "Be a detective: in this photo one wire from step 5 is still missing."], ["2026-12-22/chip-from-above.jpg", "The chip and its wires from above, with no wire on the far side of the chip", "Here is the clue. The far side of the chip has no wire yet. It needs the red one from row j."]], "title": "Be the detective", "bench": true,
       "do": ["Put your finger on each wire and follow it from end to end. Compare it with the list.", "Look at each red wire: it must never touch a blue line.", "Want practice? Wire it on the screen first with <b>Wire it yourself</b> below."],
       "wires": true,
       "check": "All 9 lines in the list match your board.",
@@ -106,7 +108,8 @@
       "learn": ["ideas/motor.html", "The schematic of this circuit"]
     },
     {
-      "id": "upload", "title": "Send the code to the UNO", "view": [-210, 380, 860, 440],
+      "id": "upload",
+      "photos": [["2026-12-22/first-code.jpg", "The first program on the screen, which only uses pin 3", "Sahasra's first try. It only uses pin 3, so the chip's on switch, pin 5, never turns on. Use the code above."]], "title": "Send the code to the UNO", "view": [-210, 380, 860, 440],
       "do": ["Connect the UNO to the computer with the <b>USB cable</b>. Leave the 9 V adapter unplugged.", "Open the <b>Arduino IDE</b>. Choose <b>File, New Sketch</b>, delete everything in it, and paste this code.", "Pick <b>Arduino UNO</b> in the box at the top, then press the <b>arrow button</b> to upload."],
       "code": "fan-both-ways",
       "check": "The IDE says <b>Done uploading</b>. The motor isn't moving yet, and that's right: it has no power.",

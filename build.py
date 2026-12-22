@@ -453,6 +453,17 @@ document.getElementById("copy").onclick = async () => {{
 # Step-by-step guides: one step at a time, with Sahasra's progress kept in the Google Sheet (see backend/SETUP.md)
 
 
+def photos(s):
+    """Sahasra's own photos for a step. Each entry in the guide is [file in projects/, what it shows, caption]."""
+    if not s.get("photos"): return ""
+    from PIL import Image
+    out = ""
+    for f, alt, words in s["photos"]:
+        w, h = Image.open(ROOT / "projects" / f).size
+        out += f'<figure><a href="{f}"><img src="{f}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}"></a><figcaption>{esc(words)}</figcaption></figure>'
+    return f'<h3>From Sahasra\'s table</h3><div class="proof">{out}</div>'
+
+
 def guide(g):
     ids = [s["id"] for s in g["steps"]]
     assert len(set(ids)) == len(ids), f"{g['id']}: two steps share an id"
@@ -481,7 +492,8 @@ def guide(g):
 <div class="side">{show}<ol class="do">{"".join(f"<li>{d}</li>" for d in s["do"])}</ol></div>
 {code}{wires}{lab}
 <p class="goal"><b>Done when:</b> {s["check"]}</p>
-{'<div class="own" data-own></div>'}
+{photos(s)}
+<div class="own" data-own></div>
 <div class="more">
 {f'<details><summary>It is not working</summary><ul>{"".join(f"<li>{x}</li>" for x in s["stuck"])}</ul></details>' if s.get("stuck") else ""}
 <details><summary>Why do we do this?</summary><p>{s["why"]}</p>{f'<div class="lab model" data-model="{s["model"]}"></div>' if s.get("model") else ""}<p><a href="../{s["learn"][0]}">{esc(s["learn"][1])}</a></p></details>
