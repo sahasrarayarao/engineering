@@ -19,16 +19,17 @@ const own = !!key, MINE = `guide-${ID}${own ? "-sahasra" : ""}`, WAIT = `guide-$
 let done = read(MINE, {}), waiting = own ? read(WAIT, {}) : {}, files = [];
 
 /* ---------- the picture ---------- */
-const svg = $("#drawing svg"), whole = svg.getAttribute("viewBox"), pieces = $$(".piece", svg), badges = $$(".badge", svg), fan = $(".fan", svg);
+const svg = $("#drawing svg"), whole = svg.getAttribute("viewBox"), pieces = $$(".piece", svg), badges = $$(".badge", svg), targets = $$(".target", svg), fan = $(".fan", svg);
 $("#drawing").remove();
 let timer, spin;
 function paint(n, after) {
   pieces.forEach(p => {
-    const from = +p.dataset.from, on = from <= n && +p.dataset.until > n, fresh = from === n;
+    const from = +p.dataset.from, until = +p.dataset.until, on = from <= n && (until > n || (until === n && !after && "swap" in p.dataset)), fresh = from === n;
     p.style.display = on && (after || !fresh) ? "" : "none";
     p.classList.toggle("fresh", fresh && after);
   });
   badges.forEach(b => b.style.display = after && +b.dataset.at === n ? "" : "none");
+  targets.forEach(b => b.style.display = +b.dataset.at === n ? "" : "none");   // where to aim, before and after
 }
 function stage(n) {
   clearTimeout(timer); cancelAnimationFrame(spin); fan.style.transform = "";

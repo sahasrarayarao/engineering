@@ -464,6 +464,28 @@ def photos(s):
     return f'<h3>From Sahasra\'s table</h3><div class="proof">{out}</div>'
 
 
+def ends(g):
+    """Turns each {"wire": "speed"} in a guide's steps into two steps, one for each end: one end, one hole, one step."""
+    wires, out = {w["id"]: w for w in g["board"] if w["kind"] == "wire"}, []
+    where = lambda h: "hole " + h if h[0] in "abcdefghij" else hole(h).replace("UNO ", "") + (" on the UNO" if h.startswith("uno.") else "")
+    the = lambda h: "" if h.startswith("uno.") or h[0] in "abcdefghij" else "the "
+    def find(h):
+        if h.startswith("uno.GND"): return "Look for <b>GND</b> next to pin 13. Don't use AREF, which is right beside it."
+        if h.startswith("uno."): return f"Look for the number <b>{h[4:]}</b> printed on the UNO." + (" It has a wavy line in front: <b>~" + h[4:] + "</b>." if h[4:] in "35" else "")
+        if h[0] in "+-": return f"Any hole in this line works. In the picture we use the one below number {h[1:]}."
+        return f"Find number <b>{h[1:]}</b>. Then find <b>row {h[0]}</b>, the row {'nearest to you' if h[0] == 'a' else 'farthest from you, on the other side of the chip'}."
+    for s in g["steps"]:
+        if "wire" not in s: out.append(s); continue
+        w = wires[s["wire"]]; name = w["name"]; Name = name[0].upper() + name[1:]; a, b = w["from"], w["to"]
+        both = {k: s[k] for k in ("why", "learn", "clip") if k in s}
+        if not a.startswith("motor."):
+            out.append(dict(id=w["id"] + "-1", title=f"{Name}: {where(a)}", view=breadboard.frame(w, 1), do=[f"Take the <b>{name}</b>. Push <b>one end</b> into {the(a)}<b>{where(a)}</b>.", find(a)],
+                            check=f"One end is in {the(a)}{where(a)}. The other end is still loose.", **both, **s.get("first", {})))
+        out.append(dict(id=w["id"] + "-2", title=f"{Name}: {where(b)}", view=breadboard.frame(w, 2), do=[(f"Push the <b>{name}</b>" if a.startswith("motor.") else f"Take the <b>loose end</b> of the {name}. Push it") + f" into {the(b)}<b>{where(b)}</b>.", find(b)],
+                        check=f"The {name} is in {where(b)}." if a.startswith("motor.") else f"The {name} goes from {the(a)}{where(a)} to {the(b)}{where(b)}.", **both, **s.get("second", {})))
+    return {**g, "steps": out}
+
+
 def which_red_line():
     """The big picture for the one wire people put in the wrong red line, and Sahasra's own photo of it."""
     f = "2026-12-22/far-side-wire.jpg"
@@ -478,6 +500,7 @@ def which_red_line():
 
 
 def guide(g):
+    g = ends(g)
     ids = [s["id"] for s in g["steps"]]
     assert len(set(ids)) == len(ids), f"{g['id']}: two steps share an id"
     idea = next(i for i in ideas if i["id"] == g["id"])
@@ -532,7 +555,7 @@ def guide(g):
 
 def hole(name):
     if name.startswith("uno."): return "UNO " + ("GND" if "GND" in name else "pin " + name[4:])
-    if name.startswith("motor."): return "the motor's " + ("red wire" if name.endswith("red") else "other wire")
+    if name.startswith("motor."): return "the motor's " + ("red wire" if name.endswith("red") else "black wire")
     if name.startswith("^"): return ("red" if "+" in name else "blue") + " line farthest from the UNO"
     return ("red" if name[0] == "+" else "blue") + " line nearest the UNO" if name[0] in "+-" else name
 

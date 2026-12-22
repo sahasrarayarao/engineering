@@ -2,7 +2,9 @@
 
 The board matches the kit's: number 1 on the left, row a at the bottom, rails "- +" at the top and "- +" at the bottom.
 A guide (src/guides/*.json) lists what to draw under "board":
-  {"kind": "wire", "from": "a20", "to": "uno.5", "color": "orange", "step": "signals", "n": 1}
+  {"kind": "wire", "id": "speed", "name": "blue wire", "from": "a27", "to": "uno.5", "color": "blue", "loose": [560, 440]}
+Each end of a wire is its own step: "speed-1" puts the first end in "from", and "speed-2" puts the other end in "to".
+Until then the other end lies at "loose". A motor wire has only step 2, because its first end is already joined.
 Holes are row + number. "-23" and "+28" are holes in the bottom rails, "^+20" is one in the top rails.
 A wire that must go around something has "via": two bend points.
 "step" is where the piece first appears. "until" is the first step where it is gone again. "n" is the number on its badge.
@@ -106,9 +108,8 @@ def wire(w):
     elif short:                     # a small hop, bowed sideways so it can be seen
         k = w.get("bow", 16)
         d, mid = f"M{ax:.0f} {ay}C{ax+k:.0f} {ay} {bx+k:.0f} {by} {bx:.0f} {by}", ((ax + bx) / 2 + k * .75, (ay + by) / 2)
-    elif w["to"].startswith("motor."):
-        d = f"M{ax:.0f} {ay}C{ax:.0f} {by-60:.0f} {bx-90:.0f} {by:.0f} {bx:.0f} {by:.0f}"
-        mid = tuple(.125 * p + .375 * q + .375 * r + .125 * s for p, q, r, s in ((ax, ax, bx - 90, bx), (ay, by - 60, by, by)))
+    elif w["from"].startswith("motor."):
+        d, mid = f"M{ax:.0f} {ay}C{ax-90:.0f} {ay:.0f} {bx:.0f} {ay-60:.0f} {bx:.0f} {by:.0f}", None
     else:
         my = (ay + by) / 2
         d, mid = f"M{ax:.0f} {ay:.0f}C{ax:.0f} {my:.0f} {bx:.0f} {my:.0f} {bx:.0f} {by:.0f}", ((ax + bx) / 2, my)
@@ -118,6 +119,64 @@ def wire(w):
     ends = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5.5" fill="{c}" stroke="#fff" stroke-width="1.5"/>' for x, y in ((ax, ay), (bx, by)))
     s = f'<path d="{d}" class="edge" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="{d}" class="run" pathLength="1" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round"/>' + ends
     return s, mid
+
+
+def short(name):
+    """What to call a hole on the big tag."""
+    if name.startswith("uno."): return "GND" if "GND" in name else "pin " + name[4:]
+    return ("red line" if "+" in name else "blue line") if name[0] in "^+-" else name
+
+
+def loose(w):
+    """A wire with only its first end in place. The other end lies on the table."""
+    (ax, ay), (bx, by) = spot(w["from"]), w["loose"]
+    c, up = COLORS[w["color"]], -1 if by < ay else 1
+    d = f"M{ax:.0f} {ay:.0f}C{ax:.0f} {ay + up * 50:.0f} {bx} {by - up * 70} {bx} {by}"
+    return (f'<path d="{d}" class="edge" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="{d}" class="run" pathLength="1" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
+            f'<circle cx="{ax:.0f}" cy="{ay:.0f}" r="5.5" fill="{c}" stroke="#fff" stroke-width="1.5"/>'
+            f'<path d="M{bx} {by}v{up * 38}" stroke="#8d95a3" stroke-width="3.5"/><rect x="{bx - 6}" y="{by if up > 0 else by - 26}" width="12" height="26" rx="2" fill="#22262d" stroke="#fff"/>')
+
+
+def box(points, pad, least=(360, 280)):
+    """A picture frame that holds all the points."""
+    xs, ys = zip(*points)
+    w, h = max(max(xs) - min(xs) + 2 * pad, least[0]), max(max(ys) - min(ys) + 2 * pad, least[1])
+    return [round((min(xs) + max(xs) - w) / 2), round((min(ys) + max(ys) - h) / 2), round(w), round(h)]
+
+
+def frame(w, end):
+    a, b = spot(w["from"]), spot(w["to"])
+    if end == 2 and w["to"].startswith("uno."): return [round(b[0]) - 140, round(b[1]) - 105, 260, 190]     # pins are tiny, so go close
+    if end == 1: return box([a, w["loose"]], 90)
+    return box([a, b] + ([w["loose"]] if w["from"].startswith("motor.") else []) + [(q[0] + 40, q[1]) for q in w.get("via", [])[1:]] + ([(b[0] + 135, b[1])] if w["to"][0] in "+-" else []), 95)
+
+
+def target(name, view):
+    """Shows exactly one hole: its number, its row or line, a ring around it and a big arrow with its name."""
+    (x, y), on_uno, rail = spot(name), name.startswith("uno."), name[0] in "^+-"
+    s, tag = "", lambda cx, cy, words, w, h=22, size=15: f'<rect x="{cx - w / 2:.0f}" y="{cy - h / 2:.0f}" width="{w}" height="{h}" rx="5" fill="#ffc928" stroke="{INK}" stroke-width="1.5"/>' + text(cx, cy + size * .36, words, size, extra='font-weight="700"')
+    left = max(view[0], 26)
+    if rail:
+        s += f'<rect x="52" y="{y - 9}" width="724" height="18" fill="{"#d92b21" if "+" in name else "#1f5fa8"}" opacity=".25"/>'
+    elif on_uno:
+        pin = short(name).replace("pin ", "")
+        s += tag(x, y + 31, ("~" if pin in "35" else "") + pin, 34 if pin == "GND" else 22, 18, 13)
+    else:
+        top = y < 200
+        s += f'<rect x="{x - 9}" y="{80 if top else 216}" width="18" height="100" rx="4" fill="#ffc928" opacity=".5"/><rect x="{left}" y="{y - 9}" width="{772 - left}" height="18" fill="#ffc928" opacity=".32"/>'
+        s += tag(x, 72 if top else 328, name[1:], 28) + tag(left + 34, y, "row " + name[0], 56)
+    dx, dy = (-62, -50) if on_uno else (72, 58) if name[0] == "j" or (rail and x > 400) else (-72, -58)
+    if name.startswith("uno.GND"): dx = -dx
+    k = 17 / (dx * dx + dy * dy) ** .5
+    hx, hy, words = x + dx * k, y + dy * k, short(name)
+    a = __import__("math").degrees(__import__("math").atan2(-dy, -dx))
+    s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="12" fill="none" stroke="#fff" stroke-width="7"/><circle class="aim" cx="{x:.0f}" cy="{y:.0f}" r="12" fill="none" stroke="#d92b21" stroke-width="4"/>'
+    for c, w in (("#fff", 13), ("#d92b21", 7)):
+        s += f'<path d="M{x + dx:.0f} {y + dy:.0f}L{x + dx * k * 1.7:.0f} {y + dy * k * 1.7:.0f}" stroke="{c}" stroke-width="{w}"/>'
+    s += f'<path d="M0 0l-19-11v22z" transform="translate({hx:.1f} {hy:.1f}) rotate({a:.1f})" fill="#d92b21" stroke="#fff" stroke-width="1.5"/>'
+    w = 22 + 12.5 * len(words)
+    cx = x + dx + (w / 2 - 14) * (1 if dx > 0 else -1)
+    return s + f'<rect x="{cx - w / 2:.0f}" y="{y + dy - 18:.0f}" width="{w:.0f}" height="36" rx="9" fill="#d92b21" stroke="#fff" stroke-width="2.5"/>' + text(cx, y + dy + 8, words, 22, "#fff", extra='font-weight="700"')
 
 
 def label(name):
@@ -136,6 +195,13 @@ def draw(pieces, steps):
     out, badges = [], []
     order = {s: n for n, s in enumerate(steps)}
     for p in pieces:
+        if "loose" in p:            # one end at a time
+            two = order[p["id"] + "-2"]
+            one = order[p["id"] + "-1"] if p["id"] + "-1" in order else order["motor-place"]
+            out.append(f'<g class="piece" data-from="{one}" data-until="{two}" data-swap>{loose(p)}</g><g class="piece" data-from="{two}" data-until="99">{wire(p)[0]}</g>')
+            if p["id"] + "-1" in order: badges.append(f'<g class="target" data-at="{one}">{target(p["from"], frame(p, 1))}</g>')
+            badges.append(f'<g class="target" data-at="{two}">{target(p["to"], frame(p, 2))}</g>')
+            continue
         kind, mid = p["kind"], p.get("at")
         if kind == "wire": s, mid = wire(p)
         elif kind == "chip": s = chip(p["col"])
