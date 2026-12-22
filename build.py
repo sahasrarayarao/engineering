@@ -464,6 +464,19 @@ def photos(s):
     return f'<h3>From Sahasra\'s table</h3><div class="proof">{out}</div>'
 
 
+def which_red_line():
+    """The big picture for the one wire people put in the wrong red line, and Sahasra's own photo of it."""
+    f = "2026-12-22/far-side-wire.jpg"
+    spot = lambda x, y, c: f'<circle cx="{x}" cy="{y}" r="42" fill="none" stroke="#fff" stroke-width="15"/><circle cx="{x}" cy="{y}" r="42" fill="none" stroke="{c}" stroke-width="9"/>'
+    note = lambda x, y, w, s, c: f'<rect x="{x}" y="{y}" width="{w}" height="64" rx="12" fill="{c}" stroke="#fff" stroke-width="4"/><text x="{x + w / 2}" y="{y + 45}" text-anchor="middle" font-size="38" font-weight="700" fill="#fff">{s}</text>'
+    return f'''<h3 class="which">Which red line?</h3>
+<p>There are two red lines. Use the one <b>nearest the UNO</b>. Only this wire is drawn here, so it's easy to see.</p>
+{breadboard.which_red_line()}
+<h3>Already in the wrong line?</h3>
+<ol><li>Switch the module off.</li><li>Pull out only the end in the far red line.</li><li>Push that end into the red line nearest the UNO. The other end stays in <b>j27</b>.</li></ol>
+<figure class="marked"><svg viewBox="0 0 1480 740" role="img" aria-label="Sahasra's board. One end of the red wire is in the far red line and has to move. The other end is in j27 and stays."><image href="{f}" width="1480" height="740"/>{spot(952, 226, "#d92b21")}{spot(1010, 328, "#1c8f4d")}<path d="M915 262C850 350 820 480 820 610" fill="none" stroke="#fff" stroke-width="22"/><path d="M790 596h60l-30 48z" fill="#d92b21" stroke="#fff" stroke-width="8"/><path d="M915 262C850 350 820 480 820 612" fill="none" stroke="#d92b21" stroke-width="12"/>{note(770, 60, 330, "Move this end", "#d92b21")}{note(1072, 300, 390, "This end stays: j27", "#1c8f4d")}{note(560, 654, 520, "to the red line on this side", "#d92b21")}</svg><figcaption>Sahasra's board. The other red line is at the bottom, just outside the photo.</figcaption></figure>'''
+
+
 def guide(g):
     ids = [s["id"] for s in g["steps"]]
     assert len(set(ids)) == len(ids), f"{g['id']}: two steps share an id"
@@ -490,7 +503,7 @@ def guide(g):
 <h2 id="t-{s["id"]}" tabindex="-1"><span class="num">{n}</span> <span class="hl">{esc(s["title"])}</span></h2>
 {f'<p class="safe">{s["warn"]}</p>' if s.get("warn") else ""}
 <div class="side">{show}<ol class="do">{"".join(f"<li>{d}</li>" for d in s["do"])}</ol></div>
-{code}{wires}{lab}
+{code}{wires}{lab}{which_red_line() if s.get("figure") == "which-red-line" else ""}
 <p class="goal"><b>Done when:</b> {s["check"]}</p>
 {photos(s)}
 <div class="own" data-own></div>
@@ -520,8 +533,8 @@ def guide(g):
 def hole(name):
     if name.startswith("uno."): return "UNO " + ("GND" if "GND" in name else "pin " + name[4:])
     if name.startswith("motor."): return "the motor's " + ("red wire" if name.endswith("red") else "other wire")
-    if name.startswith("^"): return ("red" if "+" in name else "blue") + " line, top"
-    return ("red" if name[0] == "+" else "blue") + " line, bottom" if name[0] in "+-" else name
+    if name.startswith("^"): return ("red" if "+" in name else "blue") + " line farthest from the UNO"
+    return ("red" if name[0] == "+" else "blue") + " line nearest the UNO" if name[0] in "+-" else name
 
 
 for g in guides:

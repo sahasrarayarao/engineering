@@ -224,3 +224,8 @@ pre{overflow-x:auto;padding:1rem 1.2rem;margin:0 0 1.1rem;background:var(--ink);
 .shots figcaption{font-size:1rem;margin:.4rem 0}
 #drawing{margin:1.5rem 0}
 @media(max-width:760px){.side{grid-template-columns:1fr}.trail{position:static}.trail a{width:2rem;height:2rem;font-size:1rem}.trail ol{gap:.25rem}.guide h2{gap:.6rem}.num{width:2.6rem;height:2.6rem}}
+.guide .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 12px 0 24px; }
+.guide .pair figure, .guide .marked { margin: 0; }
+.guide .pair svg, .guide .marked svg { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
+.guide .pair figcaption { font-size: 1.1rem; margin-top: 6px; }
+.guide .which { margin-top: 32px; }

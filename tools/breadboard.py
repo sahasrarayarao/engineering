@@ -4,6 +4,7 @@ The board matches the kit's: number 1 on the left, row a at the bottom, rails "-
 A guide (src/guides/*.json) lists what to draw under "board":
   {"kind": "wire", "from": "a20", "to": "uno.5", "color": "orange", "step": "signals", "n": 1}
 Holes are row + number. "-23" and "+28" are holes in the bottom rails, "^+20" is one in the top rails.
+A wire that must go around something has "via": two bend points.
 "step" is where the piece first appears. "until" is the first step where it is gone again. "n" is the number on its badge.
 """
 import html
@@ -11,9 +12,9 @@ import picture
 
 P, ROWS = 20, {r: y for r, y in zip("jihgfedcba", (90, 110, 130, 150, 170, 226, 246, 266, 286, 306))}
 RAILS = {"^-": 30, "^+": 50, "-": 346, "+": 366}
-UNO, MOTOR = (170, 486), (690, 540)
+UNO, MOTOR = (170, 486), (770, 540)
 INK = "#15264b"
-COLORS = dict(red="#d92b21", black="#22262d", orange="#e8731a", green="#1c8f4d", blue="#2f6fe0", yellow="#d9a400")
+COLORS = dict(red="#d92b21", black="#22262d", orange="#e8731a", green="#1c8f4d", blue="#2f6fe0", yellow="#d9a400", gray="#7d8696")
 esc = html.escape
 col = lambda c: 40 + int(c) * P
 _uno = picture.make("uno")
@@ -99,7 +100,10 @@ def fan():
 def wire(w):
     (ax, ay), (bx, by) = spot(w["from"]), spot(w["to"])
     c, short = COLORS[w["color"]], abs(ay - by) < 90 and abs(ax - bx) < 60
-    if short:                       # a small hop, bowed sideways so it can be seen
+    if "via" in w:                  # two bend points, to go around something
+        (px, py), (qx, qy) = w["via"]
+        d, mid = f"M{ax:.0f} {ay}C{px} {py} {qx} {qy} {bx:.0f} {by}", (px, py)
+    elif short:                     # a small hop, bowed sideways so it can be seen
         k = w.get("bow", 16)
         d, mid = f"M{ax:.0f} {ay}C{ax+k:.0f} {ay} {bx+k:.0f} {by} {bx:.0f} {by}", ((ax + bx) / 2 + k * .75, (ay + by) / 2)
     elif w["to"].startswith("motor."):
@@ -145,4 +149,23 @@ def draw(pieces, steps):
             if kind == "wire":      # name both ends, so nobody has to count holes
                 badges += [f'<g class="badge" data-at="{order[p["step"]]}">{label(p[e])}</g>' for e in ("from", "to")]
             badges.append(f'<g class="badge" data-at="{order[p["step"]]}"><circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="#ffc928" stroke="{INK}" stroke-width="2.5"/>' + text(x, y + 6, str(p["n"]), 16, extra='font-weight="700"') + "</g>")
-    return f'<svg class="build" xmlns="http://www.w3.org/2000/svg" viewBox="-210 0 1070 800" role="img" aria-label="Picture of the build so far">{"".join(out + badges)}</svg>'
+    return f'<svg class="build" xmlns="http://www.w3.org/2000/svg" viewBox="-210 0 1140 800" role="img" aria-label="Picture of the build so far">{"".join(out + badges)}</svg>'
+
+
+def which_red_line():
+    """Two big pictures of one wire: the wrong red line, then the right one. Other wires are left out so it is easy to see."""
+    def panel(good):
+        c = "#1c8f4d" if good else "#d92b21"
+        end = "+22" if good else "^+22"
+        w = dict(color="red", to=end, **{"from": "j27"}, **(dict(via=[[440, 90], [480, 170]]) if good else dict(via=[[560, 76], [510, 100]])))
+        x, y = spot(end)
+        tag = lambda x, y, s, w, f="#ffc928", ink=INK: f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="8" fill="{f}" stroke="{INK}" stroke-width="2"/>' + text(x + w / 2, y + 21, s, 17, ink, extra='font-weight="700"')
+        mark = (f'<circle cx="{x}" cy="{y}" r="17" fill="none" stroke="{c}" stroke-width="5"/><circle cx="{x-42}" cy="{y}" r="17" fill="{c}"/>'
+                + (f'<path d="M{x-50} {y}l6 7 11-14" fill="none" stroke="#fff" stroke-width="4.5"/>' if good else f'<path d="M{x-49} {y-7}l14 14m0-14l-14 14" stroke="#fff" stroke-width="4.5"/>'))
+        glow = f'<path d="M52 {377 if good else 61}H776" stroke="{c}" stroke-width="12" opacity=".28"/>'
+        words = "Right: the red line nearest the UNO" if good else "Wrong: the far red line"
+        return (f'<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="372 -46 396 494" role="img" aria-label="{words}. The other end of the wire is in j27."><g>{base()}</g>'
+                + glow + chip(27) + wire(w)[0] + mark + f'<circle cx="{col(27)}" cy="90" r="17" fill="none" stroke="#1c8f4d" stroke-width="5"/>' + tag(606, 75, "j27: stays here", 146)
+                + text(570, -18, "Far side", 18, extra='font-weight="700"') + tag(440, 402, "UNO is on this side", 260, "#2f6fe0", "#fff")
+                + f'</svg><figcaption><b style="color:{c}">{"✓" if good else "✗"} {words}</b></figcaption></figure>')
+    return f'<div class="pair">{panel(False)}{panel(True)}</div>'

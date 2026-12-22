@@ -11,97 +11,173 @@
     {"kind": "ring", "step": "power", "until": "test-power", "box": [58, 62, 76, 70]},
     {"kind": "ring", "step": "power", "until": "test-power", "box": [58, 264, 76, 70], "n": 3, "at": [58, 334]},
     {"kind": "plug", "step": "test-power", "until": "chip"},
-    {"kind": "chip", "step": "chip", "col": 20},
-    {"kind": "ring", "step": "chip", "until": "chip-power", "box": [416, 172, 32, 54], "n": 1, "at": [412, 172]},
-    {"kind": "wire", "step": "chip-power", "from": "j20", "to": "^+20", "color": "red", "n": 1},
-    {"kind": "wire", "step": "chip-power", "from": "a27", "to": "+27", "color": "red", "n": 2},
+    {"kind": "chip", "step": "chip", "col": 27},
+    {"kind": "ring", "step": "chip", "until": "chip-power", "box": [556, 172, 32, 54], "n": 1, "at": [552, 172]},
+    {"kind": "wire", "step": "chip-power", "from": "j27", "to": "+22", "color": "red", "n": 1, "via": [[440, 90], [480, 170]], "t": 0.6},
+    {"kind": "wire", "step": "chip-power", "from": "a34", "to": "+34", "color": "red", "n": 2},
     {"kind": "uno", "step": "ground"},
-    {"kind": "wire", "step": "ground", "from": "a23", "to": "-23", "color": "black", "n": 1, "bow": 14},
+    {"kind": "wire", "step": "ground", "from": "a30", "to": "-31", "color": "black", "n": 1, "bow": 14},
     {"kind": "wire", "step": "ground", "from": "-14", "to": "uno.GND.1", "color": "black", "n": 2},
-    {"kind": "wire", "step": "signals", "from": "a20", "to": "uno.5", "color": "orange", "n": 1, "t": 0.42},
-    {"kind": "wire", "step": "signals", "from": "a21", "to": "uno.4", "color": "green", "n": 2, "t": 0.58},
-    {"kind": "wire", "step": "signals", "from": "a26", "to": "uno.3", "color": "blue", "n": 3, "t": 0.42},
+    {"kind": "wire", "step": "signals", "from": "a27", "to": "uno.5", "color": "blue", "n": 1, "t": 0.42},
+    {"kind": "wire", "step": "signals", "from": "a28", "to": "uno.4", "color": "gray", "n": 2, "t": 0.58},
+    {"kind": "wire", "step": "signals", "from": "a33", "to": "uno.3", "color": "orange", "n": 3, "t": 0.42},
     {"kind": "motor", "step": "motor"},
-    {"kind": "wire", "step": "motor", "from": "a22", "to": "motor.red", "color": "red", "n": 1, "t": 0.7},
-    {"kind": "wire", "step": "motor", "from": "a25", "to": "motor.black", "color": "black", "n": 2, "t": 0.7},
+    {"kind": "wire", "step": "motor", "from": "a29", "to": "motor.red", "color": "red", "n": 1, "t": 0.7},
+    {"kind": "wire", "step": "motor", "from": "a32", "to": "motor.black", "color": "black", "n": 2, "t": 0.7},
     {"kind": "usb", "step": "upload"},
     {"kind": "fan", "step": "run"},
     {"kind": "plug", "step": "run"}
   ],
   "steps": [
     {
-      "id": "parts", "title": "Find your parts", "picture": "parts",
-      "do": ["Put these on a clear table. Tap each one when you find it.", "Look for the chip that says <b>L293D</b>. The kit has other black chips that look just like it, so read the tiny letters."],
-      "parts": [["uno", "UNO and USB cable"], ["breadboard", "Breadboard"], ["power-module", "Power supply module"], ["adapter", "9 V adapter"], ["l293d", "Chip that says L293D"], ["dc-motor", "Motor and fan blade"], ["jumper-wires", "7 jumper wires: 2 red, 2 black, 3 other colors"]],
+      "id": "parts",
+      "title": "Find your parts",
+      "picture": "parts",
+      "do": [
+        "Put these on a clear table. Tap each one when you find it.",
+        "Look for the chip that says <b>L293D</b>. The kit has other black chips that look just like it, so read the tiny letters."
+      ],
+      "parts": [
+        ["uno", "UNO and USB cable"],
+        ["breadboard", "Breadboard"],
+        ["power-module", "Power supply module"],
+        ["adapter", "9 V adapter"],
+        ["l293d", "Chip that says L293D"],
+        ["dc-motor", "Motor and fan blade"],
+        ["jumper-wires", "7 jumper wires: 2 red, 2 black, 3 other colors"]
+      ],
       "check": "All 7 things are on the table.",
       "why": "A fan motor is hungry. It needs much more electricity than the UNO can safely give. So you'll build a team: the UNO gives orders, the chip passes them on, and the power module does the feeding.",
-      "learn": ["concepts/motor-drivers.html", "Driving motors safely"], "clip": [53, "See the parts"]
+      "learn": ["concepts/motor-drivers.html", "Driving motors safely"],
+      "clip": [53, "See the parts"]
     },
     {
-      "id": "power", "title": "Push the power module on", "view": [-100, 0, 560, 400],
+      "id": "power",
+      "title": "Push the power module on",
+      "view": [-100, 0, 560, 400],
       "warn": "Keep the 9 V adapter and the USB cable unplugged. Everything stays off while you build.",
-      "do": ["Turn the breadboard so <b>number 1 is on the left</b> and <b>row a is nearest to you</b>.", "Push the module onto the left end. Its <b>+</b> pins go in the <b>red</b> lines and its <b>−</b> pins go in the <b>blue</b> lines.", "Set <b>both</b> little yellow caps to <b>5V</b>. There is one at the top and one at the bottom."],
+      "do": [
+        "Turn the breadboard so <b>number 1 is on the left</b> and <b>row a is nearest to you</b>.",
+        "Push the module onto the left end. Its <b>+</b> pins go in the <b>red</b> lines and its <b>−</b> pins go in the <b>blue</b> lines.",
+        "Set <b>both</b> little yellow caps to <b>5V</b>. There is one at the top and one at the bottom."
+      ],
       "check": "The module sits flat. Plus matches red, minus matches blue, and both caps are on 5V.",
       "why": "The long red and blue lines are like two water pipes running along the board. The module fills them with 5 volts, so any part can take a sip.",
-      "learn": ["components/power-module.html", "The power module"], "clip": [114, "See the module and its caps"],
-      "stuck": ["The kit's photos can look different from yours. Trust the words printed next to the caps: 5V, OFF, 3.3V.", "If plus doesn't line up with red, take the module off and turn the breadboard around."]
+      "learn": ["components/power-module.html", "The power module"],
+      "clip": [114, "See the module and its caps"],
+      "stuck": [
+        "The kit's photos can look different from yours. Trust the words printed next to the caps: 5V, OFF, 3.3V.",
+        "If plus doesn't line up with red, take the module off and turn the breadboard around."
+      ]
     },
     {
-      "id": "test-power", "title": "Test the power, then switch it off", "view": [-210, 0, 560, 480],
-      "do": ["Plug the 9 V adapter into the wall and into the module.", "Press the white button. A light on the module comes on.", "Press the button again so the light goes <b>off</b>, then <b>unplug the adapter</b>."],
+      "id": "test-power",
+      "title": "Test the power, then switch it off",
+      "view": [-210, 0, 560, 480],
+      "do": [
+        "Plug the 9 V adapter into the wall and into the module.",
+        "Press the white button. A light on the module comes on.",
+        "Press the button again so the light goes <b>off</b>, then <b>unplug the adapter</b>."
+      ],
       "check": "You saw the light come on, and now the adapter is unplugged again.",
       "why": "Engineers test one piece at a time. If something goes wrong later, you already know the power is good.",
-      "learn": ["components/multimeter.html", "Have a multimeter? Measure 5 V between red and blue"], "clip": [421, "See the adapter go in"],
+      "learn": ["components/multimeter.html", "Have a multimeter? Measure 5 V between red and blue"],
+      "clip": [421, "See the adapter go in"],
       "stuck": ["No light? Press the white button once more.", "Still no light? Push the round plug all the way in, and check the wall socket."]
     },
     {
-      "id": "chip", "title": "Put the chip in", "view": [330, 60, 330, 280],
+      "id": "chip",
+      "title": "Put the chip in",
+      "view": [470, 60, 330, 280],
       "warn": "The adapter is unplugged, right?",
-      "do": ["Find the <b>half-circle notch</b> on one end of the chip. It must point <b>left</b>, toward the power module.", "Lay the chip across the middle gap. The 8 legs near you go in <b>row e, numbers 20 to 27</b>. The other 8 go in <b>row f</b>.", "If the legs are too wide, press them gently against the table to bend them in. Then push the chip down slowly with two fingers."],
+      "do": [
+        "Find the <b>half-circle notch</b> on one end of the chip. It must point <b>left</b>, toward the power module.",
+        "Lay the chip across the middle gap. The 8 legs near you go in <b>row e, numbers 27 to 34</b>. The other 8 go in <b>row f</b>.",
+        "If the legs are too wide, press them gently against the table to bend them in. Then push the chip down slowly with two fingers."
+      ],
       "check": "The notch points at the power module, and all 16 legs are in holes. None is bent under.",
-      "why": "Each leg has its own job, and the notch tells you which leg is number 1. Turn the chip around and every wire would go to the wrong job.",
+      "why": "Each leg has its own job, and the notch tells you which leg is number 1. Most chips break the circuit when they are turned around, so engineers always check the notch first.",
       "model": "l293d",
-      "learn": ["components/l293d.html", "What each leg does"], "clip": [530, "See the chip go in"],
+      "learn": ["components/l293d.html", "What each leg does"],
+      "clip": [530, "See the chip go in"],
       "stuck": ["A leg bent flat? Lift the chip out evenly with a flat tool, straighten the leg with tweezers and try again."]
     },
     {
-      "id": "chip-power", "title": "Feed the chip: 2 red wires", "view": [330, 0, 350, 400],
-      "do": ["Red wire: <b>j20</b> to the <b>red line at the top</b>.", "Red wire: <b>a27</b> to the <b>red line at the bottom</b>."],
-      "check": "Two red wires. One is above the chip on the left, the other is below it on the right.",
-      "why": "The chip eats twice. The top wire feeds its brain. The bottom wire feeds its muscles, which push the motor.",
-      "learn": ["components/l293d.html", "The chip's two power legs, 16 and 8"], "clip": [685, "See the power wire"],
-      "stuck": ["ELEGOO's own drawing leaves out the top wire. The chip's datasheet says it needs it, so we put it in."]
+      "id": "chip-power",
+      "title": "Feed the chip: 2 red wires",
+      "view": [420, 0, 370, 400],
+      "do": [
+        "Red wire: <b>j27</b>, on the far side of the chip, to the <b>red line nearest the UNO</b>. Go around the end of the chip, not over it.",
+        "Red wire: <b>a34</b> to the <b>same red line</b>."
+      ],
+      "check": "Two red wires, and both end in the red line nearest the UNO. The far red line is empty.",
+      "why": "The chip eats twice. The wire at j27 feeds its brain. The wire at a34 feeds its muscles, which push the motor.",
+      "learn": ["components/l293d.html", "The chip's two power legs, 16 and 8"],
+      "clip": [685, "See the power wire"],
+      "stuck": [
+        "The video leaves out the j27 wire, and its fan still ran. The chip's datasheet asks for it, so we put it in.",
+        "The two red lines are not joined. Each one gets its power from its own cap on the module, so the far one can be 3.3V, and the chip needs at least 4.5V."
+      ],
+      "figure": "which-red-line"
     },
     {
-      "id": "ground", "title": "Join the grounds: 2 black wires", "view": [150, 240, 460, 330],
-      "do": ["Black wire: <b>a23</b> to the <b>blue line at the bottom</b>.", "Black wire: the <b>blue line at the bottom</b> to <b>GND</b> on the UNO. Use the GND next to pin 13."],
+      "id": "ground",
+      "title": "Join the grounds: 2 black wires",
+      "view": [150, 240, 560, 330],
+      "do": [
+        "Black wire: <b>a30</b> to the <b>blue line nearest the UNO</b>.",
+        "Black wire: the <b>blue line nearest the UNO</b> to <b>GND</b> on the UNO. Use the GND next to pin 13."
+      ],
       "check": "Both black wires touch the same blue line. The wire on the UNO is in GND, not in AREF next door.",
       "why": "Two people measuring height must stand on the same floor. Ground is the floor for electricity. The UNO and the chip must share it, or the chip can't tell what the UNO is saying.",
-      "learn": ["concepts/motor-drivers.html", "Why the motor has its own power"], "clip": [619, "See the ground wires"],
+      "learn": ["concepts/motor-drivers.html", "Why the motor has its own power"],
+      "clip": [619, "See the ground wires"],
       "stuck": ["This is the wire people forget most often. If the fan does nothing later, look here first."]
     },
     {
       "id": "signals",
-      "photos": [["2026-12-22/uno-pins.jpg", "Close-up of the UNO with a black wire in GND, blue in 5, gray in 4 and orange in 3", "The UNO end: black in GND, blue in 5, gray in 4, orange in 3. Your colors can be different."], ["2026-12-22/chip-from-the-side.jpg", "The chip on the breadboard from the side, with all its wires on the near side", "Sahasra started her chip at number 27, so her numbers are 7 higher than ours. That works too."]], "title": "Give the orders: 3 wires to the UNO", "view": [380, 270, 270, 275],
-      "do": ["Orange wire: <b>a20</b> to UNO pin <b>5</b>. This one is <b>speed</b>.", "Green wire: <b>a21</b> to UNO pin <b>4</b>. This one is <b>one way</b>.", "Blue wire: <b>a26</b> to UNO pin <b>3</b>. This one is <b>the other way</b>."],
-      "check": "20 goes to 5, 21 goes to 4, and 26 goes to 3. Any wire colors are fine.",
+      "photos": [
+        ["2026-12-22/uno-pins.jpg", "Close-up of the UNO with a black wire in GND, blue in 5, gray in 4 and orange in 3", "The UNO end: black in GND, blue in 5, gray in 4, orange in 3. Your colors can be different."],
+        ["2026-12-22/chip-from-the-side.jpg", "The chip on the breadboard from the side, with all its wires on the near side", "The chip end, from the far side. The chip starts at number 27, the same as in the video."]
+      ],
+      "title": "Give the orders: 3 wires to the UNO",
+      "view": [380, 270, 390, 275],
+      "do": [
+        "Blue wire: <b>a27</b> to UNO pin <b>5</b>. This one is <b>speed</b>.",
+        "Gray wire: <b>a28</b> to UNO pin <b>4</b>. This one is <b>one way</b>.",
+        "Orange wire: <b>a33</b> to UNO pin <b>3</b>. This one is <b>the other way</b>."
+      ],
+      "check": "27 goes to 5, 28 goes to 4, and 33 goes to 3. Any wire colors are fine.",
       "why": "Pins 4 and 3 are like the left and right arrows on a game controller. Pin 5 is how hard you press.",
-      "learn": ["concepts/pwm.html", "How pin 5 makes a speed"], "clip": [642, "See the signal wires"],
+      "learn": ["concepts/pwm.html", "How pin 5 makes a speed"],
+      "clip": [642, "See the signal wires"],
       "stuck": ["Count from the printed numbers on the breadboard, not from the edge of the chip."]
     },
     {
-      "id": "motor", "title": "Connect the motor", "view": [400, 270, 450, 380],
+      "id": "motor",
+      "title": "Connect the motor",
+      "view": [540, 270, 390, 380],
       "warn": "Leave the fan blade off for now. Never connect a motor straight to a UNO pin.",
-      "do": ["Motor's red wire goes in <b>a22</b>.", "Motor's other wire goes in <b>a25</b>.", "Tape the motor to the table so it can't jump around."],
-      "check": "The two motor wires are in 22 and 25, and the motor stays put when you nudge it.",
+      "do": ["Motor's red wire goes in <b>a29</b>.", "Motor's other wire goes in <b>a32</b>.", "Tape the motor to the table so it can't jump around."],
+      "check": "The two motor wires are in 29 and 32, and the motor stays put when you nudge it.",
       "why": "There is no wrong way round here. Swap the two wires and the fan just spins the other way. The chip does that swap for you, very fast, without touching the wires.",
-      "learn": ["components/dc-motor.html", "What's inside a motor"], "clip": [560, "See the motor go in"],
+      "learn": ["components/dc-motor.html", "What's inside a motor"],
+      "clip": [560, "See the motor go in"],
       "stuck": ["Wires too soft to push in? Ask an adult to help twist them tightly, or join each one to a jumper wire."]
     },
     {
       "id": "check",
-      "photos": [["2026-12-22/whole-build.jpg", "The whole build from above: power module, chip, UNO, motor and yellow fan", "Be a detective: in this photo one wire from step 5 is still missing."], ["2026-12-22/chip-from-above.jpg", "The chip and its wires from above, with no wire on the far side of the chip", "Here is the clue. The far side of the chip has no wire yet. It needs the red one from row j."]], "title": "Be the detective", "bench": true,
-      "do": ["Put your finger on each wire and follow it from end to end. Compare it with the list.", "Look at each red wire: it must never touch a blue line.", "Want practice? Wire it on the screen first with <b>Wire it yourself</b> below."],
+      "photos": [
+        ["2026-12-22/whole-build.jpg", "The whole build from above: power module, chip, UNO, motor and yellow fan", "Be a detective: in this photo one wire from step 5 is still missing."],
+        ["2026-12-22/chip-from-above.jpg", "The chip and its wires from above, with no wire on the far side of the chip", "Here is the clue. The far side of the chip has no wire yet. It needs the red one from row j."]
+      ],
+      "title": "Be the detective",
+      "bench": true,
+      "do": [
+        "Put your finger on each wire and follow it from end to end. Compare it with the list.",
+        "Look at each red wire: it must never touch a blue line.",
+        "Want practice? Wire it on the screen first with <b>Wire it yourself</b> below."
+      ],
       "wires": true,
       "check": "All 9 lines in the list match your board.",
       "why": "One minute of checking saves an hour of guessing. Real engineers check before they switch on, every time.",
@@ -109,34 +185,66 @@
     },
     {
       "id": "upload",
-      "photos": [["2026-12-22/first-code.jpg", "The first program on the screen, which only uses pin 3", "Sahasra's first try. It only uses pin 3, so the chip's on switch, pin 5, never turns on. Use the code above."]], "title": "Send the code to the UNO", "view": [-210, 380, 860, 440],
-      "do": ["Connect the UNO to the computer with the <b>USB cable</b>. Leave the 9 V adapter unplugged.", "Open the <b>Arduino IDE</b>. Choose <b>File, New Sketch</b>, delete everything in it, and paste this code.", "Pick <b>Arduino UNO</b> in the box at the top, then press the <b>arrow button</b> to upload."],
+      "photos": [
+        ["2026-12-22/first-code.jpg", "The first program on the screen, which only uses pin 3", "Sahasra's first try. It only uses pin 3, so the chip's on switch, pin 5, never turns on. Use the code above."]
+      ],
+      "title": "Send the code to the UNO",
+      "view": [-210, 380, 860, 440],
+      "do": [
+        "Connect the UNO to the computer with the <b>USB cable</b>. Leave the 9 V adapter unplugged.",
+        "Open the <b>Arduino IDE</b>. Choose <b>File, New Sketch</b>, delete everything in it, and paste this code.",
+        "Pick <b>Arduino UNO</b> in the box at the top, then press the <b>arrow button</b> to upload."
+      ],
       "code": "fan-both-ways",
       "check": "The IDE says <b>Done uploading</b>. The motor isn't moving yet, and that's right: it has no power.",
       "why": "Read the code like a recipe. <code>turn(255, 0)</code> means full push one way. <code>turn(0, 255)</code> means full push the other way. <code>turn(0, 0)</code> means rest. In between it rests for one second, because flipping a fast motor in one jump is hard on it.",
-      "learn": ["concepts/motor-drivers.html", "How two pins choose the direction"], "clip": [821, "See the upload"],
-      "stuck": ["No board in the list? Unplug the USB cable and plug it back in. Then try another USB socket.", "Red error text? Copy the code again and make sure the page was empty first."]
+      "learn": ["concepts/motor-drivers.html", "How two pins choose the direction"],
+      "clip": [821, "See the upload"],
+      "stuck": [
+        "No board in the list? Unplug the USB cable and plug it back in. Then try another USB socket.",
+        "Red error text? Copy the code again and make sure the page was empty first."
+      ]
     },
     {
-      "id": "run", "title": "Make it spin!", "view": [-210, 0, 1070, 800], "spin": true,
+      "id": "run",
+      "title": "Make it spin!",
+      "view": [-210, 0, 1140, 800],
+      "spin": true,
       "warn": "Keep fingers, hair and sleeves away from the blade. To stop, press the white button.",
       "do": ["Push the fan blade onto the motor.", "Plug in the 9 V adapter.", "Press the white button and watch."],
       "check": "The fan spins one way for 3 seconds, rests, spins the other way for 3 seconds, and repeats.",
       "why": "You just used a tiny signal to control something strong. Car windows, robot wheels and drones all work this way.",
-      "learn": ["components/dc-motor.html", "More about the motor"], "clip": [832, "See it spin"],
-      "stuck": ["Nothing at all? Check the light on the power module, then the black wire to GND.", "Hums but won't turn? Give the blade a little space, and check both caps are on 5V.", "Spins only one way? Check a21 to pin 4 and a26 to pin 3.", "The chip gets very hot, or you smell something? Press the white button, unplug the adapter and check every wire again."]
+      "learn": ["components/dc-motor.html", "More about the motor"],
+      "clip": [832, "See it spin"],
+      "stuck": [
+        "Nothing at all? Check the light on the power module, then the black wire to GND.",
+        "Hums but won't turn? Give the blade a little space, and check both caps are on 5V.",
+        "Spins only one way? Check a28 to pin 4 and a33 to pin 3.",
+        "The chip gets very hot, or you smell something? Press the white button, unplug the adapter and check every wire again."
+      ]
     },
     {
-      "id": "speed", "title": "Teach it to breathe", "view": [380, 270, 470, 390], "spin": "breathe",
-      "do": ["Press the white button to switch the motor <b>off</b>. Upload this second code, open <b>Tools, Serial Monitor</b> and choose <b>9600</b>. Then switch the motor back on.", "Watch the numbers. Write down the number where the fan <b>starts</b>, and the number where it <b>stops</b>.", "Change <code>int lowest = 0;</code> to a number a little bigger than where it stops. Upload again. Now the fan slows down and speeds up without ever stopping."],
+      "id": "speed",
+      "title": "Teach it to breathe",
+      "view": [520, 270, 410, 390],
+      "spin": "breathe",
+      "do": [
+        "Press the white button to switch the motor <b>off</b>. Upload this second code, open <b>Tools, Serial Monitor</b> and choose <b>9600</b>. Then switch the motor back on.",
+        "Watch the numbers. Write down the number where the fan <b>starts</b>, and the number where it <b>stops</b>.",
+        "Change <code>int lowest = 0;</code> to a number a little bigger than where it stops. Upload again. Now the fan slows down and speeds up without ever stopping."
+      ],
       "code": "breathing-fan",
       "check": "You have two numbers, and your fan breathes: slow, fast, slow, fast.",
       "why": "Pushing a stopped swing is harder than keeping it moving. The motor is the same, so it needs a bigger number to start than to keep going. The fan in the video stopped at about 80.",
-      "learn": ["concepts/pwm.html", "Play with the speed numbers"], "clip": [1509, "See the fan slow down and speed up"],
+      "learn": ["concepts/pwm.html", "Play with the speed numbers"],
+      "clip": [1509, "See the fan slow down and speed up"],
       "stuck": ["The numbers look like nonsense? Set the Serial Monitor to 9600."]
     },
     {
-      "id": "share", "title": "Tell the world", "view": [-210, 0, 1070, 800], "spin": "breathe",
+      "id": "share",
+      "title": "Tell the world",
+      "view": [-210, 0, 1140, 800],
+      "spin": "breathe",
       "do": ["Film your fan for about 10 seconds. Show the whole board and the fan.", "Say what you measured and what you learned. One sentence each is plenty."],
       "result": true,
       "check": "Someone else could look at your page and build the same fan.",
