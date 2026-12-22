@@ -21,7 +21,7 @@ let done = read(MINE, {}), waiting = own ? read(WAIT, {}) : {}, files = [];
 /* ---------- the picture ---------- */
 const svg = $("#drawing svg"), whole = svg.getAttribute("viewBox"), pieces = $$(".piece", svg), badges = $$(".badge", svg), targets = $$(".target", svg), fan = $(".fan", svg);
 $("#drawing").remove();
-let timer, spin;
+let timer, spin, checker = null;
 function paint(n, after) {
   pieces.forEach(p => {
     const from = +p.dataset.from, until = +p.dataset.until, on = from <= n && (until > n || (until === n && !after && "swap" in p.dataset)), fresh = from === n;
@@ -80,6 +80,7 @@ function trail() {
   else if (sheet) { const s = Object.keys(sheet).length; if (s) t += ` Sahasra has done ${s}.`; }
   $("[data-trail]").textContent = t;
   steps.forEach((s, i) => { const d = !!done[ids[i]]; s.doneButton.textContent = d ? "Next step" : i === ids.length - 1 ? "Done! I built it" : "Done! Next step"; s.undo.hidden = !d; });
+  if (checker) checker.paint();
 }
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 function mark(i, yes) {
@@ -225,8 +226,9 @@ const got = read(`guide-${ID}-parts`, []);
 $$("[data-got]").forEach(b => { const p = b.dataset.got, put = () => b.setAttribute("aria-pressed", got.includes(p)); put(); b.onclick = () => { got.includes(p) ? got.splice(got.indexOf(p), 1) : got.push(p); keep(`guide-${ID}-parts`, got); put(); }; });
 $$("[data-copy]").forEach(b => b.onclick = async () => { const c = $("code", b.parentNode), say = $("span", b.parentNode); try { await navigator.clipboard.writeText(c.textContent); say.textContent = "Copied!"; } catch { getSelection().selectAllChildren(c); say.textContent = "Selected. Press Ctrl+C."; } });
 box.classList.add("live");
+if (window.checkBoard && info.wires) checker = checkBoard({ $, $$, H, ids, steps, own, info, read, keep, svg, call, show, done: () => done });
 const asked = location.hash ? ids.indexOf(location.hash.slice(1)) : -1;
-show(asked >= 0 ? asked : next()); trail(); connect();
+show(asked >= 0 ? asked : next()); trail(); if (checker) checker.start(); connect();
 addEventListener("online", flush);
 addEventListener("hashchange", () => { const n = ids.indexOf(location.hash.slice(1)); if (n >= 0 && n !== at) show(n, true); });
 })();

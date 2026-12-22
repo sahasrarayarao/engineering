@@ -14,6 +14,7 @@
  *        start   step, name, mime, size, caption    then
  *        part    upload, from, data (base64, in pieces of 6 MB)
  *        remove  id                -> to the Drive bin
+ *        look    photos (1 to 3, base64 JPEG)  -> where each wire end is, read from the photos by Claude. Needs CLAUDE_KEY, see SETUP.md
  *
  * Tabs: Steps    project | step | title | done | date
  *       Uploads  when | project | step | kind | caption | link | show on site | file id
@@ -21,6 +22,7 @@
  */
 const FOLDER = 'Sahasra Engineering Uploads';
 const MAX = 300 * 1024 * 1024;
+const LOOKS = 25;   // photo checks a day, so a mistake can't run up a bill
 
 const props = () => PropertiesService.getScriptProperties();
 const tab = name => SpreadsheetApp.getActive().getSheetByName(name);
@@ -165,6 +167,26 @@ const ACTIONS = {
     return { ok: true, item: { id, step: u.step, kind: u.kind, caption: u.caption.replace(/^'/, ''), shown: false } };
   },
 
+  look: m => {
+    const key = props().getProperty('CLAUDE_KEY');
+    if (!key) return { ok: false, error: 'nokey' };
+    const photos = Array.isArray(m.photos) ? m.photos : [];
+    if (!photos.length || photos.length > 3 || !photos.every(p => typeof p === 'string' && p.length < 5e6 && /^[A-Za-z0-9+/]+=*$/.test(p))) return { ok: false, error: 'type' };
+    const today = 'looks:' + day(), room = locked(() => {
+      const n = Number(props().getProperty(today) || 0);
+      if (n >= LOOKS) return false;
+      if (!n) props().getKeys().filter(k => k.startsWith('looks:')).forEach(k => props().deleteProperty(k));
+      props().setProperty(today, String(n + 1)); return true;
+    });
+    if (!room) return { ok: false, error: 'enough' };
+    const r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' }, payload: JSON.stringify(question(photos)) });
+    if (r.getResponseCode() !== 200) { console.error(r.getResponseCode(), r.getContentText()); return { ok: false, error: r.getResponseCode() === 401 ? 'nokey' : 'claude' }; }
+    const a = JSON.parse(r.getContentText()), t = (a.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    if (a.stop_reason !== 'end_turn') { console.error(a.stop_reason); return { ok: false, error: 'claude' }; }
+    return { ok: true, seen: JSON.parse(t) };
+  },
+
   remove: m => locked(() => {
     const u = uploads().find(x => x.id === m.id);
     if (!u) return { ok: false, error: 'file' };
@@ -173,3 +195,41 @@ const ACTIONS = {
     return { ok: true };
   })
 };
+
+/** What we ask Claude. It is never told the right answer: it only says what it sees, and the page compares that with the plan. */
+function question(photos) {
+  const obj = props => ({ type: 'object', additionalProperties: false, required: Object.keys(props), properties: props });
+  const one = (...list) => ({ type: 'string', enum: list }), int = { type: 'integer' }, yes = { type: 'boolean' };
+  const end = obj({
+    place: one('hole', 'red_line_by_row_a', 'blue_line_by_row_a', 'red_line_by_row_j', 'blue_line_by_row_j', 'uno', 'motor', 'loose', 'hidden'),
+    name: { type: 'string', description: 'For a hole, its row letter and number, such as c12. For the UNO, the printed pin name without ~, such as 9 or GND. Otherwise empty.' },
+    sure: yes, photo: int, x: int, y: int
+  });
+  return {
+    model: 'claude-opus-5-6', max_tokens: 16000, fallbacks: 'default',
+    system: `You read photos of a small breadboard build and report where each wire end is. A program compares your report with the plan, so report only what you see. Never correct a wire to where it ought to be. Children often put a wire one hole off, and finding that is the whole point.
+
+The board:
+- A long breadboard. Numbers are printed every 5 columns along both long edges. The rows are a to e on one side of the middle gap and f to j on the other. Row a and row j are the outer rows, next to the printed numbers.
+- Beyond row a is one pair of long lines, red (+) and blue (-). Beyond row j is another pair. They are different lines, so say which side.
+- A black power module sits on the low-number end. It has a yellow or white cap at each side that picks 5V, OFF or 3.3V, and a small power light.
+- A black 16-leg chip sits across the gap, 8 legs in row e and 8 in row f.
+- An Arduino-style UNO lies beside the board, on the row a side. A small motor may have a fan blade on it.
+
+How to read a hole:
+- Photos can be turned any way round. First find the printed numbers and work out which way they grow, and which side is row a.
+- For each end, count columns from the nearest printed number, then count again from the printed number on its other side. If the two disagree, look again. Also check it against the chip: which leg is it in line with, counting from the low-number end?
+- A plug's black housing leans, so follow it down to the hole its metal tip goes into. Two plugs can share a column.
+- Follow each wire along its whole length to pair its two ends. If one end leaves the photo or is covered, call that end hidden.
+
+For every wire give its color and both ends. The motor's own two wires each have one end at the motor. Skip the USB cable and the power adapter cable. For each end give the photo's number (starting at 1) and the pixel in that photo where it enters its hole. For a hidden end, give the last point you can see. Set sure to false when you had to guess.`,
+    messages: [{ role: 'user', content: photos.flatMap((data, i) => [{ type: 'text', text: `Photo ${i + 1}` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }]).concat({ type: 'text', text: 'Report the wires, the chip and the power module in these photos of one build.' }) }],
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema: obj({
+      is_build: { type: 'boolean', description: 'True if a breadboard with parts on it can be seen clearly enough to read.' },
+      can_see: obj({ rows_a_to_e: yes, rows_f_to_j: yes, uno_pins: yes, motor: yes }),
+      chip: obj({ there: yes, lowest_column: { type: 'integer', description: 'The lowest column number its legs are in, or 0.' }, across_the_gap: yes, sure: yes, photo: int, x: int, y: int }),
+      power: obj({ light: one('on', 'off', 'hidden'), cap_by_row_a: one('5V', 'OFF', '3.3V', 'hidden') }),
+      wires: { type: 'array', items: obj({ color: one('red', 'black', 'blue', 'gray', 'white', 'orange', 'yellow', 'green', 'brown', 'purple', 'other'), end_1: end, end_2: end }) }
+    }) } }
+  };
+}

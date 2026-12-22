@@ -539,7 +539,7 @@ def guide(g):
 '''
         for link in [s["learn"][0]]:
             assert link.startswith(("ideas/", "concepts/", "components/")), link
-    data = json.dumps(dict(id=g["id"], result=[s["id"] for s in g["steps"] if s.get("result")]), ensure_ascii=False)
+    data = json.dumps(dict(id=g["id"], result=[s["id"] for s in g["steps"] if s.get("result")], **breadboard.places(g["board"])), ensure_ascii=False)
     page(f"projects/{g['page']}.html", f"{g['title']}: build it step by step", g["ask"], f'''<div class="wrap guide" data-guide="{esc(data)}">
 <p class="crumb"><a href="index.html">Projects</a></p>
 <h1 class="page">{esc(g["title"])}</h1>
@@ -550,7 +550,7 @@ def guide(g):
 <section class="step" id="finished" data-end hidden><h2 tabindex="-1"><span class="hl">You built it!</span></h2><p class="ask">Every step is done. Put your phone down and enjoy the breeze.</p><div data-album></div>
 <p><a href="../ideas/index.html">Pick the next idea</a></p></section>
 <p class="small">Made with help from <a href="https://www.youtube.com/watch?v={g["video"]}">{esc(g["credit"])}</a>. The steps, pictures and code here are our own, drafted with AI help. <a href="../ideas/{g["id"]}.html">See the experiment page</a> for the schematic.</p>
-</div>''', "..", ("sims", "bench", "explore", "guide"))
+</div>''', "..", ("sims", "bench", "explore", "check", "guide"))
 
 
 def hole(name):

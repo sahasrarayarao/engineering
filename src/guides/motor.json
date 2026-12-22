@@ -16,7 +16,7 @@
     {"kind": "wire", "from": "j27", "to": "+22", "color": "red", "via": [[440, 90], [480, 170]], "id": "brain", "name": "first red wire", "loose": [500, -34]},
     {"kind": "wire", "from": "a34", "to": "+34", "color": "red", "id": "muscle", "name": "second red wire", "loose": [748, 440]},
     {"kind": "uno", "step": "uno-place"},
-    {"kind": "wire", "from": "a30", "to": "-31", "color": "black", "bow": 14, "id": "gnd-chip", "name": "first black wire", "loose": [676, 440]},
+    {"kind": "wire", "from": "a30", "to": "-31", "color": "black", "bow": 14, "id": "gnd-chip", "also": {"from": ["a31", "j30", "j31"]}, "name": "first black wire", "loose": [676, 440]},
     {"kind": "wire", "from": "-14", "to": "uno.GND.1", "color": "black", "id": "gnd-uno", "name": "second black wire", "loose": [236, 440]},
     {"kind": "wire", "from": "a27", "to": "uno.5", "color": "blue", "id": "speed", "name": "blue wire", "loose": [560, 440]},
     {"kind": "wire", "from": "a28", "to": "uno.4", "color": "gray", "id": "one-way", "name": "gray wire", "loose": [650, 440]},

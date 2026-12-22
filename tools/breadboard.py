@@ -34,6 +34,12 @@ def spot(name):
     return col(name[1:]), ROWS[name[0]]
 
 
+def places(pieces):
+    """What assets/check.js needs to judge a photo: the plan, and where each hole is in the drawing."""
+    return dict(wires=[{k: w[k] for k in ("id", "name", "color", "from", "to", "also") if k in w} for w in pieces if w["kind"] == "wire"],
+                rows=ROWS, rails=RAILS, uno={k: [round(v) for v in spot("uno." + k)] for k in _uno["pins"]})
+
+
 def text(x, y, s, size=12, fill=INK, anchor="middle", extra=""):
     return picture.text(x, y, s, size, fill, anchor, extra)
 

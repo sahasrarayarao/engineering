@@ -11,6 +11,17 @@ Do this once. It takes a few minutes. Until then the page works, but ticks stay 
 
 "Anyone" lets the page reach the script. Every save still needs the key in the private link.
 
+## Switch on the photo check
+
+"Check my board" sends photos of the build to Claude, which reads where each wire is. The page compares that with the plan and turns the wrong steps red. Do the steps above first.
+
+1. In the [Claude Console](https://platform.claude.com/), add a little credit under **Billing** and set a monthly spend limit. Then create an API key. A claude.ai plan is separate from this.
+2. In Apps Script, open **Project Settings** (the gear), then **Script Properties > Add script property**. Name it `CLAUDE_KEY`, paste the key as the value, and save. Never put the key in the sheet, the page or this repo.
+
+It only works from the private link, and stops after 25 checks a day (`LOOKS` in `Code.gs`). Photos go to Anthropic to be read, and the model it uses keeps requests for 30 days. Keep faces out of them. If Claude declines a photo, the request may be passed to another Claude model.
+
+The check can be wrong, so compare its answer with the board.
+
 ## What goes where
 
 | Tab | What it holds |
