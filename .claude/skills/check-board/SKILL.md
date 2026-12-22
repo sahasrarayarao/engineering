@@ -13,6 +13,7 @@ description: Read a photo of Sahasra's fan breadboard and turn the wrong steps r
    - A wire is its color and its two ends. Ends: a hole (`a27`), `+` or `-` (lines nearest the UNO), `^+` or `^-` (far lines), `pin5`, `GND`, `motor`, `loose`, `hidden`.
    - Add `?` to an end you are not sure of (`a28?`). It shows yellow, not red. Never guess without it.
    - `unseen` lists parts not in the photo: `near`, `far`, `uno`, `motor`. Without it, a wire you leave out counts as missing.
+   - `wrongchip SN74HC595N` in place of `chip` when the chip doesn't say L293D. If you can't read the chip in the photo, say so and ask: the kit has a lookalike.
    - `chip` is the lowest column its legs are in. `cap` is the setting nearest the UNO: `5V`, `OFF` or `3.3V`. Leave out what you can't see.
    - If the photo can't be read, write `2026-12-22 18:05 | unclear`.
 3. Test it: `node .claude/skills/check-board/try.js "the line"` prints the steps that will turn red.

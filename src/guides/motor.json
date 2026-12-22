@@ -86,8 +86,8 @@
       "id": "chip",
       "title": "Put the chip in",
       "view": [470, 60, 330, 280],
-      "warn": "The adapter is unplugged, right?",
-      "spots": [[[558, 180, 30, 38, "l"]], [[568, 160, 164, 20, "tr"], [568, 217, 164, 20, "br"]], [[572, 176, 156, 46, "r"]]], "do": [
+      "warn": "Read the chip first. It must say <b>L293D</b>. The kit has a lookalike that says SN74HC595N, and it can't run a motor. The adapter is unplugged, right?",
+      "photos": [["2026-12-22/wrong-chip.jpg", "A black chip with SN74HC595N printed on it in tiny gray letters", "The wrong chip! Sahasra's first try used this one. It says SN74HC595N, not L293D. Tilt yours under a light to read it."]], "spots": [[[558, 180, 30, 38, "l"]], [[568, 160, 164, 20, "tr"], [568, 217, 164, 20, "br"]], [[572, 176, 156, 46, "r"]]], "do": [
         "Find the <b>half-circle notch</b> on one end of the chip. It must point <b>left</b>, toward the power module.",
         "Lay the chip across the middle gap. The 8 legs near you go in <b>row e, numbers 27 to 34</b>. The other 8 go in <b>row f</b>.",
         "If the legs are too wide, press them gently against the table to bend them in. Then push the chip down slowly with two fingers."

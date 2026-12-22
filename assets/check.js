@@ -68,7 +68,8 @@ function judge(seen, wires, ids, done = {}) {
     });
   });
   found.forEach((f, j) => { if (f.ends.some(e => e.at) && !pairs.some(p => p && p.j === j)) out.extra.push(f); });
-  if (chip.there && !chip.across_the_gap) out.steps.chip = { level: chip.sure ? "bad" : "look", kind: "gap", photo: chip.photo, x: chip.x, y: chip.y };
+  if (chip.wrong) out.steps.chip = { level: "bad", kind: "type", now: chip.wrong };
+  else if (chip.there && !chip.across_the_gap) out.steps.chip = { level: chip.sure ? "bad" : "look", kind: "gap", photo: chip.photo, x: chip.x, y: chip.y };
   else if (shift) out.steps.chip = { level: "look", kind: "column", column: chip.lowest_column, photo: chip.photo, x: chip.x, y: chip.y };
   if (seen.power && /^(OFF|3\.3V)$/.test(seen.power.cap_by_row_a)) out.steps.power = { level: "bad", kind: "cap", now: seen.power.cap_by_row_a };
   return out;
@@ -84,6 +85,7 @@ function parse(text) {
   for (const p of parts) {
     const w = p.split(/\s+/);
     if (w[0] === "unclear") seen.is_build = false;
+    else if (w[0] === "wrongchip") seen.chip = { ...spots, there: true, across_the_gap: true, sure: true, lowest_column: 27, wrong: w[1] || "something else" };
     else if (w[0] === "chip") seen.chip = { ...spots, there: true, across_the_gap: true, sure: true, lowest_column: +w[1] || 0 };
     else if (w[0] === "cap") seen.power.cap_by_row_a = w[1];
     else if (w[0] === "unseen") w.slice(1).forEach(k => { const n = { near: "rows_a_to_e", far: "rows_f_to_j", uno: "uno_pins", motor: "motor" }[k]; if (n) seen.can_see[n] = false; });
@@ -157,6 +159,11 @@ window.checkBoard = g => {      // g: what guide.js shares
         li(`Push it into ${want}.`);
       }
       pics.append(H("figure", {}, drawing(id, m), H("figcaption", { textContent: m.missing || m.now === "loose" ? "Put it at the green ✓." : "Move it from the red ✗ to the green ✓." })));
+    } else if (m.kind === "type") {
+      say = `This is the wrong chip. It says ${m.now}. The fan needs the one that says L293D.`;
+      why = "The two chips look the same and both have 16 legs, but only the L293D is strong enough to run a motor.";
+      li("Lift the wrong chip out evenly, a little at each end."); li("Find the chip with L293D printed on it. Tilt it under a light to read the tiny letters.");
+      li("Push it into the same place: across the gap, in columns 27 to 34, with the notch toward the power module."); li("Leave all the wires where they are.");
     } else if (m.kind === "gap") { say = "The chip isn't sitting across the middle gap."; li("Lift the chip out evenly. Put it back with 8 legs on each side of the gap, in columns 27 to 34."); }
     else if (m.kind === "column") { say = `The chip looks like it starts at number ${m.column}. This page starts at 27.`; li("Count again from the printed 25. If the chip starts at 27, press the button below. If not, move it so the end nearest the power module is at 27."); }
     else if (m.kind === "cap") { say = `The cap nearest the UNO is on ${m.now}. It must be on 5V.`; li("Pull that little cap straight up. Push it back down on the two pins marked 5V. They are the two nearest the UNO."); }
