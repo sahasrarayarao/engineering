@@ -904,7 +904,7 @@ concepts: motor-drivers; digital-inputs
 names: power supply module; power module
 one: A small board that feeds the breadboard's rails with steady 5 V or 3.3 V.
 what: Motors and servos pull more current than the UNO should supply, and they make its voltage dip. This module gives them a supply of their own.
-spot: A board that plugs across the end of the breadboard, with a round socket, a USB socket, a white button and two yellow jumpers.
+spot: A board that plugs across the end of the breadboard, with a round socket, a USB socket, a square button and two yellow jumpers.
 inside: Two regulators. Each takes the higher input voltage and holds its output steady, turning the rest into heat. From 9 V to 5 V, almost half the energy becomes heat.
 pins: Round socket > The 9 V adapter; Jumper on each side > Chooses 5V, 3.3V or off for that rail; White button > On and off; Extra pins > 5V, 3.3V and ground
 numbers: Input > 6.5 to 12 V; Output > 5 V or 3.3 V for each rail; Most current > about 700 mA in total, and less if it gets hot

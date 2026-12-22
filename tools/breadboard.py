@@ -62,28 +62,73 @@ def base():
 
 
 def uno():
-    return f'<g transform="translate({UNO[0]} {UNO[1]})">{_uno["svg"]}</g>'
+    return f'<g transform="translate({UNO[0]} {UNO[1]})">{_uno["svg"].replace("ARDUINO", "ELEGOO").replace(">UNO<", ">UNO R3<")}</g>'
 
 
 def power():
-    jumper = lambda y: (f'<rect x="100" y="{y}" width="26" height="54" fill="#e6e9ef" stroke="#000"/>' + f'<rect x="101" y="{y+1}" width="24" height="32" rx="3" fill="#ffc928" stroke="{INK}" stroke-width="2"/>'
-                        + text(92, y + 14, "5V", 12, "#fff", "end", 'font-weight="700"') + text(92, y + 31, "OFF", 10, "#cfd6e2", "end") + text(92, y + 49, "3.3V", 10, "#cfd6e2", "end"))
-    pins = "".join(f'<rect x="{x}" y="{y-4}" width="8" height="8" fill="#e8c24a"/>' for y in RAILS.values() for x in (132, 146))
-    return (f'<rect x="-66" y="14" width="226" height="370" rx="8" fill="#2b2f36" stroke="{INK}" stroke-width="2"/>'
-            f'<rect x="-84" y="60" width="74" height="70" rx="3" fill="#b9c0cb" stroke="{INK}" stroke-width="2"/>' + text(-47, 100, "USB", 13)
-            + f'<rect x="-84" y="278" width="88" height="62" rx="4" fill="#14171c" stroke="#5c6b85" stroke-width="2"/>' + text(-40, 314, "9 V in", 13, "#fff")
-            + f'<circle cx="-20" cy="196" r="19" fill="#e6e9ef" stroke="#000" stroke-width="2"/><circle cx="-20" cy="196" r="12" fill="#fff" stroke="{INK}"/>' + text(-20, 235, "on / off", 12, "#fff")
-            + '<circle cx="42" cy="196" r="7" fill="#3f5a48"/>' + text(42, 222, "light", 12, "#fff") + text(48, 160, "Power module", 14, "#fff", extra='font-weight="700"') + jumper(70) + jumper(272) + pins)
+    """Sahasra's ELEGOO module, drawn from her photo and ELEGOO's lesson 2.19: on both rows 5V is the end nearest the UNO."""
+    def row(y):     # four pins; the white cap covers the two marked 5V
+        pin = lambda k: f'<rect x="106" y="{y + 7 + 18 * k}" width="8" height="8" fill="#c79a3b"/>'
+        return (f'<rect x="99" y="{y}" width="22" height="76" rx="3" fill="#aab3c0" stroke="#000"/>' + pin(0) + pin(1)
+                + f'<rect x="96" y="{y + 38}" width="28" height="40" rx="4" fill="#fff" stroke="#5c6b85" stroke-width="2.5"/><path d="M110 {y + 47}v22" stroke="#aab3c0" stroke-width="5"/>'
+                + text(91, y + 15, "3.3V", 11, "#cfd6e2", "end") + text(91, y + 36, "OFF", 11, "#cfd6e2", "end") + text(91, y + 64, "5V", 15, "#fff", "end", 'font-weight="700"'))
+    pins = "".join(f'<rect x="129" y="{y-5}" width="10" height="10" fill="#c9ced6"/>' + text(150, y + 5, "−" if y in (30, 346) else "+", 15, "#fff", extra='font-weight="700"') for y in RAILS.values())
+    chips = "".join(f'<rect x="58" y="{y}" width="34" height="24" fill="#111" stroke="#5c6b85"/><path d="M92 {y + 5}h12m-12 7h12m-12 7h12" stroke="#c9ced6" stroke-width="3"/>' for y in (112, 146))
+    head = '<rect x="40" y="228" width="72" height="34" rx="2" fill="#e6e9ef"/>' + "".join(f'<rect x="{46 + 17 * i}" y="{y}" width="7" height="7" fill="#c79a3b"/>' for i in range(4) for y in (233, 249))
+    return (f'<path d="M-66 14H146l14 12v38l-12 14v240l12 14v38l-14 14H-66z" fill="#22262d" stroke="{INK}" stroke-width="2"/>' + text(-22, 40, "ELEGOO", 14, "#fff", extra='font-weight="700"')
+            + f'<rect x="-84" y="56" width="78" height="84" rx="3" fill="#b9c0cb" stroke="{INK}" stroke-width="2"/>' + text(-45, 103, "USB", 13)
+            + '<circle cx="-44" cy="176" r="8" fill="#3f5a48" stroke="#8d95a3" stroke-width="1.5"/>' + text(-44, 203, "light", 12, "#fff") + text(56, 202, "Power module", 13, "#fff", extra='font-weight="700"')
+            + f'<rect x="-68" y="216" width="50" height="50" rx="3" fill="#8d95a3" stroke="#000" stroke-width="2"/><rect x="-54" y="230" width="22" height="22" rx="2" fill="#fff" stroke="{INK}" stroke-width="1.5"/>' + text(9, 246, "on / off", 12, "#fff")
+            + '<rect x="-84" y="278" width="90" height="64" rx="4" fill="#0e1013" stroke="#5c6b85" stroke-width="2"/>' + text(-40, 315, "9 V in", 13, "#fff") + chips + head + row(20) + row(288) + pins)
 
 
 def plug():
-    return (f'<path d="M-190 440C-190 330-180 309-128 309" fill="none" stroke="#22262d" stroke-width="9"/><rect x="-136" y="294" width="56" height="30" rx="6" fill="#3a4150" stroke="{INK}" stroke-width="2"/>'
-            + text(-150, 462, "9 V adapter", 14, extra='font-weight="700"') + '<circle cx="42" cy="196" r="15" fill="#39e06a" opacity=".45"/><circle cx="42" cy="196" r="7" fill="#39e06a"/>')
+    line = "M-190 440C-190 330-180 309-128 309"
+    return (f'<path d="{line}" fill="none" stroke="#8d95a3" stroke-width="11"/><path d="{line}" fill="none" stroke="#fff" stroke-width="7"/><rect x="-136" y="294" width="56" height="30" rx="6" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+            + text(-150, 462, "9 V adapter", 14, extra='font-weight="700"') + '<circle cx="-44" cy="176" r="16" fill="#39e06a" opacity=".45"/><circle cx="-44" cy="176" r="8" fill="#39e06a"/>')
 
 
 def usb():
     x, y = UNO
     return f'<path d="M-60 {y+150}C-20 {y+60} 40 {y+65} {x-30} {y+65}" fill="none" stroke="#5f8fcf" stroke-width="10"/><rect x="{x-46}" y="{y+45}" width="52" height="40" rx="4" fill="#5f8fcf" stroke="{INK}" stroke-width="2"/>' + text(-40, y + 176, "USB to computer", 14, extra='font-weight="700"')
+
+
+def computer():
+    t = lambda x, y, s, size=12, fill=INK, **k: text(x, y, s, size, fill, **k)
+    return (f'<rect x="-200" y="672" width="222" height="124" rx="8" fill="#fff" stroke="{INK}" stroke-width="2.5"/><path d="M-200 692v-12a8 8 0 0 1 8-8H14a8 8 0 0 1 8 8v12z" fill="#17777c"/>' + t(-89, 687, "Arduino IDE", 12, "#fff", extra='font-weight="700"')
+            + '<circle cx="-178" cy="710" r="10" fill="#17777c"/><path d="M-183 710l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="-145" cy="710" r="10" fill="#17777c"/><path d="M-151 710h10m-4-4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.5"/>'
+            + f'<rect x="-116" y="700" width="126" height="20" rx="3" fill="#fff" stroke="{INK}"/>' + t(-53, 714, "Arduino UNO", 12)
+            + '<rect x="-190" y="731" width="202" height="56" rx="3" fill="#eef3f8"/>' + t(-89, 764, "your code goes here", 13))
+
+
+def monitor():
+    return (f'<rect x="26" y="697" width="106" height="93" rx="4" fill="#fff" stroke="{INK}" stroke-width="2"/>' + text(79, 713, "Serial Monitor", 12, extra='font-weight="700"')
+            + "".join(text(79, y, s, 13) for y, s in ((734, "80"), (752, "85"), (770, "90"))) + text(79, 785, "9600", 10))
+
+
+def points(at, n, view, spots):
+    """The number of one instruction, next to each place it talks about. assets/guide.js lights it up when the instruction is tapped."""
+    r, out = max(9, min(24, view[2] * .025)), ""
+    for x, y, w, h, side in spots:
+        cx = x if "l" in side else x + w if "r" in side else x + w / 2
+        cy = y if "t" in side else y + h if "b" in side else y + h / 2
+        if side in "tb": cy += r * (.7 if side == "b" else -.7)
+        if side in "lr": cx += r * (.7 if side == "r" else -.7)
+        cx, cy = max(view[0] + r + 3, min(view[0] + view[2] - r - 3, cx)), max(view[1] + r + 3, min(view[1] + view[3] - r - 3, cy))
+        out += (f'<rect class="halo" x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{r * .6:.0f}" fill="#ffc928" fill-opacity=".28" stroke="#d92b21" stroke-width="{r * .32:.1f}"/>'
+                f'<g class="dot"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.1f}" fill="#ffc928" stroke="{INK}" stroke-width="{r * .17:.1f}"/>' + text(round(cx), round(cy + r * .42), str(n), round(r * 1.2), extra='font-weight="700"') + "</g>")
+    return f'<g class="point" data-at="{at}" data-n="{n}">{out}</g>'
+
+
+def wire_spots(name, view):
+    """The two instructions of a wire step: 1 is the hole itself, 2 is how to find it."""
+    (x, y), on_uno, rail = spot(name), name.startswith("uno."), name[0] in "^+-"
+    side = ("r" if name.startswith("uno.GND") else "l") if on_uno else "l" if name[0] == "j" or (rail and x > 400) else "r"
+    one = [[x - 15, y - 15, 30, 30, side]]
+    if rail: return one, [[view[0] + 12, y - 11, view[2] - 24, 22, "bl"]]
+    if on_uno: return one, [[x - 20, y + 19, 40, 24, "r"]]
+    top = y < 200
+    return one, [[x - 17, 58 if top else 314, 34, 28, "r"], [max(view[0], 26) + 3, y - 14, 62, 28, "l" if view[0] < 10 else "b"]]
 
 
 def chip(c, label="L293D"):
@@ -197,7 +242,7 @@ def ring(x, y, w, h):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="#d92b21" stroke-width="5" stroke-dasharray="12 8"/>'
 
 
-def draw(pieces, steps):
+def draw(pieces, steps, guide=()):
     out, badges = [], []
     order = {s: n for n, s in enumerate(steps)}
     for p in pieces:
@@ -213,7 +258,7 @@ def draw(pieces, steps):
         elif kind == "chip": s = chip(p["col"])
         elif kind == "ring": s = ring(*p["box"])
         elif kind == "fan": s = fan()
-        else: s = dict(board=base, uno=uno, power=power, plug=plug, usb=usb, motor=motor)[kind]()
+        else: s = dict(board=base, uno=uno, power=power, plug=plug, usb=usb, motor=motor, computer=computer, monitor=monitor)[kind]()
         tag = f'data-from="{order[p["step"]]}" data-until="{order[p["until"]] if "until" in p else 99}"'
         out.append(f'<g class="piece" {tag}>{s}</g>')
         if p.get("n"):
@@ -221,6 +266,11 @@ def draw(pieces, steps):
             if kind == "wire":      # name both ends, so nobody has to count holes
                 badges += [f'<g class="badge" data-at="{order[p["step"]]}">{label(p[e])}</g>' for e in ("from", "to")]
             badges.append(f'<g class="badge" data-at="{order[p["step"]]}"><circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="#ffc928" stroke="{INK}" stroke-width="2.5"/>' + text(x, y + 6, str(p["n"]), 16, extra='font-weight="700"') + "</g>")
+    for at, s in enumerate(guide):
+        if "view" not in s: continue
+        for n, spots in enumerate(s["spots"], 1):
+            here = [[UNO[0], UNO[1], _uno["w"], _uno["h"], "tl"] if q == "UNO" else q for q in spots if q == "UNO" or not isinstance(q, str)]
+            if here: badges.append(points(at, n, s["view"], here))
     return f'<svg class="build" xmlns="http://www.w3.org/2000/svg" viewBox="-210 0 1140 800" role="img" aria-label="Picture of the build so far">{"".join(out + badges)}</svg>'
 
 

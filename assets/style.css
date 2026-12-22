@@ -250,3 +250,19 @@ pre{overflow-x:auto;padding:1rem 1.2rem;margin:0 0 1.1rem;background:var(--ink);
 .mistake .go { width: 100%; padding: .8rem; border: 0; border-radius: 4px 10px 4px 12px; background: #1c7a42; color: #fff; font-size: 1.2rem; font-weight: 700; }
 .checker .file { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .checker .file:focus-visible + .button { outline: 3px solid #2f6fe0; outline-offset: 2px; }
+.guide .do li:has([data-point]) { padding: 0; margin-bottom: .7rem; }
+.guide .do li:has([data-point])::before { content: none; }
+.guide .do li [data-point] { position: relative; display: block; width: 100%; padding: .7rem .8rem .7rem 3.4rem; border: 2px solid var(--ink); border-radius: 10px 4px 12px 5px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.guide .do li [data-point]::before { content: counter(do); position: absolute; left: .7rem; top: .65rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--jumper); font-weight: 700; font-size: 1.05rem; }
+.guide .do li [data-point]:hover { background: var(--grid); }
+.guide .do li [data-point][aria-pressed="true"] { color: var(--ink); background: #fff3c9; border-color: #d92b21; box-shadow: 0 0 0 2px #d92b21; }
+.point .halo { display: none; }
+.point.on .halo { display: block; animation: aim-halo 1s ease-in-out 3; }
+.point.off { opacity: .25; }
+.point.on .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.25); }
+.point.on .dot circle { stroke: #d92b21; }
+@keyframes aim-halo { 50% { fill-opacity: .7; } }
+.lit { position: relative; outline: 4px solid #d92b21; outline-offset: 4px; border-radius: 6px; }
+.lit::after { content: attr(data-n); position: absolute; right: -.6rem; top: -1.1rem; z-index: 2; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 3px solid #d92b21; border-radius: 50%; background: var(--jumper); color: var(--ink); font-weight: 700; font-size: 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .point.on .halo { animation: none; } }
+.guide .proof figure:only-child { max-width: 26rem; }

@@ -479,9 +479,9 @@ def ends(g):
         w = wires[s["wire"]]; name = w["name"]; Name = name[0].upper() + name[1:]; a, b = w["from"], w["to"]
         both = {k: s[k] for k in ("why", "learn", "clip") if k in s}
         if not a.startswith("motor."):
-            out.append(dict(id=w["id"] + "-1", title=f"{Name}: {where(a)}", view=breadboard.frame(w, 1), do=[f"Take the <b>{name}</b>. Push <b>one end</b> into {the(a)}<b>{where(a)}</b>.", find(a)],
+            out.append(dict(id=w["id"] + "-1", title=f"{Name}: {where(a)}", view=breadboard.frame(w, 1), spots=breadboard.wire_spots(a, breadboard.frame(w, 1)), do=[f"Take the <b>{name}</b>. Push <b>one end</b> into {the(a)}<b>{where(a)}</b>.", find(a)],
                             check=f"One end is in {the(a)}{where(a)}. The other end is still loose.", **both, **s.get("first", {})))
-        out.append(dict(id=w["id"] + "-2", title=f"{Name}: {where(b)}", view=breadboard.frame(w, 2), do=[(f"Push the <b>{name}</b>" if a.startswith("motor.") else f"Take the <b>loose end</b> of the {name}. Push it") + f" into {the(b)}<b>{where(b)}</b>.", find(b)],
+        out.append(dict(id=w["id"] + "-2", title=f"{Name}: {where(b)}", view=breadboard.frame(w, 2), spots=breadboard.wire_spots(b, breadboard.frame(w, 2)), do=[(f"Push the <b>{name}</b>" if a.startswith("motor.") else f"Take the <b>loose end</b> of the {name}. Push it") + f" into {the(b)}<b>{where(b)}</b>.", find(b)],
                         check=f"The {name} is in {where(b)}." if a.startswith("motor.") else f"The {name} goes from {the(a)}{where(a)} to {the(b)}{where(b)}.", **both, **s.get("second", {})))
     return {**g, "steps": out}
 
@@ -499,6 +499,12 @@ def which_red_line():
 <figure class="marked"><svg viewBox="0 0 1480 740" role="img" aria-label="Sahasra's board. One end of the red wire is in the far red line and has to move. The other end is in j27 and stays."><image href="{f}" width="1480" height="740"/>{spot(952, 226, "#d92b21")}{spot(1010, 328, "#1c8f4d")}<path d="M915 262C850 350 820 480 820 610" fill="none" stroke="#fff" stroke-width="22"/><path d="M790 596h60l-30 48z" fill="#d92b21" stroke="#fff" stroke-width="8"/><path d="M915 262C850 350 820 480 820 612" fill="none" stroke="#d92b21" stroke-width="12"/>{note(770, 60, 330, "Move this end", "#d92b21")}{note(1072, 300, 390, "This end stays: j27", "#1c8f4d")}{note(560, 654, 520, "to the red line on this side", "#d92b21")}</svg><figcaption>Sahasra's board. The other red line is at the bottom, just outside the photo.</figcaption></figure>'''
 
 
+def point(words, spots):
+    """An instruction as a button: tap it and its number lights up in the picture, or on the page."""
+    lit = ", ".join(q for q in spots if isinstance(q, str) and q != "UNO")
+    return f'<button type="button" aria-pressed="false" data-point{f""" data-lit="{esc(lit)}" """ if lit else ""}>{words}</button>'
+
+
 def guide(g):
     g = ends(g)
     ids = [s["id"] for s in g["steps"]]
@@ -509,7 +515,7 @@ def guide(g):
     for n, s in enumerate(g["steps"], 1):
         if s.get("picture") == "parts":
             show = '<ul class="find-parts">' + "".join(
-                f'<li><button type="button" aria-pressed="false" data-got="{p}"><svg viewBox="-12 -20 {a["w"] + 24:.0f} {a["h"] + 40:.0f}" aria-hidden="true">{a["svg"]}</svg><span>{esc(name)}</span></button></li>'
+                f'<li><button type="button" aria-pressed="false" data-got="{p}"{" data-chip" if "L293D" in name else ""}><svg viewBox="-12 -20 {a["w"] + 24:.0f} {a["h"] + 40:.0f}" aria-hidden="true">{a["svg"]}</svg><span>{esc(name)}</span></button></li>'
                 for p, name in s["parts"] for a in [picture.make(by_component[p]["art"])]) + "</ul>"
         elif s.get("bench"):
             show = ""
@@ -521,11 +527,11 @@ def guide(g):
             code = f'<div class="code"><button type="button" data-copy>Copy the code</button> <span role="status"></span><pre><code>{esc(ino)}</code></pre></div>'
         wires = '<ol class="wires">' + "".join(f"<li><label><input type='checkbox'> <span>{x}</span></label></li>" for x in [
             f"<b>{hole(w['from'])}</b> to <b>{hole(w['to'])}</b>" for w in g["board"] if w["kind"] == "wire"]) + "</ol>" if s.get("wires") else ""
-        lab = "<h3>Practice on the screen</h3><p>The same circuit, spread out so you can see every wire.</p>" + re.sub(r"<details>.*?</details>", "", bench(idea).split("<h2>")[0], flags=re.S) if s.get("bench") else ""
+        lab = "<div data-practice><h3>Practice on the screen</h3><p>The same circuit, spread out so you can see every wire.</p>" + re.sub(r"<details>.*?</details>", "", bench(idea).split("<h2>")[0], flags=re.S) + "</div>" if s.get("bench") else ""
         out += f'''<section class="step" id="{s["id"]}" data-step="{s["id"]}" aria-labelledby="t-{s["id"]}">
 <h2 id="t-{s["id"]}" tabindex="-1"><span class="num">{n}</span> <span class="hl">{esc(s["title"])}</span></h2>
 {f'<p class="safe">{s["warn"]}</p>' if s.get("warn") else ""}
-<div class="side">{show}<ol class="do">{"".join(f"<li>{d}</li>" for d in s["do"])}</ol></div>
+<div class="side">{show}<ol class="do">{"".join(f"<li>{point(d, q)}</li>" for d, q in zip(s["do"], s["spots"], strict=True))}</ol></div>
 {code}{wires}{lab}{which_red_line() if s.get("figure") == "which-red-line" else ""}
 <p class="goal"><b>Done when:</b> {s["check"]}</p>
 {photos(s)}
@@ -545,7 +551,7 @@ def guide(g):
 <h1 class="page">{esc(g["title"])}</h1>
 <p class="ask text">{esc(g["ask"])}</p>
 <nav class="trail" aria-label="Steps"><ol>{"".join(f'<li><a href="#{s["id"]}" title="{esc(s["title"])}" aria-label="Step {n}: {esc(s["title"])}">{n}</a></li>' for n, s in enumerate(g["steps"], 1))}</ol><p data-trail role="status">{len(ids)} small steps. Do one, press Done, and the next one opens.</p></nav>
-<div id="drawing">{breadboard.draw(g["board"], ids)}</div>
+<div id="drawing">{breadboard.draw(g["board"], ids, g["steps"])}</div>
 {out}
 <section class="step" id="finished" data-end hidden><h2 tabindex="-1"><span class="hl">You built it!</span></h2><p class="ask">Every step is done. Put your phone down and enjoy the breeze.</p><div data-album></div>
 <p><a href="../ideas/index.html">Pick the next idea</a></p></section>

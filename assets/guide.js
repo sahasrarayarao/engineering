@@ -19,7 +19,7 @@ const own = !!key, MINE = `guide-${ID}${own ? "-sahasra" : ""}`, WAIT = `guide-$
 let done = read(MINE, {}), waiting = own ? read(WAIT, {}) : {}, files = [];
 
 /* ---------- the picture ---------- */
-const svg = $("#drawing svg"), whole = svg.getAttribute("viewBox"), pieces = $$(".piece", svg), badges = $$(".badge", svg), targets = $$(".target", svg), fan = $(".fan", svg);
+const svg = $("#drawing svg"), whole = svg.getAttribute("viewBox"), pieces = $$(".piece", svg), badges = $$(".badge", svg), targets = $$(".target", svg), fan = $(".fan", svg), points = $$(".point", svg);
 $("#drawing").remove();
 let timer, spin, checker = null;
 function paint(n, after) {
@@ -29,10 +29,11 @@ function paint(n, after) {
     p.classList.toggle("fresh", fresh && after);
   });
   badges.forEach(b => b.style.display = after && +b.dataset.at === n ? "" : "none");
+  points.forEach(p => p.style.display = +p.dataset.at === n ? "" : "none");
   targets.forEach(b => b.style.display = +b.dataset.at === n ? "" : "none");   // where to aim, before and after
 }
 function stage(n) {
-  clearTimeout(timer); cancelAnimationFrame(spin); fan.style.transform = "";
+  clearTimeout(timer); cancelAnimationFrame(spin); fan.style.transform = ""; toAfter = null; point(n, -1);
   const st = $(".stage", steps[n]); if (!st) return;
   const changes = pieces.some(p => +p.dataset.from === n), close = st.dataset.view;
   const before = H("button", { textContent: "Before", type: "button" }), after = H("button", { textContent: "After", type: "button" }), zoom = H("button", { type: "button", className: "zoom" });
@@ -41,7 +42,7 @@ function stage(n) {
   before.onclick = () => set(false); after.onclick = () => set(true); zoom.onclick = () => { big = !big; look(); };
   zoom.hidden = close === whole; look();
   const bar = H("div", { className: "tabs" }); if (changes) bar.append(before, after); bar.append(zoom);
-  st.replaceChildren(svg, bar);
+  st.replaceChildren(svg, bar); toAfter = () => set(true);
   set(true);
   if (changes && !still.matches) { set(false); timer = setTimeout(() => set(true), 900); }
   if (st.dataset.spin && !still.matches) {
@@ -53,6 +54,22 @@ function stage(n) {
     };
     spin = requestAnimationFrame(go);
   }
+}
+
+// Tap an instruction: its number lights up where the work is. Tap it again to see all the numbers.
+let toAfter = null;
+function point(n, k, move) {
+  const s = steps[n], all = $$("[data-point]", s), b = all[k];
+  $$(".lit", s).forEach(e => { e.classList.remove("lit"); delete e.dataset.n; });
+  all.forEach((x, i) => x.setAttribute("aria-pressed", i === k));
+  points.forEach(p => { const mine = +p.dataset.at === n, on = mine && +p.dataset.n === k + 1; p.classList.toggle("on", on); p.classList.toggle("off", mine && k >= 0 && !on); });
+  if (!b) return;
+  const st = $(".stage", s), drawn = points.some(p => +p.dataset.at === n && +p.dataset.n === k + 1), lit = b.dataset.lit ? $$(b.dataset.lit, s) : [];
+  lit.forEach(e => { e.classList.add("lit"); e.dataset.n = k + 1; });
+  if (drawn && toAfter) toAfter();
+  const goal = drawn ? st : lit[0]; if (!goal || !move) return;
+  const top = $(".trail").offsetHeight + 12, r = goal.getBoundingClientRect();
+  if (r.top < top || Math.min(r.bottom, r.top + 300) > innerHeight) scrollTo({ top: r.top + scrollY - top, behavior: still.matches ? "auto" : "smooth" });
 }
 
 /* ---------- one step at a time ---------- */
@@ -214,6 +231,7 @@ function result() {
 
 /* ---------- start ---------- */
 steps.forEach((s, i) => {
+  $$("[data-point]", s).forEach((b, k) => b.onclick = () => point(i, b.getAttribute("aria-pressed") === "true" ? -1 : k, true));
   s.pictures = H("div", { className: "shots" });
   const o = $("[data-own]", s); o.append(s.pictures); if (own) { if (info.result.includes(ids[i])) o.append(result()); o.append(uploader(s, ids[i])); }
   s.doneButton = H("button", { type: "button", className: "go", onclick: () => { if (!done[ids[i]]) mark(i, true); const n = next(); show(i + 1 < ids.length ? i + 1 : n, true); } });

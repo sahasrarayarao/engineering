@@ -112,7 +112,7 @@ window.checkBoard = g => {      // g: what guide.js shares
   const S = (tag, a = {}, t) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
   function drawing(id, m) {
     const n = ids.indexOf(id), good = spot(m.want), bad = m.now ? spot(m.now, good) : null, svg = g.svg.cloneNode(true);
-    svg.querySelectorAll(".badge,.target").forEach(e => e.remove());
+    svg.querySelectorAll(".badge,.target,.point").forEach(e => e.remove());
     svg.querySelectorAll(".piece").forEach(e => { if (+e.dataset.from >= n || +e.dataset.until <= n || "swap" in e.dataset) e.remove(); else { e.style.display = ""; e.classList.remove("fresh"); } });
     const pts = bad ? [good, bad] : [good], xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), mid = a => (Math.min(...a) + Math.max(...a)) / 2;
     const w = Math.max(340, Math.max(...xs) - Math.min(...xs) + 260), h = Math.max(240, Math.max(...ys) - Math.min(...ys) + 190), cx = mid(xs), cy = mid(ys);
@@ -159,7 +159,7 @@ window.checkBoard = g => {      // g: what guide.js shares
       pics.append(H("figure", {}, drawing(id, m), H("figcaption", { textContent: m.missing || m.now === "loose" ? "Put it at the green ✓." : "Move it from the red ✗ to the green ✓." })));
     } else if (m.kind === "gap") { say = "The chip isn't sitting across the middle gap."; li("Lift the chip out evenly. Put it back with 8 legs on each side of the gap, in columns 27 to 34."); }
     else if (m.kind === "column") { say = `The chip looks like it starts at number ${m.column}. This page starts at 27.`; li("Count again from the printed 25. If the chip starts at 27, press the button below. If not, move it so the end nearest the power module is at 27."); }
-    else if (m.kind === "cap") { say = `The cap nearest the UNO is on ${m.now}. It must be on 5V.`; li("Pull that little cap straight up. Push it back down on the two pins marked 5V."); }
+    else if (m.kind === "cap") { say = `The cap nearest the UNO is on ${m.now}. It must be on 5V.`; li("Pull that little cap straight up. Push it back down on the two pins marked 5V. They are the two nearest the UNO."); }
     if (m.crop) pics.prepend(H("figure", {}, H("img", { src: m.crop, alt: `Your photo, with a ring around the place: ${say}` }), H("figcaption", { textContent: "Your photo. The mistake is in the ring." })));
     const fixed = H("button", { type: "button", className: "go", textContent: look ? "I checked it" : "I fixed it", onclick: () => {
       delete result.steps[id]; save(); const n = marks()[0];
