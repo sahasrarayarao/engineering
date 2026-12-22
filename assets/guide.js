@@ -226,7 +226,7 @@ const got = read(`guide-${ID}-parts`, []);
 $$("[data-got]").forEach(b => { const p = b.dataset.got, put = () => b.setAttribute("aria-pressed", got.includes(p)); put(); b.onclick = () => { got.includes(p) ? got.splice(got.indexOf(p), 1) : got.push(p); keep(`guide-${ID}-parts`, got); put(); }; });
 $$("[data-copy]").forEach(b => b.onclick = async () => { const c = $("code", b.parentNode), say = $("span", b.parentNode); try { await navigator.clipboard.writeText(c.textContent); say.textContent = "Copied!"; } catch { getSelection().selectAllChildren(c); say.textContent = "Selected. Press Ctrl+C."; } });
 box.classList.add("live");
-if (window.checkBoard && info.wires) checker = checkBoard({ $, $$, H, ids, steps, own, info, read, keep, svg, call, show, done: () => done });
+if (window.checkBoard && info.wires) checker = checkBoard({ $, $$, H, ids, steps, own, info, read, keep, svg, call, tab, show, done: () => done });
 const asked = location.hash ? ids.indexOf(location.hash.slice(1)) : -1;
 show(asked >= 0 ? asked : next()); trail(); if (checker) checker.start(); connect();
 addEventListener("online", flush);

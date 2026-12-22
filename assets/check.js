@@ -73,7 +73,26 @@ function judge(seen, wires, ids, done = {}) {
   if (seen.power && /^(OFF|3\.3V)$/.test(seen.power.cap_by_row_a)) out.steps.power = { level: "bad", kind: "cap", now: seen.power.cap_by_row_a };
   return out;
 }
-if (typeof module !== "undefined") { module.exports = { judge, words, group }; return; }
+// A check typed into the sheet by a Claude session, such as: 2026-12-22 18:05 | red j27 ^+ | blue a27 pin5 | cap 5V | unseen uno
+// How to write one: .claude/skills/check-board/SKILL.md
+function parse(text) {
+  const [at, ...parts] = String(text || "").split("|").map(s => s.trim()); if (!/^\d{4}-\d\d-\d\d \d\d:\d\d/.test(at) || !parts.length) return null;
+  const NAMES = { "+": "red_line_by_row_a", "-": "blue_line_by_row_a", "^+": "red_line_by_row_j", "^-": "blue_line_by_row_j" }, spots = { photo: 0, x: 0, y: 0 };
+  const seen = { is_build: true, can_see: { rows_a_to_e: true, rows_f_to_j: true, uno_pins: true, motor: true }, chip: { there: false }, power: {}, wires: [] };
+  const end = t => { const sure = !t.endsWith("?"), n = sure ? t : t.slice(0, -1), pin = n.match(/^(?:pin(\d+)|(GND|AREF|VIN|5V|3\.3V|A[0-5]))$/);
+    return { ...spots, sure, name: pin ? pin[1] || pin[2] : n, place: NAMES[n] || (pin ? "uno" : /^(motor|loose|hidden)$/.test(n) ? n : "hole") }; };
+  for (const p of parts) {
+    const w = p.split(/\s+/);
+    if (w[0] === "unclear") seen.is_build = false;
+    else if (w[0] === "chip") seen.chip = { ...spots, there: true, across_the_gap: true, sure: true, lowest_column: +w[1] || 0 };
+    else if (w[0] === "cap") seen.power.cap_by_row_a = w[1];
+    else if (w[0] === "unseen") w.slice(1).forEach(k => { const n = { near: "rows_a_to_e", far: "rows_f_to_j", uno: "uno_pins", motor: "motor" }[k]; if (n) seen.can_see[n] = false; });
+    else if (w.length === 3) seen.wires.push({ color: w[0], end_1: end(w[1]), end_2: end(w[2]) });
+    else return null;      // a typing mistake must not look like a wiring mistake
+  }
+  return { at, seen };
+}
+if (typeof module !== "undefined") { module.exports = { judge, words, group, parse }; return; }
 
 /* ---------- on the page ---------- */
 window.checkBoard = g => {      // g: what guide.js shares
@@ -155,7 +174,7 @@ window.checkBoard = g => {      // g: what guide.js shares
   function paint() {
     $$(".trail a").forEach((a, i) => {
       const m = result && result.steps[ids[i]]; a.classList.toggle("bad", !!m && m.level === "bad"); a.classList.toggle("look", !!m && m.level === "look");
-      if (m) a.textContent = m.level === "bad" ? "!" : "?";
+      a.textContent = m ? m.level === "bad" ? "!" : "?" : g.done()[ids[i]] ? "✓" : i + 1;
       a.setAttribute("aria-label", a.title + (m ? m.level === "bad" ? ": mistake here" : ": look closely" : ""));
     });
     steps.forEach((s, i) => { $$(".mistake", s).forEach(e => e.remove()); const m = result && result.steps[ids[i]]; if (m) $("h2", s).after(lesson(ids[i], m)); });
@@ -205,7 +224,19 @@ window.checkBoard = g => {      // g: what guide.js shares
   } else panel.append(H("h2", { textContent: "Board check" }), list);
   const link = location.hash.match(/^#look=([\w-]{10,20000})$/);       // a check someone else made, sent as a link
   let given = null; if (link) { try { given = JSON.parse(decodeURIComponent(escape(atob(link[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch {} }
-  if (own || given || result) $(".trail").after(panel);
-  return { paint, start: () => { if (given) try { use(given); } catch { result = null; } paint(); } };
+  // Live: this page was opened with #live, so it follows the checks a Claude session writes in the sheet.
+  if (location.hash === "#live") keep("guide-live", true);
+  const live = read("guide-live", false), LAST = SAVE + "-at", news = H("p", { className: "small" }); news.setAttribute("role", "status");
+  async function look() {
+    if (document.hidden) return;
+    try {
+      const r = (await g.tab("Settings")).find(r => r[0] === "Board check"), c = parse(r && r[1]);
+      if (c && c.at !== read(LAST, "")) { use(c.seen); keep(LAST, c.at); }
+      news.textContent = c ? `Live. Last photo checked: ${c.at}. A new check shows here by itself.` : "Live. Waiting for the first photo check.";
+    } catch { news.textContent = "Can't reach the sheet right now. Trying again soon."; }
+  }
+  if (live) { panel.append(news); setInterval(look, 15000); document.addEventListener("visibilitychange", look); }
+  if (own || given || result || live) $(".trail").after(panel);
+  return { paint, start: () => { if (given) try { use(given); } catch { result = null; } paint(); if (live) look(); } };
 };
 })();

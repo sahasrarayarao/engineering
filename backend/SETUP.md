@@ -11,7 +11,11 @@ Do this once. It takes a few minutes. Until then the page works, but ticks stay 
 
 "Anyone" lets the page reach the script. Every save still needs the key in the private link.
 
-## Switch on the photo check
+## Check a photo with a Claude session (no key, no setup)
+
+Open the page once with `#live` at the end of its address. In a Claude Code session in this folder, send a photo of the board and say "check my board". Claude reads it and writes one line in **Settings > Board check**. Any page opened with `#live` turns the wrong steps red within about 15 seconds. The photo stays in that session. Anyone can read the line, but it only holds wire positions.
+
+## Let the page check photos by itself (needs a paid key)
 
 "Check my board" sends photos of the build to Claude, which reads where each wire is. The page compares that with the plan and turns the wrong steps red. Do the steps above first.
 
